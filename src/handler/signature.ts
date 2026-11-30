@@ -85,29 +85,34 @@ export default class Signature {
       })
     }, null, this.disposables)
     events.on('TextInsert', async (bufnr, info, character) => {
-      if (!this.shouldAutoTrigger(bufnr, character)) return
-      let doc = workspace.getDocument(bufnr)
-      await this._triggerSignatureHelp(doc, { line: info.lnum - 1, character: info.pre.length }, false)
+      await this.triggerOnCharacter(bufnr, { line: info.lnum - 1, character: info.pre.length }, character)
     }, null, this.disposables)
     events.on('PlaceholderJump', async (bufnr, info) => {
       if (workspace.env.jumpAutocmd || info.charbefore === '') return
       // need wait for CursorMoved events on placeholder select
       await wait(50)
-      if (!this.shouldAutoTrigger(bufnr, info.charbefore)) return
-      let doc = workspace.getDocument(bufnr)
-      if (!doc || !doc.attached) return
-      await this._triggerSignatureHelp(doc, info.range.start, false)
+      await this.triggerOnCharacter(bufnr, info.range.start, info.charbefore)
     }, null, this.disposables)
     window.onDidChangeActiveTextEditor(() => {
       this.loadConfiguration()
     }, null, this.disposables)
   }
 
-  public shouldAutoTrigger(bufnr: number, character: string): boolean {
-    if (!this.config.enableTrigger) return false
+  private async triggerOnCharacter(bufnr: number, position: Position, character: string): Promise<void> {
+    let retriggerWindowId: number | undefined
+    if (!this.config.enableTrigger) {
+      retriggerWindowId = this.signatureFactory.window?.id
+      if (this.config.hideOnChange || retriggerWindowId == null) return
+    }
     let doc = workspace.getDocument(bufnr)
-    if (!doc || !doc.attached || !languages.shouldTriggerSignatureHelp(doc.textDocument, character)) return false
-    return true
+    if (!doc?.attached || !languages.shouldTriggerSignatureHelp(doc.textDocument, character)) return
+    if (retriggerWindowId != null && !await this.hasActiveSignature(bufnr, retriggerWindowId)) return
+    await this._triggerSignatureHelp(doc, position, false, 0, retriggerWindowId)
+  }
+
+  private async hasActiveSignature(bufnr: number, winid: number): Promise<boolean> {
+    return this.signatureFactory.checkRetrigger(bufnr) &&
+      await this.signatureFactory.activated() && this.signatureFactory.window?.id === winid
   }
 
   private checkCursor(bufnr: number, cursor: [number, number]): void {
@@ -145,7 +150,8 @@ export default class Signature {
     return await this._triggerSignatureHelp(doc, position, true, 0)
   }
 
-  private async _triggerSignatureHelp(doc: Document, position: Position, invoke: boolean, offset = 0): Promise<boolean> {
+  private async _triggerSignatureHelp(doc: Document, position: Position, invoke: boolean, offset = 0,
+    retriggerWindowId?: number): Promise<boolean> {
     this.tokenSource?.cancel()
     let tokenSource = this.tokenSource = new CancellationTokenSource()
     let token = tokenSource.token
@@ -164,6 +170,9 @@ export default class Signature {
     })
     clearTimeout(timer)
     if (token.isCancellationRequested) return false
+    // Apply a refresh only while the same floating window is still open.
+    if (retriggerWindowId != null &&
+      (!await this.hasActiveSignature(doc.bufnr, retriggerWindowId) || token.isCancellationRequested)) return false
     if (!signatureHelp || signatureHelp.signatures.length == 0) {
       this.signatureFactory.close()
       return false

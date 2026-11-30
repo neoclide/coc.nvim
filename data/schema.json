@@ -2217,7 +2217,7 @@
     "signature.enable": {
       "type": "boolean",
       "scope": "language-overridable",
-      "description": "Show signature help when a trigger character is typed.",
+      "description": "Automatically open signature help when a trigger character is typed. Trigger characters still update an open signature float when disabled.",
       "default": true
     },
     "signature.floatConfig": {

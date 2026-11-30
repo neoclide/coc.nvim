@@ -465,6 +465,69 @@ describe('signatureHelp', () => {
       assert.strictEqual(win, undefined)
     })
 
+    it('should refresh a manually opened signature while automatic show is disabled', async t => {
+      configurations.updateMemoryConfig({ 'signature.enable': false })
+      let requests = 0
+      let finishRequest: (() => void) | undefined
+      disposables.push(languages.registerSignatureHelpProvider([{ scheme: 'file' }], {
+        provideSignatureHelp: (document, position) => {
+          requests++
+          let prefix = document.getText(Range.create(position.line, 0, position.line, position.character))
+          let result = {
+            signatures: [SignatureInformation.create('foo(a, b)', undefined,
+              ParameterInformation.create('a', 'first parameter'),
+              ParameterInformation.create('b', 'second parameter'))],
+            activeParameter: prefix.includes(',') ? 1 : 0,
+            activeSignature: 0
+          }
+          if (prefix.endsWith('slow,')) {
+            return new Promise(resolve => {
+              finishRequest = () => resolve(result)
+            })
+          }
+          return result
+        }
+      }, ['(', ',']))
+      await shared.createDocument()
+      await nvim.input('<Esc>')
+      let buf = await nvim.buffer
+      await buf.setLines(['', '', '', ''], { start: 0, end: -1, strictIndexing: true })
+      await nvim.call('cursor', [4, 1])
+      await nvim.input('ifoo(')
+      await shared.waitValue(() => nvim.call('getline', ['.']), 'foo(')
+      await shared.wait(50)
+      assert.strictEqual(requests, 0)
+      assert.strictEqual(await shared.getFloat(), undefined)
+
+      await shared.doAction('showSignatureHelp')
+      let winid = await shared.waitFloat()
+      assert.match((await shared.getWinLines(winid)).join('\n'), /first parameter/)
+      assert.strictEqual(requests, 1)
+
+      await nvim.input('a,')
+      await shared.waitValue(async () => {
+        let win = await shared.getFloat()
+        return win ? (await shared.getWinLines(win.id)).join('\n').includes('second parameter') : false
+      }, true)
+      assert.strictEqual(requests, 2)
+
+      await nvim.call('coc#float#close_all')
+      await nvim.input('b,')
+      await shared.waitValue(() => nvim.call('getline', ['.']), 'foo(a,b,')
+      await shared.wait(50)
+      assert.strictEqual(requests, 2)
+      assert.strictEqual(await shared.getFloat(), undefined)
+
+      await shared.doAction('showSignatureHelp')
+      await shared.waitFloat()
+      await nvim.input('slow,')
+      await shared.waitValue(() => finishRequest != null, true)
+      await nvim.call('coc#float#close_all')
+      finishRequest!()
+      await shared.wait(50)
+      assert.strictEqual(await shared.getFloat(), undefined)
+    })
+
     it('should echo simple signature help', async t => {
       let idx = 0
       let activeSignature = null
