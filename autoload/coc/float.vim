@@ -196,7 +196,8 @@ function! coc#float#create_float_win(winid, bufnr, config) abort
       if !s:empty_border(get(a:config, 'border', []))
         let opts['border'] = a:config['border']
       endif
-      call win_execute(a:winid, 'call coc#float#create_buf(bufnr(), lines)')
+      " deletebufline() leaves a popup's cursor invalid if its line is removed (#5809).
+      call win_execute(a:winid, ['call cursor(1, 1)', 'call coc#float#create_buf(bufnr(), lines)'])
       call popup_setoptions(a:winid, opts)
       call win_execute(a:winid, 'exe '.lnum)
       call coc#float#vim_buttons(a:winid, a:config)
