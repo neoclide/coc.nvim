@@ -1383,6 +1383,17 @@ describe('Window API', () => {
 })
 
 describe('Popup', () => {
+  it('should shrink a popup when its selected line is removed', async t => {
+    const config = { row: 1, col: 1, width: 8, height: 2, bufhidden: 'wipe', lines: ['ne', 'new'], index: 1 }
+    const [winid, bufnr] = await nvim.call('coc#float#create_float_win', [0, 0, config]) as [number, number]
+    t.after(() => nvim.command(`call popup_close(${winid})`))
+    const result = await nvim.call('coc#float#create_float_win', [
+      winid, bufnr, { ...config, height: 1, lines: ['new'], index: 0 }
+    ])
+    assert.deepStrictEqual(result, [winid, bufnr])
+    assert.deepStrictEqual(await nvim.call('getbufline', [bufnr, 1, '$']), ['new'])
+  })
+
   it('should works for popup window', async t => {
     let winid = await nvim.call('popup_create', [['foo', 'bar'], {}]) as number
     assert.ok(winid > 1000)
