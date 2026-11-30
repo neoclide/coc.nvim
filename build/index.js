@@ -147898,7 +147898,7 @@ var init_workspace3 = __esm({
       }
       async showInfo() {
         let lines = [];
-        let version2 = workspace_default.version + (true ? "-bf98f1f 2026-11-26 16:23:07 +0800" : "");
+        let version2 = workspace_default.version + (true ? "-075d4fc 2026-11-30 20:33:23 +0800" : "");
         lines.push("## versions");
         lines.push("");
         let out = await this.nvim.call("execute", ["version"]);
