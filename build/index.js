@@ -115285,922 +115285,185 @@ var init_dist6 = __esm({
   }
 });
 
-// node_modules/tar/dist/commonjs/index.min.js
+// node_modules/tar/dist/commonjs/server/index.min.js
 var require_index_min3 = __commonJS({
-  "node_modules/tar/dist/commonjs/index.min.js"(exports2) {
+  "node_modules/tar/dist/commonjs/server/index.min.js"(exports2) {
     "use strict";
-    var d2 = (s2, e2) => () => (e2 || s2((e2 = { exports: {} }).exports, e2), e2.exports);
-    var We = d2((F) => {
+    var w2 = (i2, e2) => () => (e2 || i2((e2 = { exports: {} }).exports, e2), e2.exports);
+    var $ = w2((v2) => {
       "use strict";
-      var Do = F && F.__importDefault || function(s2) {
-        return s2 && s2.__esModule ? s2 : { default: s2 };
+      Object.defineProperty(v2, "__esModule", { value: true });
+      v2.writeAscii = v2.encodeUtf8Into = v2.decodeUtf8 = v2.utf8Length = v2.isReadableStream = v2.isBlob = v2.isArrayBuffer = v2.isUint8Array = void 0;
+      var Wn = (i2) => ArrayBuffer.isView(i2) && i2[Symbol.toStringTag] === "Uint8Array";
+      v2.isUint8Array = Wn;
+      var $n = (i2) => Object.prototype.toString.call(i2) === "[object ArrayBuffer]";
+      v2.isArrayBuffer = $n;
+      var Gn = (i2) => typeof i2?.size == "number" && typeof i2.stream == "function";
+      v2.isBlob = Gn;
+      var Yn = (i2) => typeof i2?.getReader == "function";
+      v2.isReadableStream = Yn;
+      var Vn = new TextDecoder("utf-8", { ignoreBOM: true }), Kn = new TextEncoder(), Xn = (i2) => {
+        let e2 = i2.length;
+        for (let t2 = 0; t2 < i2.length; t2++) {
+          let n2 = i2.charCodeAt(t2);
+          n2 < 128 || (n2 < 2048 ? e2 += 1 : n2 >= 55296 && n2 <= 56319 && (i2.charCodeAt(t2 + 1) & 64512) === 56320 ? (e2 += 2, t2++) : e2 += 2);
+        }
+        return e2;
       };
-      Object.defineProperty(F, "__esModule", { value: true });
-      F.Minipass = F.isWritable = F.isReadable = F.isStream = void 0;
-      var kr = typeof process == "object" && process ? process : { stdout: null, stderr: null }, ss = require("node:events"), qr = Do(require("node:stream")), Po = require("node:string_decoder"), No = (s2) => !!s2 && typeof s2 == "object" && (s2 instanceof Zt || s2 instanceof qr.default || (0, F.isReadable)(s2) || (0, F.isWritable)(s2));
-      F.isStream = No;
-      var Mo = (s2) => !!s2 && typeof s2 == "object" && s2 instanceof ss.EventEmitter && typeof s2.pipe == "function" && s2.pipe !== qr.default.Writable.prototype.pipe;
-      F.isReadable = Mo;
-      var Lo = (s2) => !!s2 && typeof s2 == "object" && s2 instanceof ss.EventEmitter && typeof s2.write == "function" && typeof s2.end == "function";
-      F.isWritable = Lo;
-      var ce = /* @__PURE__ */ Symbol("EOF"), ue = /* @__PURE__ */ Symbol("maybeEmitEnd"), we = /* @__PURE__ */ Symbol("emittedEnd"), jt = /* @__PURE__ */ Symbol("emittingEnd"), dt = /* @__PURE__ */ Symbol("emittedError"), Ut = /* @__PURE__ */ Symbol("closed"), xr = /* @__PURE__ */ Symbol("read"), qt = /* @__PURE__ */ Symbol("flush"), jr = /* @__PURE__ */ Symbol("flushChunk"), K = /* @__PURE__ */ Symbol("encoding"), Ue = /* @__PURE__ */ Symbol("decoder"), R = /* @__PURE__ */ Symbol("flowing"), mt = /* @__PURE__ */ Symbol("paused"), qe = /* @__PURE__ */ Symbol("resume"), O = /* @__PURE__ */ Symbol("buffer"), I = /* @__PURE__ */ Symbol("pipes"), v2 = /* @__PURE__ */ Symbol("bufferLength"), Xi = /* @__PURE__ */ Symbol("bufferPush"), Wt = /* @__PURE__ */ Symbol("bufferShift"), N = /* @__PURE__ */ Symbol("objectMode"), E = /* @__PURE__ */ Symbol("destroyed"), Qi = /* @__PURE__ */ Symbol("error"), Ji = /* @__PURE__ */ Symbol("emitData"), Ur = /* @__PURE__ */ Symbol("emitEnd"), es = /* @__PURE__ */ Symbol("emitEnd2"), J = /* @__PURE__ */ Symbol("async"), ts = /* @__PURE__ */ Symbol("abort"), Ht = /* @__PURE__ */ Symbol("aborted"), pt = /* @__PURE__ */ Symbol("signal"), Ne = /* @__PURE__ */ Symbol("dataListeners"), x2 = /* @__PURE__ */ Symbol("discarded"), _t = (s2) => Promise.resolve().then(s2), Ao = (s2) => s2(), Io = (s2) => s2 === "end" || s2 === "finish" || s2 === "prefinish", Fo = (s2) => s2 instanceof ArrayBuffer || !!s2 && typeof s2 == "object" && s2.constructor && s2.constructor.name === "ArrayBuffer" && s2.byteLength >= 0, Co = (s2) => !Buffer.isBuffer(s2) && ArrayBuffer.isView(s2), Gt = class {
-        src;
-        dest;
-        opts;
-        ondrain;
-        constructor(e2, t2, i2) {
-          this.src = e2, this.dest = t2, this.opts = i2, this.ondrain = () => e2[qe](), this.dest.on("drain", this.ondrain);
+      v2.utf8Length = Xn;
+      var Jn = (i2, e2 = 0, t2 = i2.length) => {
+        let n2 = "";
+        for (let r2 = e2; r2 < t2; r2++) {
+          let s2 = i2[r2];
+          if (s2 >= 128) return Vn.decode(i2.subarray(e2, t2));
+          n2 += String.fromCharCode(s2);
         }
-        unpipe() {
-          this.dest.removeListener("drain", this.ondrain);
-        }
-        proxyErrors(e2) {
-        }
-        end() {
-          this.unpipe(), this.opts.end && this.dest.end();
-        }
-      }, is = class extends Gt {
-        unpipe() {
-          this.src.removeListener("error", this.proxyErrors), super.unpipe();
-        }
-        constructor(e2, t2, i2) {
-          super(e2, t2, i2), this.proxyErrors = (r2) => this.dest.emit("error", r2), e2.on("error", this.proxyErrors);
-        }
-      }, Bo = (s2) => !!s2.objectMode, zo = (s2) => !s2.objectMode && !!s2.encoding && s2.encoding !== "buffer", Zt = class extends ss.EventEmitter {
-        [R] = false;
-        [mt] = false;
-        [I] = [];
-        [O] = [];
-        [N];
-        [K];
-        [J];
-        [Ue];
-        [ce] = false;
-        [we] = false;
-        [jt] = false;
-        [Ut] = false;
-        [dt] = null;
-        [v2] = 0;
-        [E] = false;
-        [pt];
-        [Ht] = false;
-        [Ne] = 0;
-        [x2] = false;
-        writable = true;
-        readable = true;
-        constructor(...e2) {
-          let t2 = e2[0] || {};
-          if (super(), t2.objectMode && typeof t2.encoding == "string") throw new TypeError("Encoding and objectMode may not be used together");
-          Bo(t2) ? (this[N] = true, this[K] = null) : zo(t2) ? (this[K] = t2.encoding, this[N] = false) : (this[N] = false, this[K] = null), this[J] = !!t2.async, this[Ue] = this[K] ? new Po.StringDecoder(this[K]) : null, t2 && t2.debugExposeBuffer === true && Object.defineProperty(this, "buffer", { get: () => this[O] }), t2 && t2.debugExposePipes === true && Object.defineProperty(this, "pipes", { get: () => this[I] });
-          let { signal: i2 } = t2;
-          i2 && (this[pt] = i2, i2.aborted ? this[ts]() : i2.addEventListener("abort", () => this[ts]()));
-        }
-        get bufferLength() {
-          return this[v2];
-        }
-        get encoding() {
-          return this[K];
-        }
-        set encoding(e2) {
-          throw new Error("Encoding must be set at instantiation time");
-        }
-        setEncoding(e2) {
-          throw new Error("Encoding must be set at instantiation time");
-        }
-        get objectMode() {
-          return this[N];
-        }
-        set objectMode(e2) {
-          throw new Error("objectMode must be set at instantiation time");
-        }
-        get async() {
-          return this[J];
-        }
-        set async(e2) {
-          this[J] = this[J] || !!e2;
-        }
-        [ts]() {
-          this[Ht] = true, this.emit("abort", this[pt]?.reason), this.destroy(this[pt]?.reason);
-        }
-        get aborted() {
-          return this[Ht];
-        }
-        set aborted(e2) {
-        }
-        write(e2, t2, i2) {
-          if (this[Ht]) return false;
-          if (this[ce]) throw new Error("write after end");
-          if (this[E]) return this.emit("error", Object.assign(new Error("Cannot call write after a stream was destroyed"), { code: "ERR_STREAM_DESTROYED" })), true;
-          typeof t2 == "function" && (i2 = t2, t2 = "utf8"), t2 || (t2 = "utf8");
-          let r2 = this[J] ? _t : Ao;
-          if (!this[N] && !Buffer.isBuffer(e2)) {
-            if (Co(e2)) e2 = Buffer.from(e2.buffer, e2.byteOffset, e2.byteLength);
-            else if (Fo(e2)) e2 = Buffer.from(e2);
-            else if (typeof e2 != "string") throw new Error("Non-contiguous data written to non-objectMode stream");
-          }
-          return this[N] ? (this[R] && this[v2] !== 0 && this[qt](true), this[R] ? this.emit("data", e2) : this[Xi](e2), this[v2] !== 0 && this.emit("readable"), i2 && r2(i2), this[R]) : e2.length ? (typeof e2 == "string" && !(t2 === this[K] && !this[Ue]?.lastNeed) && (e2 = Buffer.from(e2, t2)), Buffer.isBuffer(e2) && this[K] && (e2 = this[Ue].write(e2)), this[R] && this[v2] !== 0 && this[qt](true), this[R] ? this.emit("data", e2) : this[Xi](e2), this[v2] !== 0 && this.emit("readable"), i2 && r2(i2), this[R]) : (this[v2] !== 0 && this.emit("readable"), i2 && r2(i2), this[R]);
-        }
-        read(e2) {
-          if (this[E]) return null;
-          if (this[x2] = false, this[v2] === 0 || e2 === 0 || e2 && e2 > this[v2]) return this[ue](), null;
-          this[N] && (e2 = null), this[O].length > 1 && !this[N] && (this[O] = [this[K] ? this[O].join("") : Buffer.concat(this[O], this[v2])]);
-          let t2 = this[xr](e2 || null, this[O][0]);
-          return this[ue](), t2;
-        }
-        [xr](e2, t2) {
-          if (this[N]) this[Wt]();
-          else {
-            let i2 = t2;
-            e2 === i2.length || e2 === null ? this[Wt]() : typeof i2 == "string" ? (this[O][0] = i2.slice(e2), t2 = i2.slice(0, e2), this[v2] -= e2) : (this[O][0] = i2.subarray(e2), t2 = i2.subarray(0, e2), this[v2] -= e2);
-          }
-          return this.emit("data", t2), !this[O].length && !this[ce] && this.emit("drain"), t2;
-        }
-        end(e2, t2, i2) {
-          return typeof e2 == "function" && (i2 = e2, e2 = void 0), typeof t2 == "function" && (i2 = t2, t2 = "utf8"), e2 !== void 0 && this.write(e2, t2), i2 && this.once("end", i2), this[ce] = true, this.writable = false, (this[R] || !this[mt]) && this[ue](), this;
-        }
-        [qe]() {
-          this[E] || (!this[Ne] && !this[I].length && (this[x2] = true), this[mt] = false, this[R] = true, this.emit("resume"), this[O].length ? this[qt]() : this[ce] ? this[ue]() : this.emit("drain"));
-        }
-        resume() {
-          return this[qe]();
-        }
-        pause() {
-          this[R] = false, this[mt] = true, this[x2] = false;
-        }
-        get destroyed() {
-          return this[E];
-        }
-        get flowing() {
-          return this[R];
-        }
-        get paused() {
-          return this[mt];
-        }
-        [Xi](e2) {
-          this[N] ? this[v2] += 1 : this[v2] += e2.length, this[O].push(e2);
-        }
-        [Wt]() {
-          return this[N] ? this[v2] -= 1 : this[v2] -= this[O][0].length, this[O].shift();
-        }
-        [qt](e2 = false) {
-          do
-            ;
-          while (this[jr](this[Wt]()) && this[O].length);
-          !e2 && !this[O].length && !this[ce] && this.emit("drain");
-        }
-        [jr](e2) {
-          return this.emit("data", e2), this[R];
-        }
-        pipe(e2, t2) {
-          if (this[E]) return e2;
-          this[x2] = false;
-          let i2 = this[we];
-          return t2 = t2 || {}, e2 === kr.stdout || e2 === kr.stderr ? t2.end = false : t2.end = t2.end !== false, t2.proxyErrors = !!t2.proxyErrors, i2 ? t2.end && e2.end() : (this[I].push(t2.proxyErrors ? new is(this, e2, t2) : new Gt(this, e2, t2)), this[J] ? _t(() => this[qe]()) : this[qe]()), e2;
-        }
-        unpipe(e2) {
-          let t2 = this[I].find((i2) => i2.dest === e2);
-          t2 && (this[I].length === 1 ? (this[R] && this[Ne] === 0 && (this[R] = false), this[I] = []) : this[I].splice(this[I].indexOf(t2), 1), t2.unpipe());
-        }
-        addListener(e2, t2) {
-          return this.on(e2, t2);
-        }
-        on(e2, t2) {
-          let i2 = super.on(e2, t2);
-          if (e2 === "data") this[x2] = false, this[Ne]++, !this[I].length && !this[R] && this[qe]();
-          else if (e2 === "readable" && this[v2] !== 0) super.emit("readable");
-          else if (Io(e2) && this[we]) super.emit(e2), this.removeAllListeners(e2);
-          else if (e2 === "error" && this[dt]) {
-            let r2 = t2;
-            this[J] ? _t(() => r2.call(this, this[dt])) : r2.call(this, this[dt]);
-          }
-          return i2;
-        }
-        removeListener(e2, t2) {
-          return this.off(e2, t2);
-        }
-        off(e2, t2) {
-          let i2 = super.off(e2, t2);
-          return e2 === "data" && (this[Ne] = this.listeners("data").length, this[Ne] === 0 && !this[x2] && !this[I].length && (this[R] = false)), i2;
-        }
-        removeAllListeners(e2) {
-          let t2 = super.removeAllListeners(e2);
-          return (e2 === "data" || e2 === void 0) && (this[Ne] = 0, !this[x2] && !this[I].length && (this[R] = false)), t2;
-        }
-        get emittedEnd() {
-          return this[we];
-        }
-        [ue]() {
-          !this[jt] && !this[we] && !this[E] && this[O].length === 0 && this[ce] && (this[jt] = true, this.emit("end"), this.emit("prefinish"), this.emit("finish"), this[Ut] && this.emit("close"), this[jt] = false);
-        }
-        emit(e2, ...t2) {
-          let i2 = t2[0];
-          if (e2 !== "error" && e2 !== "close" && e2 !== E && this[E]) return false;
-          if (e2 === "data") return !this[N] && !i2 ? false : this[J] ? (_t(() => this[Ji](i2)), true) : this[Ji](i2);
-          if (e2 === "end") return this[Ur]();
-          if (e2 === "close") {
-            if (this[Ut] = true, !this[we] && !this[E]) return false;
-            let n2 = super.emit("close");
-            return this.removeAllListeners("close"), n2;
-          } else if (e2 === "error") {
-            this[dt] = i2, super.emit(Qi, i2);
-            let n2 = !this[pt] || this.listeners("error").length ? super.emit("error", i2) : false;
-            return this[ue](), n2;
-          } else if (e2 === "resume") {
-            let n2 = super.emit("resume");
-            return this[ue](), n2;
-          } else if (e2 === "finish" || e2 === "prefinish") {
-            let n2 = super.emit(e2);
-            return this.removeAllListeners(e2), n2;
-          }
-          let r2 = super.emit(e2, ...t2);
-          return this[ue](), r2;
-        }
-        [Ji](e2) {
-          for (let i2 of this[I]) i2.dest.write(e2) === false && this.pause();
-          let t2 = this[x2] ? false : super.emit("data", e2);
-          return this[ue](), t2;
-        }
-        [Ur]() {
-          return this[we] ? false : (this[we] = true, this.readable = false, this[J] ? (_t(() => this[es]()), true) : this[es]());
-        }
-        [es]() {
-          if (this[Ue]) {
-            let t2 = this[Ue].end();
-            if (t2) {
-              for (let i2 of this[I]) i2.dest.write(t2);
-              this[x2] || super.emit("data", t2);
-            }
-          }
-          for (let t2 of this[I]) t2.end();
-          let e2 = super.emit("end");
-          return this.removeAllListeners("end"), e2;
-        }
-        async collect() {
-          let e2 = Object.assign([], { dataLength: 0 });
-          this[N] || (e2.dataLength = 0);
-          let t2 = this.promise();
-          return this.on("data", (i2) => {
-            e2.push(i2), this[N] || (e2.dataLength += i2.length);
-          }), await t2, e2;
-        }
-        async concat() {
-          if (this[N]) throw new Error("cannot concat in objectMode");
-          let e2 = await this.collect();
-          return this[K] ? e2.join("") : Buffer.concat(e2, e2.dataLength);
-        }
-        async promise() {
-          return new Promise((e2, t2) => {
-            this.on(E, () => t2(new Error("stream destroyed"))), this.on("error", (i2) => t2(i2)), this.on("end", () => e2());
-          });
-        }
-        [Symbol.asyncIterator]() {
-          this[x2] = false;
-          let e2 = false, t2 = async () => (this.pause(), e2 = true, { value: void 0, done: true });
-          return { next: () => {
-            if (e2) return t2();
-            let r2 = this.read();
-            if (r2 !== null) return Promise.resolve({ done: false, value: r2 });
-            if (this[ce]) return t2();
-            let n2, o2, a2 = (u2) => {
-              this.off("data", h2), this.off("end", l2), this.off(E, c2), t2(), o2(u2);
-            }, h2 = (u2) => {
-              this.off("error", a2), this.off("end", l2), this.off(E, c2), this.pause(), n2({ value: u2, done: !!this[ce] });
-            }, l2 = () => {
-              this.off("error", a2), this.off("data", h2), this.off(E, c2), t2(), n2({ done: true, value: void 0 });
-            }, c2 = () => a2(new Error("stream destroyed"));
-            return new Promise((u2, b2) => {
-              o2 = b2, n2 = u2, this.once(E, c2), this.once("error", a2), this.once("end", l2), this.once("data", h2);
-            });
-          }, throw: t2, return: t2, [Symbol.asyncIterator]() {
-            return this;
-          }, [Symbol.asyncDispose]: async () => {
-          } };
-        }
-        [Symbol.iterator]() {
-          this[x2] = false;
-          let e2 = false, t2 = () => (this.pause(), this.off(Qi, t2), this.off(E, t2), this.off("end", t2), e2 = true, { done: true, value: void 0 }), i2 = () => {
-            if (e2) return t2();
-            let r2 = this.read();
-            return r2 === null ? t2() : { done: false, value: r2 };
-          };
-          return this.once("end", t2), this.once(Qi, t2), this.once(E, t2), { next: i2, throw: t2, return: t2, [Symbol.iterator]() {
-            return this;
-          }, [Symbol.dispose]: () => {
-          } };
-        }
-        destroy(e2) {
-          if (this[E]) return e2 ? this.emit("error", e2) : this.emit(E), this;
-          this[E] = true, this[x2] = true, this[O].length = 0, this[v2] = 0;
-          let t2 = this;
-          return typeof t2.close == "function" && !this[Ut] && t2.close(), e2 ? this.emit("error", e2) : this.emit(E), this;
-        }
-        static get isStream() {
-          return F.isStream;
-        }
+        return n2;
       };
-      F.Minipass = Zt;
+      v2.decodeUtf8 = Jn;
+      var Zn = (i2, e2, t2, n2) => {
+        let { written: r2 } = Kn.encodeInto(i2, e2.subarray(t2, t2 + n2));
+        e2.fill(0, t2 + r2, t2 + n2);
+      };
+      v2.encodeUtf8Into = Zn;
+      var Qn = (i2, e2, t2) => {
+        for (let n2 = 0; n2 < i2.length; n2++) e2[t2 + n2] = i2.charCodeAt(n2);
+      };
+      v2.writeAscii = Qn;
     });
-    var Ke = d2((W) => {
+    var di = w2((te) => {
       "use strict";
-      var Wr = W && W.__importDefault || function(s2) {
-        return s2 && s2.__esModule ? s2 : { default: s2 };
-      };
-      Object.defineProperty(W, "__esModule", { value: true });
-      W.WriteStreamSync = W.WriteStream = W.ReadStreamSync = W.ReadStream = void 0;
-      var ko = Wr(require("events")), z = Wr(require("fs")), xo = We(), jo = z.default.writev, Ee = /* @__PURE__ */ Symbol("_autoClose"), $ = /* @__PURE__ */ Symbol("_close"), wt = /* @__PURE__ */ Symbol("_ended"), p2 = /* @__PURE__ */ Symbol("_fd"), rs = /* @__PURE__ */ Symbol("_finished"), de = /* @__PURE__ */ Symbol("_flags"), ns = /* @__PURE__ */ Symbol("_flush"), ls = /* @__PURE__ */ Symbol("_handleChunk"), cs = /* @__PURE__ */ Symbol("_makeBuf"), Et = /* @__PURE__ */ Symbol("_mode"), Yt = /* @__PURE__ */ Symbol("_needDrain"), Ze = /* @__PURE__ */ Symbol("_onerror"), Ye = /* @__PURE__ */ Symbol("_onopen"), os2 = /* @__PURE__ */ Symbol("_onread"), He = /* @__PURE__ */ Symbol("_onwrite"), be = /* @__PURE__ */ Symbol("_open"), V = /* @__PURE__ */ Symbol("_path"), ye = /* @__PURE__ */ Symbol("_pos"), ee = /* @__PURE__ */ Symbol("_queue"), Ge = /* @__PURE__ */ Symbol("_read"), as = /* @__PURE__ */ Symbol("_readSize"), fe = /* @__PURE__ */ Symbol("_reading"), yt = /* @__PURE__ */ Symbol("_remain"), hs = /* @__PURE__ */ Symbol("_size"), Kt = /* @__PURE__ */ Symbol("_write"), Me = /* @__PURE__ */ Symbol("_writing"), Vt = /* @__PURE__ */ Symbol("_defaultFlag"), Le = /* @__PURE__ */ Symbol("_errored"), $t = class extends xo.Minipass {
-        [Le] = false;
-        [p2];
-        [V];
-        [as];
-        [fe] = false;
-        [hs];
-        [yt];
-        [Ee];
-        constructor(e2, t2) {
-          if (t2 = t2 || {}, super(t2), this.readable = true, this.writable = false, typeof e2 != "string") throw new TypeError("path must be a string");
-          this[Le] = false, this[p2] = typeof t2.fd == "number" ? t2.fd : void 0, this[V] = e2, this[as] = t2.readSize || 16 * 1024 * 1024, this[fe] = false, this[hs] = typeof t2.size == "number" ? t2.size : 1 / 0, this[yt] = this[hs], this[Ee] = typeof t2.autoClose == "boolean" ? t2.autoClose : true, typeof this[p2] == "number" ? this[Ge]() : this[be]();
-        }
-        get fd() {
-          return this[p2];
-        }
-        get path() {
-          return this[V];
-        }
-        write() {
-          throw new TypeError("this is a readable stream");
-        }
-        end() {
-          throw new TypeError("this is a readable stream");
-        }
-        [be]() {
-          z.default.open(this[V], "r", (e2, t2) => this[Ye](e2, t2));
-        }
-        [Ye](e2, t2) {
-          e2 ? this[Ze](e2) : (this[p2] = t2, this.emit("open", t2), this[Ge]());
-        }
-        [cs]() {
-          return Buffer.allocUnsafe(Math.min(this[as], this[yt]));
-        }
-        [Ge]() {
-          if (!this[fe]) {
-            this[fe] = true;
-            let e2 = this[cs]();
-            if (e2.length === 0) return process.nextTick(() => this[os2](null, 0, e2));
-            z.default.read(this[p2], e2, 0, e2.length, null, (t2, i2, r2) => this[os2](t2, i2, r2));
-          }
-        }
-        [os2](e2, t2, i2) {
-          this[fe] = false, e2 ? this[Ze](e2) : this[ls](t2, i2) && this[Ge]();
-        }
-        [$]() {
-          if (this[Ee] && typeof this[p2] == "number") {
-            let e2 = this[p2];
-            this[p2] = void 0, z.default.close(e2, (t2) => t2 ? this.emit("error", t2) : this.emit("close"));
-          }
-        }
-        [Ze](e2) {
-          this[fe] = true, this[$](), this.emit("error", e2);
-        }
-        [ls](e2, t2) {
-          let i2 = false;
-          return this[yt] -= e2, e2 > 0 && (i2 = super.write(e2 < t2.length ? t2.subarray(0, e2) : t2)), (e2 === 0 || this[yt] <= 0) && (i2 = false, this[$](), super.end()), i2;
-        }
-        emit(e2, ...t2) {
-          switch (e2) {
-            case "prefinish":
-            case "finish":
-              return false;
-            case "drain":
-              return typeof this[p2] == "number" && this[Ge](), false;
-            case "error":
-              return this[Le] ? false : (this[Le] = true, super.emit(e2, ...t2));
-            default:
-              return super.emit(e2, ...t2);
-          }
-        }
-      };
-      W.ReadStream = $t;
-      var us = class extends $t {
-        [be]() {
-          let e2 = true;
-          try {
-            this[Ye](null, z.default.openSync(this[V], "r")), e2 = false;
-          } finally {
-            e2 && this[$]();
-          }
-        }
-        [Ge]() {
-          let e2 = true;
-          try {
-            if (!this[fe]) {
-              this[fe] = true;
-              do {
-                let t2 = this[cs](), i2 = t2.length === 0 ? 0 : z.default.readSync(this[p2], t2, 0, t2.length, null);
-                if (!this[ls](i2, t2)) break;
-              } while (true);
-              this[fe] = false;
-            }
-            e2 = false;
-          } finally {
-            e2 && this[$]();
-          }
-        }
-        [$]() {
-          if (this[Ee] && typeof this[p2] == "number") {
-            let e2 = this[p2];
-            this[p2] = void 0, z.default.closeSync(e2), this.emit("close");
-          }
-        }
-      };
-      W.ReadStreamSync = us;
-      var Xt = class extends ko.default {
-        readable = false;
-        writable = true;
-        [Le] = false;
-        [Me] = false;
-        [wt] = false;
-        [ee] = [];
-        [Yt] = false;
-        [V];
-        [Et];
-        [Ee];
-        [p2];
-        [Vt];
-        [de];
-        [rs] = false;
-        [ye];
-        constructor(e2, t2) {
-          t2 = t2 || {}, super(t2), this[V] = e2, this[p2] = typeof t2.fd == "number" ? t2.fd : void 0, this[Et] = t2.mode === void 0 ? 438 : t2.mode, this[ye] = typeof t2.start == "number" ? t2.start : void 0, this[Ee] = typeof t2.autoClose == "boolean" ? t2.autoClose : true;
-          let i2 = this[ye] !== void 0 ? "r+" : "w";
-          this[Vt] = t2.flags === void 0, this[de] = t2.flags === void 0 ? i2 : t2.flags, this[p2] === void 0 && this[be]();
-        }
-        emit(e2, ...t2) {
-          if (e2 === "error") {
-            if (this[Le]) return false;
-            this[Le] = true;
-          }
-          return super.emit(e2, ...t2);
-        }
-        get fd() {
-          return this[p2];
-        }
-        get path() {
-          return this[V];
-        }
-        [Ze](e2) {
-          this[$](), this[Me] = true, this.emit("error", e2);
-        }
-        [be]() {
-          z.default.open(this[V], this[de], this[Et], (e2, t2) => this[Ye](e2, t2));
-        }
-        [Ye](e2, t2) {
-          this[Vt] && this[de] === "r+" && e2 && e2.code === "ENOENT" ? (this[de] = "w", this[be]()) : e2 ? this[Ze](e2) : (this[p2] = t2, this.emit("open", t2), this[Me] || this[ns]());
-        }
-        end(e2, t2) {
-          return e2 && this.write(e2, t2), this[wt] = true, !this[Me] && !this[ee].length && typeof this[p2] == "number" && this[He](null, 0), this;
-        }
-        write(e2, t2) {
-          return typeof e2 == "string" && (e2 = Buffer.from(e2, t2)), this[wt] ? (this.emit("error", new Error("write() after end()")), false) : this[p2] === void 0 || this[Me] || this[ee].length ? (this[ee].push(e2), this[Yt] = true, false) : (this[Me] = true, this[Kt](e2), true);
-        }
-        [Kt](e2) {
-          z.default.write(this[p2], e2, 0, e2.length, this[ye], (t2, i2) => this[He](t2, i2));
-        }
-        [He](e2, t2) {
-          e2 ? this[Ze](e2) : (this[ye] !== void 0 && typeof t2 == "number" && (this[ye] += t2), this[ee].length ? this[ns]() : (this[Me] = false, this[wt] && !this[rs] ? (this[rs] = true, this[$](), this.emit("finish")) : this[Yt] && (this[Yt] = false, this.emit("drain"))));
-        }
-        [ns]() {
-          if (this[ee].length === 0) this[wt] && this[He](null, 0);
-          else if (this[ee].length === 1) this[Kt](this[ee].pop());
-          else {
-            let e2 = this[ee];
-            this[ee] = [], jo(this[p2], e2, this[ye], (t2, i2) => this[He](t2, i2));
-          }
-        }
-        [$]() {
-          if (this[Ee] && typeof this[p2] == "number") {
-            let e2 = this[p2];
-            this[p2] = void 0, z.default.close(e2, (t2) => t2 ? this.emit("error", t2) : this.emit("close"));
-          }
-        }
-      };
-      W.WriteStream = Xt;
-      var fs2 = class extends Xt {
-        [be]() {
-          let e2;
-          if (this[Vt] && this[de] === "r+") try {
-            e2 = z.default.openSync(this[V], this[de], this[Et]);
-          } catch (t2) {
-            if (t2?.code === "ENOENT") return this[de] = "w", this[be]();
-            throw t2;
-          }
-          else e2 = z.default.openSync(this[V], this[de], this[Et]);
-          this[Ye](null, e2);
-        }
-        [$]() {
-          if (this[Ee] && typeof this[p2] == "number") {
-            let e2 = this[p2];
-            this[p2] = void 0, z.default.closeSync(e2), this.emit("close");
-          }
-        }
-        [Kt](e2) {
-          let t2 = true;
-          try {
-            this[He](null, z.default.writeSync(this[p2], e2, 0, e2.length, this[ye])), t2 = false;
-          } finally {
-            if (t2) try {
-              this[$]();
-            } catch {
-            }
-          }
-        }
-      };
-      W.WriteStreamSync = fs2;
-    });
-    var Qt = d2((S) => {
-      "use strict";
-      Object.defineProperty(S, "__esModule", { value: true });
-      S.dealias = S.isNoFile = S.isFile = S.isAsync = S.isSync = S.isAsyncNoFile = S.isSyncNoFile = S.isAsyncFile = S.isSyncFile = void 0;
-      var Uo = /* @__PURE__ */ new Map([["C", "cwd"], ["f", "file"], ["z", "gzip"], ["P", "preservePaths"], ["U", "unlink"], ["strip-components", "strip"], ["stripComponents", "strip"], ["keep-newer", "newer"], ["keepNewer", "newer"], ["keep-newer-files", "newer"], ["keepNewerFiles", "newer"], ["k", "keep"], ["keep-existing", "keep"], ["keepExisting", "keep"], ["m", "noMtime"], ["no-mtime", "noMtime"], ["p", "preserveOwner"], ["L", "follow"], ["h", "follow"], ["onentry", "onReadEntry"]]), qo = (s2) => !!s2.sync && !!s2.file;
-      S.isSyncFile = qo;
-      var Wo = (s2) => !s2.sync && !!s2.file;
-      S.isAsyncFile = Wo;
-      var Ho = (s2) => !!s2.sync && !s2.file;
-      S.isSyncNoFile = Ho;
-      var Go = (s2) => !s2.sync && !s2.file;
-      S.isAsyncNoFile = Go;
-      var Zo = (s2) => !!s2.sync;
-      S.isSync = Zo;
-      var Yo = (s2) => !s2.sync;
-      S.isAsync = Yo;
-      var Ko = (s2) => !!s2.file;
-      S.isFile = Ko;
-      var Vo = (s2) => !s2.file;
-      S.isNoFile = Vo;
-      var $o = (s2) => {
-        let e2 = Uo.get(s2);
-        return e2 || s2;
-      }, Xo = (s2 = {}) => {
-        if (!s2) return {};
-        let e2 = {};
-        for (let [t2, i2] of Object.entries(s2)) {
-          let r2 = $o(t2);
-          e2[r2] = i2;
-        }
-        return e2.chmod === void 0 && e2.noChmod === false && (e2.chmod = true), delete e2.noChmod, e2;
-      };
-      S.dealias = Xo;
-    });
-    var Ve = d2((Jt) => {
-      "use strict";
-      Object.defineProperty(Jt, "__esModule", { value: true });
-      Jt.makeCommand = void 0;
-      var bt = Qt(), Qo = (s2, e2, t2, i2, r2) => Object.assign((n2 = [], o2, a2) => {
-        Array.isArray(n2) && (o2 = n2, n2 = {}), typeof o2 == "function" && (a2 = o2, o2 = void 0), o2 = o2 ? Array.from(o2) : [];
-        let h2 = (0, bt.dealias)(n2);
-        if (r2?.(h2, o2), (0, bt.isSyncFile)(h2)) {
-          if (typeof a2 == "function") throw new TypeError("callback not supported for sync tar functions");
-          return s2(h2, o2);
-        } else if ((0, bt.isAsyncFile)(h2)) {
-          let l2 = e2(h2, o2);
-          return a2 ? l2.then(() => a2(), a2) : l2;
-        } else if ((0, bt.isSyncNoFile)(h2)) {
-          if (typeof a2 == "function") throw new TypeError("callback not supported for sync tar functions");
-          return t2(h2, o2);
-        } else if ((0, bt.isAsyncNoFile)(h2)) {
-          if (typeof a2 == "function") throw new TypeError("callback only supported with file option");
-          return i2(h2, o2);
-        }
-        throw new Error("impossible options??");
-      }, { syncFile: s2, asyncFile: e2, syncNoFile: t2, asyncNoFile: i2, validate: r2 });
-      Jt.makeCommand = Qo;
-    });
-    var ds = d2(($e) => {
-      "use strict";
-      var Jo = $e && $e.__importDefault || function(s2) {
-        return s2 && s2.__esModule ? s2 : { default: s2 };
-      };
-      Object.defineProperty($e, "__esModule", { value: true });
-      $e.constants = void 0;
-      var ea = Jo(require("zlib")), ta = ea.default.constants || { ZLIB_VERNUM: 4736 };
-      $e.constants = Object.freeze(Object.assign(/* @__PURE__ */ Object.create(null), { Z_NO_FLUSH: 0, Z_PARTIAL_FLUSH: 1, Z_SYNC_FLUSH: 2, Z_FULL_FLUSH: 3, Z_FINISH: 4, Z_BLOCK: 5, Z_OK: 0, Z_STREAM_END: 1, Z_NEED_DICT: 2, Z_ERRNO: -1, Z_STREAM_ERROR: -2, Z_DATA_ERROR: -3, Z_MEM_ERROR: -4, Z_BUF_ERROR: -5, Z_VERSION_ERROR: -6, Z_NO_COMPRESSION: 0, Z_BEST_SPEED: 1, Z_BEST_COMPRESSION: 9, Z_DEFAULT_COMPRESSION: -1, Z_FILTERED: 1, Z_HUFFMAN_ONLY: 2, Z_RLE: 3, Z_FIXED: 4, Z_DEFAULT_STRATEGY: 0, DEFLATE: 1, INFLATE: 2, GZIP: 3, GUNZIP: 4, DEFLATERAW: 5, INFLATERAW: 6, UNZIP: 7, BROTLI_DECODE: 8, BROTLI_ENCODE: 9, Z_MIN_WINDOWBITS: 8, Z_MAX_WINDOWBITS: 15, Z_DEFAULT_WINDOWBITS: 15, Z_MIN_CHUNK: 64, Z_MAX_CHUNK: 1 / 0, Z_DEFAULT_CHUNK: 16384, Z_MIN_MEMLEVEL: 1, Z_MAX_MEMLEVEL: 9, Z_DEFAULT_MEMLEVEL: 8, Z_MIN_LEVEL: -1, Z_MAX_LEVEL: 9, Z_DEFAULT_LEVEL: -1, BROTLI_OPERATION_PROCESS: 0, BROTLI_OPERATION_FLUSH: 1, BROTLI_OPERATION_FINISH: 2, BROTLI_OPERATION_EMIT_METADATA: 3, BROTLI_MODE_GENERIC: 0, BROTLI_MODE_TEXT: 1, BROTLI_MODE_FONT: 2, BROTLI_DEFAULT_MODE: 0, BROTLI_MIN_QUALITY: 0, BROTLI_MAX_QUALITY: 11, BROTLI_DEFAULT_QUALITY: 11, BROTLI_MIN_WINDOW_BITS: 10, BROTLI_MAX_WINDOW_BITS: 24, BROTLI_LARGE_MAX_WINDOW_BITS: 30, BROTLI_DEFAULT_WINDOW: 22, BROTLI_MIN_INPUT_BLOCK_BITS: 16, BROTLI_MAX_INPUT_BLOCK_BITS: 24, BROTLI_PARAM_MODE: 0, BROTLI_PARAM_QUALITY: 1, BROTLI_PARAM_LGWIN: 2, BROTLI_PARAM_LGBLOCK: 3, BROTLI_PARAM_DISABLE_LITERAL_CONTEXT_MODELING: 4, BROTLI_PARAM_SIZE_HINT: 5, BROTLI_PARAM_LARGE_WINDOW: 6, BROTLI_PARAM_NPOSTFIX: 7, BROTLI_PARAM_NDIRECT: 8, BROTLI_DECODER_RESULT_ERROR: 0, BROTLI_DECODER_RESULT_SUCCESS: 1, BROTLI_DECODER_RESULT_NEEDS_MORE_INPUT: 2, BROTLI_DECODER_RESULT_NEEDS_MORE_OUTPUT: 3, BROTLI_DECODER_PARAM_DISABLE_RING_BUFFER_REALLOCATION: 0, BROTLI_DECODER_PARAM_LARGE_WINDOW: 1, BROTLI_DECODER_NO_ERROR: 0, BROTLI_DECODER_SUCCESS: 1, BROTLI_DECODER_NEEDS_MORE_INPUT: 2, BROTLI_DECODER_NEEDS_MORE_OUTPUT: 3, BROTLI_DECODER_ERROR_FORMAT_EXUBERANT_NIBBLE: -1, BROTLI_DECODER_ERROR_FORMAT_RESERVED: -2, BROTLI_DECODER_ERROR_FORMAT_EXUBERANT_META_NIBBLE: -3, BROTLI_DECODER_ERROR_FORMAT_SIMPLE_HUFFMAN_ALPHABET: -4, BROTLI_DECODER_ERROR_FORMAT_SIMPLE_HUFFMAN_SAME: -5, BROTLI_DECODER_ERROR_FORMAT_CL_SPACE: -6, BROTLI_DECODER_ERROR_FORMAT_HUFFMAN_SPACE: -7, BROTLI_DECODER_ERROR_FORMAT_CONTEXT_MAP_REPEAT: -8, BROTLI_DECODER_ERROR_FORMAT_BLOCK_LENGTH_1: -9, BROTLI_DECODER_ERROR_FORMAT_BLOCK_LENGTH_2: -10, BROTLI_DECODER_ERROR_FORMAT_TRANSFORM: -11, BROTLI_DECODER_ERROR_FORMAT_DICTIONARY: -12, BROTLI_DECODER_ERROR_FORMAT_WINDOW_BITS: -13, BROTLI_DECODER_ERROR_FORMAT_PADDING_1: -14, BROTLI_DECODER_ERROR_FORMAT_PADDING_2: -15, BROTLI_DECODER_ERROR_FORMAT_DISTANCE: -16, BROTLI_DECODER_ERROR_DICTIONARY_NOT_SET: -19, BROTLI_DECODER_ERROR_INVALID_ARGUMENTS: -20, BROTLI_DECODER_ERROR_ALLOC_CONTEXT_MODES: -21, BROTLI_DECODER_ERROR_ALLOC_TREE_GROUPS: -22, BROTLI_DECODER_ERROR_ALLOC_CONTEXT_MAP: -25, BROTLI_DECODER_ERROR_ALLOC_RING_BUFFER_1: -26, BROTLI_DECODER_ERROR_ALLOC_RING_BUFFER_2: -27, BROTLI_DECODER_ERROR_ALLOC_BLOCK_TYPE_TREES: -30, BROTLI_DECODER_ERROR_UNREACHABLE: -31 }, ta));
-    });
-    var Ps = d2((f2) => {
-      "use strict";
-      var ia = f2 && f2.__createBinding || (Object.create ? (function(s2, e2, t2, i2) {
-        i2 === void 0 && (i2 = t2);
-        var r2 = Object.getOwnPropertyDescriptor(e2, t2);
-        (!r2 || ("get" in r2 ? !e2.__esModule : r2.writable || r2.configurable)) && (r2 = { enumerable: true, get: function() {
-          return e2[t2];
-        } }), Object.defineProperty(s2, i2, r2);
-      }) : (function(s2, e2, t2, i2) {
-        i2 === void 0 && (i2 = t2), s2[i2] = e2[t2];
-      })), sa = f2 && f2.__setModuleDefault || (Object.create ? (function(s2, e2) {
-        Object.defineProperty(s2, "default", { enumerable: true, value: e2 });
-      }) : function(s2, e2) {
-        s2.default = e2;
-      }), ra = f2 && f2.__importStar || /* @__PURE__ */ (function() {
-        var s2 = function(e2) {
-          return s2 = Object.getOwnPropertyNames || function(t2) {
-            var i2 = [];
-            for (var r2 in t2) Object.prototype.hasOwnProperty.call(t2, r2) && (i2[i2.length] = r2);
-            return i2;
-          }, s2(e2);
-        };
-        return function(e2) {
-          if (e2 && e2.__esModule) return e2;
-          var t2 = {};
-          if (e2 != null) for (var i2 = s2(e2), r2 = 0; r2 < i2.length; r2++) i2[r2] !== "default" && ia(t2, e2, i2[r2]);
-          return sa(t2, e2), t2;
-        };
-      })(), na = f2 && f2.__importDefault || function(s2) {
-        return s2 && s2.__esModule ? s2 : { default: s2 };
-      };
-      Object.defineProperty(f2, "__esModule", { value: true });
-      f2.ZstdDecompress = f2.ZstdCompress = f2.BrotliDecompress = f2.BrotliCompress = f2.Unzip = f2.InflateRaw = f2.DeflateRaw = f2.Gunzip = f2.Gzip = f2.Inflate = f2.Deflate = f2.Zlib = f2.ZlibError = f2.constants = void 0;
-      var _s = na(require("assert")), Ae = require("buffer"), oa = We(), Hr = ra(require("zlib")), te = ds(), aa = ds();
-      Object.defineProperty(f2, "constants", { enumerable: true, get: function() {
-        return aa.constants;
-      } });
-      var ha = Ae.Buffer.concat, Gr = Object.getOwnPropertyDescriptor(Ae.Buffer, "concat"), la = (s2) => s2, ms = Gr?.writable === true || Gr?.set !== void 0 ? (s2) => {
-        Ae.Buffer.concat = s2 ? la : ha;
-      } : (s2) => {
-      }, Ie = /* @__PURE__ */ Symbol("_superWrite"), Fe = class extends Error {
-        code;
-        errno;
-        constructor(e2, t2) {
-          super("zlib: " + e2.message, { cause: e2 }), this.code = e2.code, this.errno = e2.errno, this.code || (this.code = "ZLIB_ERROR"), this.message = "zlib: " + e2.message, Error.captureStackTrace(this, t2 ?? this.constructor);
-        }
-        get name() {
-          return "ZlibError";
-        }
-      };
-      f2.ZlibError = Fe;
-      var ps = /* @__PURE__ */ Symbol("flushFlag"), St = class extends oa.Minipass {
-        #e = false;
-        #i = false;
-        #s;
-        #n;
-        #r;
-        #t;
-        #o;
-        get sawError() {
-          return this.#e;
-        }
-        get handle() {
-          return this.#t;
-        }
-        get flushFlag() {
-          return this.#s;
-        }
-        constructor(e2, t2) {
-          if (!e2 || typeof e2 != "object") throw new TypeError("invalid options for ZlibBase constructor");
-          if (super(e2), this.#s = e2.flush ?? 0, this.#n = e2.finishFlush ?? 0, this.#r = e2.fullFlushFlag ?? 0, typeof Hr[t2] != "function") throw new TypeError("Compression method not supported: " + t2);
-          try {
-            this.#t = new Hr[t2](e2);
-          } catch (i2) {
-            throw new Fe(i2, this.constructor);
-          }
-          this.#o = (i2) => {
-            this.#e || (this.#e = true, this.close(), this.emit("error", i2));
-          }, this.#t?.on("error", (i2) => this.#o(new Fe(i2))), this.once("end", () => this.close);
-        }
-        close() {
-          this.#t && (this.#t.close(), this.#t = void 0, this.emit("close"));
-        }
-        reset() {
-          if (!this.#e) return (0, _s.default)(this.#t, "zlib binding closed"), this.#t.reset?.();
-        }
-        flush(e2) {
-          this.ended || (typeof e2 != "number" && (e2 = this.#r), this.write(Object.assign(Ae.Buffer.alloc(0), { [ps]: e2 })));
-        }
-        end(e2, t2, i2) {
-          return typeof e2 == "function" && (i2 = e2, t2 = void 0, e2 = void 0), typeof t2 == "function" && (i2 = t2, t2 = void 0), e2 && (t2 ? this.write(e2, t2) : this.write(e2)), this.flush(this.#n), this.#i = true, super.end(i2);
-        }
-        get ended() {
-          return this.#i;
-        }
-        [Ie](e2) {
-          return super.write(e2);
-        }
-        write(e2, t2, i2) {
-          if (typeof t2 == "function" && (i2 = t2, t2 = "utf8"), typeof e2 == "string" && (e2 = Ae.Buffer.from(e2, t2)), this.#e) return;
-          (0, _s.default)(this.#t, "zlib binding closed");
-          let r2 = this.#t._handle, n2 = r2.close;
-          r2.close = () => {
-          };
-          let o2 = this.#t.close;
-          this.#t.close = () => {
-          }, ms(true);
-          let a2;
-          try {
-            let l2 = typeof e2[ps] == "number" ? e2[ps] : this.#s;
-            a2 = this.#t._processChunk(e2, l2), ms(false);
-          } catch (l2) {
-            ms(false), this.#o(new Fe(l2, this.write));
-          } finally {
-            this.#t && (this.#t._handle = r2, r2.close = n2, this.#t.close = o2, this.#t.removeAllListeners("error"));
-          }
-          this.#t && this.#t.on("error", (l2) => this.#o(new Fe(l2, this.write)));
-          let h2;
-          if (a2) if (Array.isArray(a2) && a2.length > 0) {
-            let l2 = a2[0];
-            h2 = this[Ie](Ae.Buffer.from(l2));
-            for (let c2 = 1; c2 < a2.length; c2++) h2 = this[Ie](a2[c2]);
-          } else h2 = this[Ie](Ae.Buffer.from(a2));
-          return i2 && i2(), h2;
-        }
-      }, ie = class extends St {
-        #e;
-        #i;
-        constructor(e2, t2) {
-          e2 = e2 || {}, e2.flush = e2.flush || te.constants.Z_NO_FLUSH, e2.finishFlush = e2.finishFlush || te.constants.Z_FINISH, e2.fullFlushFlag = te.constants.Z_FULL_FLUSH, super(e2, t2), this.#e = e2.level, this.#i = e2.strategy;
-        }
-        params(e2, t2) {
-          if (!this.sawError) {
-            if (!this.handle) throw new Error("cannot switch params when binding is closed");
-            if (!this.handle.params) throw new Error("not supported in this implementation");
-            if (this.#e !== e2 || this.#i !== t2) {
-              this.flush(te.constants.Z_SYNC_FLUSH), (0, _s.default)(this.handle, "zlib binding closed");
-              let i2 = this.handle.flush;
-              this.handle.flush = (r2, n2) => {
-                typeof r2 == "function" && (n2 = r2, r2 = this.flushFlag), this.flush(r2), n2?.();
-              };
-              try {
-                this.handle.params(e2, t2);
-              } finally {
-                this.handle.flush = i2;
-              }
-              this.handle && (this.#e = e2, this.#i = t2);
-            }
-          }
-        }
-      };
-      f2.Zlib = ie;
-      var ws = class extends ie {
-        constructor(e2) {
-          super(e2, "Deflate");
-        }
-      };
-      f2.Deflate = ws;
-      var ys = class extends ie {
-        constructor(e2) {
-          super(e2, "Inflate");
-        }
-      };
-      f2.Inflate = ys;
-      var Es = class extends ie {
-        #e;
-        constructor(e2) {
-          super(e2, "Gzip"), this.#e = e2 && !!e2.portable;
-        }
-        [Ie](e2) {
-          return this.#e ? (this.#e = false, e2[9] = 255, super[Ie](e2)) : super[Ie](e2);
-        }
-      };
-      f2.Gzip = Es;
-      var bs = class extends ie {
-        constructor(e2) {
-          super(e2, "Gunzip");
-        }
-      };
-      f2.Gunzip = bs;
-      var Ss = class extends ie {
-        constructor(e2) {
-          super(e2, "DeflateRaw");
-        }
-      };
-      f2.DeflateRaw = Ss;
-      var gs = class extends ie {
-        constructor(e2) {
-          super(e2, "InflateRaw");
-        }
-      };
-      f2.InflateRaw = gs;
-      var Rs = class extends ie {
-        constructor(e2) {
-          super(e2, "Unzip");
-        }
-      };
-      f2.Unzip = Rs;
-      var ei = class extends St {
-        constructor(e2, t2) {
-          e2 = e2 || {}, e2.flush = e2.flush || te.constants.BROTLI_OPERATION_PROCESS, e2.finishFlush = e2.finishFlush || te.constants.BROTLI_OPERATION_FINISH, e2.fullFlushFlag = te.constants.BROTLI_OPERATION_FLUSH, super(e2, t2);
-        }
-      }, Os = class extends ei {
-        constructor(e2) {
-          super(e2, "BrotliCompress");
-        }
-      };
-      f2.BrotliCompress = Os;
-      var vs = class extends ei {
-        constructor(e2) {
-          super(e2, "BrotliDecompress");
-        }
-      };
-      f2.BrotliDecompress = vs;
-      var ti = class extends St {
-        constructor(e2, t2) {
-          e2 = e2 || {}, e2.flush = e2.flush || te.constants.ZSTD_e_continue, e2.finishFlush = e2.finishFlush || te.constants.ZSTD_e_end, e2.fullFlushFlag = te.constants.ZSTD_e_flush, super(e2, t2);
-        }
-      }, Ts = class extends ti {
-        constructor(e2) {
-          super(e2, "ZstdCompress");
-        }
-      };
-      f2.ZstdCompress = Ts;
-      var Ds = class extends ti {
-        constructor(e2) {
-          super(e2, "ZstdDecompress");
-        }
-      };
-      f2.ZstdDecompress = Ds;
-    });
-    var Kr = d2((Xe) => {
-      "use strict";
-      Object.defineProperty(Xe, "__esModule", { value: true });
-      Xe.parse = Xe.encode = void 0;
-      var ca = (s2, e2) => {
-        if (Number.isSafeInteger(s2)) s2 < 0 ? fa(s2, e2) : ua(s2, e2);
+      Object.defineProperty(te, "__esModule", { value: true });
+      te.parse = te.encode = void 0;
+      var er = (i2, e2) => {
+        if (Number.isSafeInteger(i2)) i2 < 0 ? ir(i2, e2) : tr(i2, e2);
         else throw Error("cannot encode number outside of javascript safe integer range");
         return e2;
       };
-      Xe.encode = ca;
-      var ua = (s2, e2) => {
+      te.encode = er;
+      var tr = (i2, e2) => {
         e2[0] = 128;
-        for (var t2 = e2.length; t2 > 1; t2--) e2[t2 - 1] = s2 & 255, s2 = Math.floor(s2 / 256);
-      }, fa = (s2, e2) => {
+        for (var t2 = e2.length; t2 > 1; t2--) e2[t2 - 1] = i2 & 255, i2 = Math.floor(i2 / 256);
+      }, ir = (i2, e2) => {
         e2[0] = 255;
         var t2 = false;
-        s2 = s2 * -1;
-        for (var i2 = e2.length; i2 > 1; i2--) {
-          var r2 = s2 & 255;
-          s2 = Math.floor(s2 / 256), t2 ? e2[i2 - 1] = Zr(r2) : r2 === 0 ? e2[i2 - 1] = 0 : (t2 = true, e2[i2 - 1] = Yr(r2));
+        i2 = i2 * -1;
+        for (var n2 = e2.length; n2 > 1; n2--) {
+          var r2 = i2 & 255;
+          i2 = Math.floor(i2 / 256), t2 ? e2[n2 - 1] = li(r2) : r2 === 0 ? e2[n2 - 1] = 0 : (t2 = true, e2[n2 - 1] = hi(r2));
         }
-      }, da = (s2) => {
-        let e2 = s2[0], t2 = e2 === 128 ? pa(s2.subarray(1, s2.length)) : e2 === 255 ? ma(s2) : null;
+      }, nr = (i2) => {
+        let e2 = i2[0], t2 = e2 === 128 ? sr(i2.subarray(1, i2.length)) : e2 === 255 ? rr(i2) : null;
         if (t2 === null) throw Error("invalid base256 encoding");
         if (!Number.isSafeInteger(t2)) throw Error("parsed number outside of javascript safe integer range");
         return t2;
       };
-      Xe.parse = da;
-      var ma = (s2) => {
-        for (var e2 = s2.length, t2 = 0, i2 = false, r2 = e2 - 1; r2 > -1; r2--) {
-          var n2 = Number(s2[r2]), o2;
-          i2 ? o2 = Zr(n2) : n2 === 0 ? o2 = n2 : (i2 = true, o2 = Yr(n2)), o2 !== 0 && (t2 -= o2 * Math.pow(256, e2 - r2 - 1));
+      te.parse = nr;
+      var rr = (i2) => {
+        for (var e2 = i2.length, t2 = 0, n2 = false, r2 = e2 - 1; r2 > -1; r2--) {
+          var s2 = Number(i2[r2]), o2;
+          n2 ? o2 = li(s2) : s2 === 0 ? o2 = s2 : (n2 = true, o2 = hi(s2)), o2 !== 0 && (t2 -= o2 * Math.pow(256, e2 - r2 - 1));
         }
         return t2;
-      }, pa = (s2) => {
-        for (var e2 = s2.length, t2 = 0, i2 = e2 - 1; i2 > -1; i2--) {
-          var r2 = Number(s2[i2]);
-          r2 !== 0 && (t2 += r2 * Math.pow(256, e2 - i2 - 1));
+      }, sr = (i2) => {
+        for (var e2 = i2.length, t2 = 0, n2 = e2 - 1; n2 > -1; n2--) {
+          var r2 = Number(i2[n2]);
+          r2 !== 0 && (t2 += r2 * Math.pow(256, e2 - n2 - 1));
         }
         return t2;
-      }, Zr = (s2) => (255 ^ s2) & 255, Yr = (s2) => (255 ^ s2) + 1 & 255;
+      }, li = (i2) => (255 ^ i2) & 255, hi = (i2) => (255 ^ i2) + 1 & 255;
     });
-    var Ns = d2((C2) => {
+    var C2 = w2((g2) => {
       "use strict";
-      Object.defineProperty(C2, "__esModule", { value: true });
-      C2.code = C2.name = C2.normalFsTypes = C2.isName = C2.isCode = void 0;
-      var _a = (s2) => C2.name.has(s2);
-      C2.isCode = _a;
-      var wa = (s2) => C2.code.has(s2);
-      C2.isName = wa;
-      C2.normalFsTypes = /* @__PURE__ */ new Set(["0", "", "1", "2", "3", "4", "5", "6", "7", "D"]);
-      C2.name = /* @__PURE__ */ new Map([["0", "File"], ["", "OldFile"], ["1", "Link"], ["2", "SymbolicLink"], ["3", "CharacterDevice"], ["4", "BlockDevice"], ["5", "Directory"], ["6", "FIFO"], ["7", "ContiguousFile"], ["g", "GlobalExtendedHeader"], ["x", "ExtendedHeader"], ["A", "SolarisACL"], ["D", "GNUDumpDir"], ["I", "Inode"], ["K", "NextFileHasLongLinkpath"], ["L", "NextFileHasLongPath"], ["M", "ContinuationFile"], ["N", "OldGnuLongPath"], ["S", "SparseFile"], ["V", "TapeVolumeHeader"], ["X", "OldExtendedHeader"]]);
-      C2.code = new Map(Array.from(C2.name).map((s2) => [s2[1], s2[0]]));
+      Object.defineProperty(g2, "__esModule", { value: true });
+      g2.relative = g2.resolve = g2.isAbsolute = g2.basename = g2.dirname = g2.join = g2.normalize = void 0;
+      var or = (i2) => {
+        let e2 = i2.charCodeAt(0) === 47, t2 = [];
+        for (let s2 of i2.split("/")) s2 === "" || s2 === "." || (s2 !== ".." ? t2.push(s2) : t2.length && t2[t2.length - 1] !== ".." ? t2.pop() : e2 || t2.push(s2));
+        let n2 = t2.length && i2.charCodeAt(i2.length - 1) === 47, r2 = t2.join("/") + (n2 ? "/" : "");
+        return e2 ? "/" + r2 : r2 || (i2.endsWith("/") ? "./" : ".");
+      };
+      g2.normalize = or;
+      var ar = (...i2) => (0, g2.normalize)(i2.filter((e2) => e2).join("/"));
+      g2.join = ar;
+      var cr = (i2) => {
+        let e2 = i2.length;
+        for (; e2 > 1 && i2.charCodeAt(e2 - 1) === 47; ) e2--;
+        let t2 = i2.lastIndexOf("/", e2 - 1);
+        return t2 === -1 ? "." : t2 === 0 ? "/" : t2 === 1 && i2.charCodeAt(0) === 47 ? "//" : i2.slice(0, t2);
+      };
+      g2.dirname = cr;
+      var lr = (i2) => {
+        let e2 = i2.length;
+        for (; e2 > 0 && i2.charCodeAt(e2 - 1) === 47; ) e2--;
+        return i2.slice(i2.lastIndexOf("/", e2 - 1) + 1, e2);
+      };
+      g2.basename = lr;
+      var hr = (i2) => i2.charCodeAt(0) === 47;
+      g2.isAbsolute = hr;
+      var dr = (...i2) => {
+        let e2 = "";
+        for (let n2 = i2.length - 1; n2 >= 0 && !(0, g2.isAbsolute)(e2); n2--) {
+          let r2 = i2[n2];
+          r2 && (e2 = e2 ? r2 + "/" + e2 : r2);
+        }
+        let t2 = (0, g2.normalize)(e2);
+        return t2.length > 1 && t2.endsWith("/") ? t2.slice(0, -1) : t2;
+      };
+      g2.resolve = dr;
+      var ur = (i2, e2) => {
+        let t2 = (0, g2.resolve)(i2).split("/"), n2 = (0, g2.resolve)(e2).split("/");
+        t2[t2.length - 1] || t2.pop(), n2[n2.length - 1] || n2.pop();
+        let r2 = 0;
+        for (; r2 < t2.length && r2 < n2.length && t2[r2] === n2[r2]; ) r2++;
+        return [...Array.from({ length: t2.length - r2 }, () => ".."), ...n2.slice(r2)].join("/");
+      };
+      g2.relative = ur;
     });
-    var et = d2((se) => {
+    var gt = w2((O) => {
       "use strict";
-      var ya = se && se.__createBinding || (Object.create ? (function(s2, e2, t2, i2) {
-        i2 === void 0 && (i2 = t2);
+      Object.defineProperty(O, "__esModule", { value: true });
+      O.code = O.name = O.normalFsTypes = O.isName = O.isCode = void 0;
+      var fr = (i2) => O.name.has(i2);
+      O.isCode = fr;
+      var pr = (i2) => O.code.has(i2);
+      O.isName = pr;
+      O.normalFsTypes = /* @__PURE__ */ new Set(["0", "", "1", "2", "3", "4", "5", "6", "7", "D"]);
+      O.name = /* @__PURE__ */ new Map([["0", "File"], ["", "OldFile"], ["1", "Link"], ["2", "SymbolicLink"], ["3", "CharacterDevice"], ["4", "BlockDevice"], ["5", "Directory"], ["6", "FIFO"], ["7", "ContiguousFile"], ["g", "GlobalExtendedHeader"], ["x", "ExtendedHeader"], ["A", "SolarisACL"], ["D", "GNUDumpDir"], ["I", "Inode"], ["K", "NextFileHasLongLinkpath"], ["L", "NextFileHasLongPath"], ["M", "ContinuationFile"], ["N", "OldGnuLongPath"], ["S", "SparseFile"], ["V", "TapeVolumeHeader"], ["X", "OldExtendedHeader"]]);
+      O.code = new Map(Array.from(O.name).map((i2) => [i2[1], i2[0]]));
+    });
+    var ne = w2((q) => {
+      "use strict";
+      var mr = q && q.__createBinding || (Object.create ? (function(i2, e2, t2, n2) {
+        n2 === void 0 && (n2 = t2);
         var r2 = Object.getOwnPropertyDescriptor(e2, t2);
         (!r2 || ("get" in r2 ? !e2.__esModule : r2.writable || r2.configurable)) && (r2 = { enumerable: true, get: function() {
           return e2[t2];
-        } }), Object.defineProperty(s2, i2, r2);
-      }) : (function(s2, e2, t2, i2) {
-        i2 === void 0 && (i2 = t2), s2[i2] = e2[t2];
-      })), Ea = se && se.__setModuleDefault || (Object.create ? (function(s2, e2) {
-        Object.defineProperty(s2, "default", { enumerable: true, value: e2 });
-      }) : function(s2, e2) {
-        s2.default = e2;
-      }), Vr = se && se.__importStar || /* @__PURE__ */ (function() {
-        var s2 = function(e2) {
-          return s2 = Object.getOwnPropertyNames || function(t2) {
-            var i2 = [];
-            for (var r2 in t2) Object.prototype.hasOwnProperty.call(t2, r2) && (i2[i2.length] = r2);
-            return i2;
-          }, s2(e2);
+        } }), Object.defineProperty(i2, n2, r2);
+      }) : (function(i2, e2, t2, n2) {
+        n2 === void 0 && (n2 = t2), i2[n2] = e2[t2];
+      })), yr = q && q.__setModuleDefault || (Object.create ? (function(i2, e2) {
+        Object.defineProperty(i2, "default", { enumerable: true, value: e2 });
+      }) : function(i2, e2) {
+        i2.default = e2;
+      }), ui = q && q.__importStar || /* @__PURE__ */ (function() {
+        var i2 = function(e2) {
+          return i2 = Object.getOwnPropertyNames || function(t2) {
+            var n2 = [];
+            for (var r2 in t2) Object.prototype.hasOwnProperty.call(t2, r2) && (n2[n2.length] = r2);
+            return n2;
+          }, i2(e2);
         };
         return function(e2) {
           if (e2 && e2.__esModule) return e2;
           var t2 = {};
-          if (e2 != null) for (var i2 = s2(e2), r2 = 0; r2 < i2.length; r2++) i2[r2] !== "default" && ya(t2, e2, i2[r2]);
-          return Ea(t2, e2), t2;
+          if (e2 != null) for (var n2 = i2(e2), r2 = 0; r2 < n2.length; r2++) n2[r2] !== "default" && mr(t2, e2, n2[r2]);
+          return yr(t2, e2), t2;
         };
       })();
-      Object.defineProperty(se, "__esModule", { value: true });
-      se.Header = void 0;
-      var Qe = require("node:path"), $r = Vr(Kr()), Je = Vr(Ns()), ba = (s2) => s2 === void 0 || s2 < 0 ? void 0 : s2, As = class {
+      Object.defineProperty(q, "__esModule", { value: true });
+      q.Header = void 0;
+      var A2 = $(), fi = ui(di()), _e = C2(), ie = ui(gt()), wr = (i2) => i2 === void 0 || i2 < 0 ? void 0 : i2, St = class {
         cksumValid = false;
         needPax = false;
         nullBlock = false;
@@ -116222,68 +115485,72 @@ var require_index_min3 = __commonJS({
         mtime;
         charset;
         comment;
-        constructor(e2, t2 = 0, i2, r2) {
-          Buffer.isBuffer(e2) ? this.decode(e2, t2 || 0, i2, r2) : e2 && this.#i(e2);
+        constructor(e2, t2 = 0, n2, r2) {
+          (0, A2.isUint8Array)(e2) ? this.decode(e2, t2 || 0, n2, r2) : e2 && this.#t(e2);
         }
-        decode(e2, t2, i2, r2) {
+        decode(e2, t2, n2, r2) {
           if (t2 || (t2 = 0), !e2 || !(e2.length >= t2 + 512)) throw new Error("need 512 bytes for header");
-          let n2 = Ce(e2, t2 + 156, 1), o2 = Je.normalFsTypes.has(n2), a2 = o2 ? i2 : void 0, h2 = o2 ? r2 : void 0;
-          if (this.path = a2?.path ?? Ce(e2, t2, 100), this.mode = a2?.mode ?? h2?.mode ?? Se(e2, t2 + 100, 8), this.uid = a2?.uid ?? h2?.uid ?? Se(e2, t2 + 108, 8), this.gid = a2?.gid ?? h2?.gid ?? Se(e2, t2 + 116, 8), this.size = ba(a2?.size ?? h2?.size ?? Se(e2, t2 + 124, 12)), this.mtime = a2?.mtime ?? h2?.mtime ?? Ms(e2, t2 + 136, 12), this.cksum = Se(e2, t2 + 148, 12), h2 && this.#i(h2, true), a2 && this.#i(a2), Je.isCode(n2) && (this.#e = n2 || "0"), this.#e === "0" && this.path.slice(-1) === "/" && (this.#e = "5"), this.#e === "5" && (this.size = 0), this.linkpath = Ce(e2, t2 + 157, 100), e2.subarray(t2 + 257, t2 + 265).toString() === "ustar\x0000") if (this.uname = a2?.uname ?? h2?.uname ?? Ce(e2, t2 + 265, 32), this.gname = a2?.gname ?? h2?.gname ?? Ce(e2, t2 + 297, 32), this.devmaj = a2?.devmaj ?? h2?.devmaj ?? Se(e2, t2 + 329, 8) ?? 0, this.devmin = a2?.devmin ?? h2?.devmin ?? Se(e2, t2 + 337, 8) ?? 0, e2[t2 + 475] !== 0) {
-            let c2 = Ce(e2, t2 + 345, 155);
-            this.path = c2 + "/" + this.path;
+          let s2 = N(e2, t2 + 156, 1), o2 = ie.normalFsTypes.has(s2), a2 = o2 ? n2 : void 0, c2 = o2 ? r2 : void 0;
+          if (this.path = a2?.path ?? N(e2, t2, 100), this.mode = a2?.mode ?? c2?.mode ?? D(e2, t2 + 100, 8), this.uid = a2?.uid ?? c2?.uid ?? D(e2, t2 + 108, 8), this.gid = a2?.gid ?? c2?.gid ?? D(e2, t2 + 116, 8), this.size = wr(a2?.size ?? D(e2, t2 + 124, 12)), this.mtime = a2?.mtime ?? c2?.mtime ?? bt(e2, t2 + 136, 12), this.cksum = D(e2, t2 + 148, 12), c2 && this.#t(c2, true), a2 && this.#t(a2), ie.isCode(s2) && (this.#e = s2 || "0"), this.#e === "0" && this.path.slice(-1) === "/" && (this.#e = "5"), this.#e === "5" && (this.size = 0), this.linkpath = N(e2, t2 + 157, 100), (0, A2.decodeUtf8)(e2, t2 + 257, t2 + 265) === "ustar\x0000") if (this.uname = a2?.uname ?? c2?.uname ?? N(e2, t2 + 265, 32), this.gname = a2?.gname ?? c2?.gname ?? N(e2, t2 + 297, 32), this.devmaj = a2?.devmaj ?? c2?.devmaj ?? D(e2, t2 + 329, 8) ?? 0, this.devmin = a2?.devmin ?? c2?.devmin ?? D(e2, t2 + 337, 8) ?? 0, e2[t2 + 475] !== 0) {
+            let h2 = N(e2, t2 + 345, 155);
+            this.path = h2 + "/" + this.path;
           } else {
-            let c2 = Ce(e2, t2 + 345, 130);
-            c2 && (this.path = c2 + "/" + this.path), this.atime = i2?.atime ?? r2?.atime ?? Ms(e2, t2 + 476, 12), this.ctime = i2?.ctime ?? r2?.ctime ?? Ms(e2, t2 + 488, 12);
+            let h2 = N(e2, t2 + 345, 130);
+            h2 && (this.path = h2 + "/" + this.path), this.atime = n2?.atime ?? r2?.atime ?? bt(e2, t2 + 476, 12), this.ctime = n2?.ctime ?? r2?.ctime ?? bt(e2, t2 + 488, 12);
           }
           let l2 = 256;
-          for (let c2 = t2; c2 < t2 + 148; c2++) l2 += e2[c2];
-          for (let c2 = t2 + 156; c2 < t2 + 512; c2++) l2 += e2[c2];
+          for (let h2 = t2; h2 < t2 + 148; h2++) l2 += e2[h2];
+          for (let h2 = t2 + 156; h2 < t2 + 512; h2++) l2 += e2[h2];
           this.cksumValid = l2 === this.cksum, this.cksum === void 0 && l2 === 256 && (this.nullBlock = true);
         }
-        #i(e2, t2 = false) {
-          Object.assign(this, Object.fromEntries(Object.entries(e2).filter(([i2, r2]) => !(r2 == null || i2 === "size" && Number(r2) < 0 || i2 === "path" && t2 || i2 === "linkpath" && t2 || i2 === "global"))));
+        #t(e2, t2 = false) {
+          Object.assign(this, Object.fromEntries(Object.entries(e2).filter(([n2, r2]) => !(r2 == null || n2 === "size" && (t2 || Number(r2) < 0) || n2 === "path" && t2 || n2 === "linkpath" && t2 || n2 === "global"))));
         }
         encode(e2, t2 = 0) {
-          if (e2 || (e2 = this.block = Buffer.alloc(512)), this.#e === "Unsupported" && (this.#e = "0"), !(e2.length >= t2 + 512)) throw new Error("need 512 bytes for header");
-          let i2 = this.ctime || this.atime ? 130 : 155, r2 = Sa(this.path || "", i2), n2 = r2[0], o2 = r2[1];
-          this.needPax = !!r2[2], this.needPax = Be(e2, t2, 100, n2) || this.needPax, this.needPax = ge(e2, t2 + 100, 8, this.mode) || this.needPax, this.needPax = ge(e2, t2 + 108, 8, this.uid) || this.needPax, this.needPax = ge(e2, t2 + 116, 8, this.gid) || this.needPax, this.needPax = ge(e2, t2 + 124, 12, this.size) || this.needPax, this.needPax = Ls(e2, t2 + 136, 12, this.mtime) || this.needPax, e2[t2 + 156] = Number(this.#e.codePointAt(0)), this.needPax = Be(e2, t2 + 157, 100, this.linkpath) || this.needPax, e2.write("ustar\x0000", t2 + 257, 8), this.needPax = Be(e2, t2 + 265, 32, this.uname) || this.needPax, this.needPax = Be(e2, t2 + 297, 32, this.gname) || this.needPax, this.needPax = ge(e2, t2 + 329, 8, this.devmaj) || this.needPax, this.needPax = ge(e2, t2 + 337, 8, this.devmin) || this.needPax, this.needPax = Be(e2, t2 + 345, i2, o2) || this.needPax, e2[t2 + 475] !== 0 ? this.needPax = Be(e2, t2 + 345, 155, o2) || this.needPax : (this.needPax = Be(e2, t2 + 345, 130, o2) || this.needPax, this.needPax = Ls(e2, t2 + 476, 12, this.atime) || this.needPax, this.needPax = Ls(e2, t2 + 488, 12, this.ctime) || this.needPax);
+          if (e2 || (e2 = this.block = new Uint8Array(512)), this.#e === "Unsupported" && (this.#e = "0"), !(e2.length >= t2 + 512)) throw new Error("need 512 bytes for header");
+          let n2 = this.ctime || this.atime ? 130 : 155, r2 = _r(this.path || "", n2), s2 = r2[0], o2 = r2[1];
+          this.needPax = !!r2[2], this.needPax = G(e2, t2, 100, s2) || this.needPax, this.needPax = L(e2, t2 + 100, 8, this.mode) || this.needPax, this.needPax = L(e2, t2 + 108, 8, this.uid) || this.needPax, this.needPax = L(e2, t2 + 116, 8, this.gid) || this.needPax, this.needPax = L(e2, t2 + 124, 12, this.size) || this.needPax, this.needPax = vt(e2, t2 + 136, 12, this.mtime) || this.needPax, e2[t2 + 156] = Number(this.#e.codePointAt(0)), this.needPax = G(e2, t2 + 157, 100, this.linkpath) || this.needPax, (0, A2.writeAscii)("ustar\x0000", e2, t2 + 257), this.needPax = G(e2, t2 + 265, 32, this.uname) || this.needPax, this.needPax = G(e2, t2 + 297, 32, this.gname) || this.needPax, this.needPax = L(e2, t2 + 329, 8, this.devmaj) || this.needPax, this.needPax = L(e2, t2 + 337, 8, this.devmin) || this.needPax, this.needPax = G(e2, t2 + 345, n2, o2) || this.needPax, e2[t2 + 475] !== 0 ? this.needPax = G(e2, t2 + 345, 155, o2) || this.needPax : (this.needPax = G(e2, t2 + 345, 130, o2) || this.needPax, this.needPax = vt(e2, t2 + 476, 12, this.atime) || this.needPax, this.needPax = vt(e2, t2 + 488, 12, this.ctime) || this.needPax);
           let a2 = 256;
-          for (let h2 = t2; h2 < t2 + 148; h2++) a2 += e2[h2];
-          for (let h2 = t2 + 156; h2 < t2 + 512; h2++) a2 += e2[h2];
-          return this.cksum = a2, ge(e2, t2 + 148, 8, this.cksum), this.cksumValid = true, this.needPax;
+          for (let c2 = t2; c2 < t2 + 148; c2++) a2 += e2[c2];
+          for (let c2 = t2 + 156; c2 < t2 + 512; c2++) a2 += e2[c2];
+          return this.cksum = a2, L(e2, t2 + 148, 8, this.cksum), this.cksumValid = true, this.needPax;
         }
         get type() {
-          return this.#e === "Unsupported" ? this.#e : Je.name.get(this.#e);
+          return this.#e === "Unsupported" ? this.#e : ie.name.get(this.#e);
         }
         get typeKey() {
           return this.#e;
         }
         set type(e2) {
-          let t2 = String(Je.code.get(e2));
-          if (Je.isCode(t2) || t2 === "Unsupported") this.#e = t2;
-          else if (Je.isCode(e2)) this.#e = e2;
+          let t2 = String(ie.code.get(e2));
+          if (ie.isCode(t2) || t2 === "Unsupported") this.#e = t2;
+          else if (ie.isCode(e2)) this.#e = e2;
           else throw new TypeError("invalid entry type: " + e2);
         }
       };
-      se.Header = As;
-      var Sa = (s2, e2) => {
-        let i2 = s2, r2 = "", n2, o2 = Qe.posix.parse(s2).root || ".";
-        if (Buffer.byteLength(i2) < 100) n2 = [i2, r2, false];
+      q.Header = St;
+      var _r = (i2, e2) => {
+        let n2 = i2, r2 = "", s2, o2 = i2.charAt(0) === "/" ? "/" : ".";
+        if ((0, A2.utf8Length)(n2) < 100) s2 = [n2, r2, false];
         else {
-          r2 = Qe.posix.dirname(i2), i2 = Qe.posix.basename(i2);
+          r2 = (0, _e.dirname)(n2), n2 = (0, _e.basename)(n2);
           do
-            Buffer.byteLength(i2) <= 100 && Buffer.byteLength(r2) <= e2 ? n2 = [i2, r2, false] : Buffer.byteLength(i2) > 100 && Buffer.byteLength(r2) <= e2 ? n2 = [i2.slice(0, 99), r2, true] : (i2 = Qe.posix.join(Qe.posix.basename(r2), i2), r2 = Qe.posix.dirname(r2));
-          while (r2 !== o2 && n2 === void 0);
-          n2 || (n2 = [s2.slice(0, 99), "", true]);
+            (0, A2.utf8Length)(n2) <= 100 && (0, A2.utf8Length)(r2) <= e2 ? s2 = [n2, r2, false] : (0, A2.utf8Length)(n2) > 100 && (0, A2.utf8Length)(r2) <= e2 ? s2 = [n2.slice(0, 99), r2, true] : (n2 = (0, _e.join)((0, _e.basename)(r2), n2), r2 = (0, _e.dirname)(r2));
+          while (r2 !== o2 && s2 === void 0);
+          s2 || (s2 = [i2.slice(0, 99), "", true]);
         }
-        return n2;
-      }, Ce = (s2, e2, t2) => s2.subarray(e2, e2 + t2).toString("utf8").replace(/\0.*/, ""), Ms = (s2, e2, t2) => ga(Se(s2, e2, t2)), ga = (s2) => s2 === void 0 ? void 0 : new Date(s2 * 1e3), Se = (s2, e2, t2) => Number(s2[e2]) & 128 ? $r.parse(s2.subarray(e2, e2 + t2)) : Oa(s2, e2, t2), Ra = (s2) => isNaN(s2) ? void 0 : s2, Oa = (s2, e2, t2) => Ra(parseInt(s2.subarray(e2, e2 + t2).toString("utf8").replace(/\0.*$/, "").trim(), 8)), va = { 12: 8589934591, 8: 2097151 }, ge = (s2, e2, t2, i2) => i2 === void 0 ? false : i2 > va[t2] || i2 < 0 ? ($r.encode(i2, s2.subarray(e2, e2 + t2)), true) : (Ta(s2, e2, t2, i2), false), Ta = (s2, e2, t2, i2) => s2.write(Da(i2, t2), e2, t2, "ascii"), Da = (s2, e2) => Pa(Math.floor(s2).toString(8), e2), Pa = (s2, e2) => (s2.length === e2 - 1 ? s2 : new Array(e2 - s2.length - 1).join("0") + s2 + " ") + "\0", Ls = (s2, e2, t2, i2) => i2 === void 0 ? false : ge(s2, e2, t2, i2.getTime() / 1e3), Na = new Array(156).join("\0"), Be = (s2, e2, t2, i2) => i2 === void 0 ? false : (s2.write(i2 + Na, e2, t2, "utf8"), i2.length !== Buffer.byteLength(i2) || i2.length > t2);
+        return s2;
+      }, N = (i2, e2, t2) => {
+        let n2 = e2, r2 = Math.min(e2 + t2, i2.length);
+        for (; n2 < r2 && i2[n2] !== 0; ) n2++;
+        return (0, A2.decodeUtf8)(i2, e2, n2);
+      }, bt = (i2, e2, t2) => gr(D(i2, e2, t2)), gr = (i2) => i2 === void 0 ? void 0 : new Date(i2 * 1e3), D = (i2, e2, t2) => Number(i2[e2]) & 128 ? fi.parse(i2.subarray(e2, e2 + t2)) : vr(i2, e2, t2), br = (i2) => isNaN(i2) ? void 0 : i2, vr = (i2, e2, t2) => br(parseInt(N(i2, e2, t2).trim(), 8)), Sr = { 12: 8589934591, 8: 2097151 }, L = (i2, e2, t2, n2) => n2 === void 0 ? false : n2 > Sr[t2] || n2 < 0 ? (fi.encode(n2, i2.subarray(e2, e2 + t2)), true) : (kr(i2, e2, t2, n2), false), kr = (i2, e2, t2, n2) => (0, A2.writeAscii)(jr(n2, t2), i2, e2), jr = (i2, e2) => Or(Math.floor(i2).toString(8), e2), Or = (i2, e2) => (i2.length === e2 - 1 ? i2 : "0".repeat(e2 - i2.length - 2) + i2 + " ") + "\0", vt = (i2, e2, t2, n2) => n2 === void 0 ? false : L(i2, e2, t2, n2.getTime() / 1e3), G = (i2, e2, t2, n2) => n2 === void 0 ? false : ((0, A2.encodeUtf8Into)(n2, i2, e2, t2), n2.length !== (0, A2.utf8Length)(n2) || n2.length > t2);
     });
-    var si = d2((ii) => {
+    var Fe = w2((Me) => {
       "use strict";
-      Object.defineProperty(ii, "__esModule", { value: true });
-      ii.Pax = void 0;
-      var Ma = require("node:path"), La = et(), Is2 = class s2 {
+      Object.defineProperty(Me, "__esModule", { value: true });
+      Me.Pax = void 0;
+      var Pr = ne(), ge = $(), Er = C2(), Rr = /^\d+$/, kt = class i2 {
         atime;
         mtime;
         ctime;
@@ -116306,36 +115573,43 @@ var require_index_min3 = __commonJS({
         }
         encode() {
           let e2 = this.encodeBody();
-          if (e2 === "") return Buffer.allocUnsafe(0);
-          let t2 = Buffer.byteLength(e2), i2 = 512 * Math.ceil(1 + t2 / 512), r2 = Buffer.allocUnsafe(i2);
-          for (let n2 = 0; n2 < 512; n2++) r2[n2] = 0;
-          new La.Header({ path: ("PaxHeader/" + (0, Ma.basename)(this.path ?? "")).slice(0, 99), mode: this.mode || 420, uid: this.uid, gid: this.gid, size: t2, mtime: this.mtime, type: this.global ? "GlobalExtendedHeader" : "ExtendedHeader", linkpath: "", uname: this.uname || "", gname: this.gname || "", devmaj: 0, devmin: 0, atime: this.atime, ctime: this.ctime }).encode(r2), r2.write(e2, 512, t2, "utf8");
-          for (let n2 = t2 + 512; n2 < r2.length; n2++) r2[n2] = 0;
-          return r2;
+          if (e2 === "") return new Uint8Array(0);
+          let t2 = (0, ge.utf8Length)(e2), n2 = 512 * Math.ceil(1 + t2 / 512), r2 = new Uint8Array(n2);
+          return new Pr.Header({ path: ("PaxHeader/" + (0, Er.basename)(this.path ?? "")).slice(0, 99), mode: this.mode || 420, uid: this.uid, gid: this.gid, size: t2, mtime: this.mtime, type: this.global ? "GlobalExtendedHeader" : "ExtendedHeader", linkpath: "", uname: this.uname || "", gname: this.gname || "", devmaj: 0, devmin: 0, atime: this.atime, ctime: this.ctime }).encode(r2), (0, ge.encodeUtf8Into)(e2, r2, 512, t2), r2;
         }
         encodeBody() {
           return this.encodeField("path") + this.encodeField("ctime") + this.encodeField("atime") + this.encodeField("dev") + this.encodeField("ino") + this.encodeField("nlink") + this.encodeField("charset") + this.encodeField("comment") + this.encodeField("gid") + this.encodeField("gname") + this.encodeField("linkpath") + this.encodeField("mtime") + this.encodeField("size") + this.encodeField("uid") + this.encodeField("uname");
         }
         encodeField(e2) {
           if (this[e2] === void 0) return "";
-          let t2 = this[e2], i2 = t2 instanceof Date ? t2.getTime() / 1e3 : t2, r2 = " " + (e2 === "dev" || e2 === "ino" || e2 === "nlink" ? "SCHILY." : "") + e2 + "=" + i2 + `
-`, n2 = Buffer.byteLength(r2), o2 = Math.floor(Math.log(n2) / Math.log(10)) + 1;
-          return n2 + o2 >= Math.pow(10, o2) && (o2 += 1), o2 + n2 + r2;
+          let t2 = this[e2], n2 = typeof t2 == "object" ? t2.getTime() / 1e3 : t2, r2 = " " + (e2 === "dev" || e2 === "ino" || e2 === "nlink" ? "SCHILY." : "") + e2 + "=" + n2 + `
+`, s2 = (0, ge.utf8Length)(r2), o2 = Math.floor(Math.log(s2) / Math.log(10)) + 1;
+          return s2 + o2 >= Math.pow(10, o2) && (o2 += 1), o2 + s2 + r2;
         }
-        static parse(e2, t2, i2 = false) {
-          return new s2(Aa(Ia(e2), t2), i2);
+        static parse(e2, t2, n2 = false) {
+          return i2.parseBytes(new TextEncoder().encode(e2), t2, n2);
+        }
+        static parseBytes(e2, t2, n2 = false) {
+          return new i2(xr(Ar(e2), t2), n2);
         }
       };
-      ii.Pax = Is2;
-      var Aa = (s2, e2) => e2 ? Object.assign({}, e2, s2) : s2, Ia = (s2) => s2.replace(/\n$/, "").split(`
-`).reduce(Fa, /* @__PURE__ */ Object.create(null)), Fa = (s2, e2) => {
-        let t2 = parseInt(e2, 10);
-        if (t2 !== Buffer.byteLength(e2) + 1) return s2;
-        e2 = e2.slice((t2 + " ").length);
-        let i2 = e2.split("="), r2 = i2.shift();
-        if (!r2) return s2;
-        let n2 = r2.replace(/^SCHILY\.(dev|ino|nlink)/, "$1"), o2 = i2.join("=").replace(/\0.*/, "");
-        switch (n2) {
+      Me.Pax = kt;
+      var xr = (i2, e2) => e2 ? Object.assign({}, e2, i2) : i2, Ar = (i2) => {
+        let e2 = /* @__PURE__ */ Object.create(null), t2 = 0;
+        for (; t2 < i2.length; ) {
+          let n2 = t2;
+          for (; n2 < i2.length && i2[n2] >= 48 && i2[n2] <= 57; ) n2++;
+          if (n2 === t2 || i2[n2] !== 32) break;
+          let r2 = Number((0, ge.decodeUtf8)(i2, t2, n2)), s2 = t2 + r2;
+          if (s2 <= n2 + 1 || s2 > i2.length || i2[s2 - 1] !== 10) break;
+          Tr(e2, (0, ge.decodeUtf8)(i2, n2 + 1, s2 - 1)), t2 = s2;
+        }
+        return e2;
+      }, Tr = (i2, e2) => {
+        let t2 = e2.split("="), n2 = t2.shift();
+        if (!n2) return i2;
+        let r2 = n2.replace(/^SCHILY\.(dev|ino|nlink)/, "$1"), s2 = t2.join("="), o2 = s2.indexOf("\0"), a2 = o2 === -1 ? s2 : s2.slice(0, o2);
+        switch (r2) {
           case "path":
           case "linkpath":
           case "type":
@@ -116343,57 +115617,772 @@ var require_index_min3 = __commonJS({
           case "comment":
           case "gname":
           case "uname":
-            s2[n2] = o2;
+            i2[r2] = a2;
             break;
           case "ctime":
           case "atime":
           case "mtime":
-            s2[n2] = new Date(Number(o2) * 1e3);
+            let c2 = new Date(Number(a2) * 1e3);
+            isNaN(c2.getTime()) || (i2[r2] = c2);
             break;
           case "size":
-            let a2 = +o2;
-            a2 >= 0 && (s2[n2] = a2);
-            break;
           case "gid":
           case "uid":
           case "dev":
           case "ino":
           case "nlink":
           case "mode":
-            s2[n2] = +o2;
+            if (!Rr.test(a2.trim())) break;
+            let l2 = +a2;
+            if (!Number.isSafeInteger(l2)) break;
+            i2[r2] = l2;
             break;
         }
-        return s2;
+        return i2;
       };
     });
-    var tt = d2((ri) => {
+    var re = w2((ze) => {
       "use strict";
-      Object.defineProperty(ri, "__esModule", { value: true });
-      ri.normalizeWindowsPath = void 0;
-      var Ca = process.env.TESTING_TAR_FAKE_PLATFORM || process.platform;
-      ri.normalizeWindowsPath = Ca !== "win32" ? (s2) => String(s2) : (s2) => String(s2).replaceAll(/\\/g, "/");
+      Object.defineProperty(ze, "__esModule", { value: true });
+      ze.gzip = void 0;
+      ze.gzip = { name: "gzip", headLength: 2, detect: (i2) => i2[0] === 31 && i2[1] === 139, decompress: () => new DecompressionStream("gzip"), compress: (i2) => {
+        let e2 = new CompressionStream("gzip");
+        if (!i2?.portable) return e2;
+        let t2 = 0;
+        return { writable: e2.writable, readable: e2.readable.pipeThrough(new TransformStream({ transform: (n2, r2) => {
+          t2 <= 9 && t2 + n2.length > 9 && (n2[9 - t2] = 255), t2 += n2.length, r2.enqueue(n2);
+        } })) };
+      } };
     });
-    var Cs = d2((oi) => {
+    var B = w2((Y) => {
       "use strict";
-      Object.defineProperty(oi, "__esModule", { value: true });
-      oi.ReadEntry = void 0;
-      var Ba = We(), ni = tt(), Fs = class extends Ba.Minipass {
+      Object.defineProperty(Y, "__esModule", { value: true });
+      Y.dealias = Y.aliases = void 0;
+      Y.aliases = { C: "cwd", f: "file", z: "gzip", P: "preservePaths", U: "unlink", "strip-components": "strip", stripComponents: "strip", "keep-newer": "newer", keepNewer: "newer", "keep-newer-files": "newer", keepNewerFiles: "newer", k: "keep", "keep-existing": "keep", keepExisting: "keep", m: "noMtime", "no-mtime": "noMtime", p: "preserveOwner", L: "follow", h: "follow", onentry: "onEntry", onReadEntry: "onEntry" };
+      var qr = (i2) => {
+        let e2 = Object.assign(/* @__PURE__ */ Object.create(null), i2);
+        for (let [t2, n2] of Object.entries(Y.aliases)) e2[t2] !== void 0 && (e2[n2] ??= e2[t2]), delete e2[t2];
+        return e2.noChmod === false && (e2.chmod ??= true), delete e2.noChmod, e2;
+      };
+      Y.dealias = qr;
+    });
+    var Ce = w2((Ue) => {
+      "use strict";
+      Object.defineProperty(Ue, "__esModule", { value: true });
+      Ue.concat = void 0;
+      var Mr = (i2) => {
+        if (i2.length === 1) return i2[0].slice();
+        let e2 = 0;
+        for (let r2 of i2) e2 += r2.length;
+        let t2 = new Uint8Array(e2), n2 = 0;
+        for (let r2 of i2) t2.set(r2, n2), n2 += r2.length;
+        return t2;
+      };
+      Ue.concat = Mr;
+    });
+    var V = w2((se) => {
+      "use strict";
+      Object.defineProperty(se, "__esModule", { value: true });
+      se.countOption = se.ownOptions = void 0;
+      var Fr = (i2, e2) => Object.assign(/* @__PURE__ */ Object.create(null), i2, e2);
+      se.ownOptions = Fr;
+      var zr = (i2, e2, t2) => {
+        if (e2 == null || e2 === 0) return t2;
+        if (e2 === 1 / 0 || Number.isInteger(e2) && Number(e2) > 0) return e2;
+        throw new TypeError(`${i2} must be a positive integer`);
+      };
+      se.countOption = zr;
+    });
+    var ve = w2((I) => {
+      "use strict";
+      Object.defineProperty(I, "__esModule", { value: true });
+      I.ReadEntrySync = I.ReadEntry = I.EntryData = void 0;
+      var mi = Ce(), Ur = /* @__PURE__ */ new Set(["File", "OldFile", "Link", "SymbolicLink", "CharacterDevice", "BlockDevice", "Directory", "FIFO", "ContiguousFile", "GNUDumpDir"]), Ne = (i2) => i2.replaceAll("\\", "/"), be = class {
+        header;
         extended;
         globalExtended;
-        header;
-        startBlockSize;
-        blockRemain;
-        remain;
         type;
-        meta = false;
-        ignore = false;
         path;
         mode;
         uid;
         gid;
         uname;
         gname;
+        size;
+        mtime;
+        atime;
+        ctime;
+        linkpath;
+        devmaj;
+        devmin;
+        dev;
+        ino;
+        nlink;
+        absolute;
+        ignore;
+        invalid = false;
+        unsupported = false;
+        constructor(e2, t2, n2, r2 = false) {
+          if (!e2.path) throw new Error("no path provided for tar.ReadEntry");
+          this.header = e2, this.extended = t2, this.globalExtended = n2, this.type = e2.type, this.ignore = !Ur.has(this.type), this.path = r2 ? Ne(e2.path) : e2.path, this.mode = e2.mode && e2.mode & 4095, this.uid = e2.uid, this.gid = e2.gid, this.uname = e2.uname, this.gname = e2.gname, this.size = e2.size ?? 0, this.mtime = e2.mtime, this.atime = e2.atime, this.ctime = e2.ctime, this.linkpath = e2.linkpath ? r2 ? Ne(e2.linkpath) : e2.linkpath : void 0, this.devmaj = e2.devmaj, this.devmin = e2.devmin, n2 && this.#e(n2), t2 && (this.#e(t2), t2.path != null && (this.path = r2 ? Ne(t2.path) : t2.path), t2.linkpath != null && (this.linkpath = r2 ? Ne(t2.linkpath) : t2.linkpath));
+        }
+        #e(e2) {
+          e2.uid != null && (this.uid = e2.uid), e2.gid != null && (this.gid = e2.gid), e2.uname != null && (this.uname = e2.uname), e2.gname != null && (this.gname = e2.gname), e2.mtime != null && (this.mtime = e2.mtime), e2.atime != null && (this.atime = e2.atime), e2.ctime != null && (this.ctime = e2.ctime), e2.dev != null && (this.dev = e2.dev), e2.ino != null && (this.ino = e2.ino), e2.nlink != null && (this.nlink = e2.nlink);
+        }
+      };
+      I.EntryData = be;
+      var pi = new TextDecoder(), yi = (i2) => {
+        let e2 = "";
+        for (let t2 of i2) e2 += pi.decode(t2, { stream: true });
+        return e2 + pi.decode();
+      }, wi = () => new TypeError("Body has already been consumed"), jt = class extends be {
+        #e;
+        #t = false;
+        #i;
+        constructor(e2, t2, n2, r2, s2) {
+          super(e2, t2, n2, r2), this.#e = s2;
+        }
+        get bodyUsed() {
+          return this.#t;
+        }
+        get body() {
+          if (this.#i) return this.#i;
+          let e2 = false;
+          return this.#i = new ReadableStream({ pull: async (t2) => {
+            e2 || (this.#n(), e2 = true);
+            let [n2] = await this.#r(1);
+            n2 ? t2.enqueue(n2) : t2.close();
+          } }, { highWaterMark: 0 });
+        }
+        #n() {
+          if (this.#t) throw wi();
+          this.#t = true;
+        }
+        #s(e2, t2 = 1 / 0) {
+          let n2 = this.#e;
+          for (; n2 && e2.length < t2; ) {
+            let r2 = n2.readBody(this);
+            if (r2 === null) break;
+            if (r2 === void 0) return false;
+            e2.push(r2);
+          }
+          return true;
+        }
+        async #r(e2) {
+          let t2 = [];
+          for (; !this.#s(t2, e2); ) await this.#e?.fill();
+          return t2;
+        }
+        async bytes() {
+          this.#n();
+          let e2 = [];
+          for (; !this.#s(e2); ) await this.#e?.fill();
+          return (0, mi.concat)(e2);
+        }
+        async arrayBuffer() {
+          return (await this.bytes()).buffer;
+        }
+        async text() {
+          return this.#n(), yi(await this.#r());
+        }
+        async blob() {
+          return this.#n(), new Blob(await this.#r());
+        }
+      };
+      I.ReadEntry = jt;
+      var Ot = class extends be {
+        #e;
+        #t = false;
+        #i;
+        constructor(e2, t2, n2, r2, s2) {
+          super(e2, t2, n2, r2), this.#e = s2;
+        }
+        get bodyUsed() {
+          return this.#t;
+        }
+        get body() {
+          return this.#i ??= this.#n();
+        }
+        *#n() {
+          this.#s();
+          for (let e2; e2 = this.#e?.readBody(this); ) yield e2;
+        }
+        #s() {
+          if (this.#t) throw wi();
+          this.#t = true;
+        }
+        #r() {
+          this.#s();
+          let e2 = [];
+          for (let t2; t2 = this.#e?.readBody(this); ) e2.push(t2);
+          return e2;
+        }
+        bytes() {
+          return (0, mi.concat)(this.#r());
+        }
+        arrayBuffer() {
+          return this.bytes().buffer;
+        }
+        text() {
+          return yi(this.#r());
+        }
+      };
+      I.ReadEntrySync = Ot;
+    });
+    var oe = w2((K) => {
+      "use strict";
+      Object.defineProperty(K, "__esModule", { value: true });
+      K.warn = K.tarError = void 0;
+      var _i = (i2, e2, t2, n2) => (i2.file && (n2.file = i2.file), n2.code = typeof t2 == "object" && t2.code || e2, n2.tarCode = e2, n2), Cr = (i2, e2, t2, n2 = {}) => Object.assign(typeof t2 == "object" ? t2 : new Error(`${e2}: ${t2}`), _i(i2, e2, t2, n2));
+      K.tarError = Cr;
+      var Nr = (i2, e2, t2, n2 = {}) => {
+        let r2 = Object.hasOwn(n2, "recoverable") && n2.recoverable === false;
+        if (i2.strict || r2) throw (0, K.tarError)(i2, e2, t2, n2);
+        _i(i2, e2, t2, n2), typeof t2 == "object" && (n2 = Object.assign(t2, n2), t2 = t2.message), i2.onwarn?.(e2, t2, n2);
+      };
+      K.warn = Nr;
+    });
+    var Ie = w2((Be) => {
+      "use strict";
+      Object.defineProperty(Be, "__esModule", { value: true });
+      Be.Parser = void 0;
+      var Dr = $(), Lr = ne(), gi = Fe(), Br = V(), Ir = ve(), Hr = oe(), bi = 0, ae = 1, De = 2, Le = 3, vi = 4, Pt = { type: "entryEnd" }, Wr = { type: "end" }, $r = /* @__PURE__ */ new Set(["ExtendedHeader", "OldExtendedHeader", "GlobalExtendedHeader", "NextFileHasLongPath", "OldGnuLongPath", "NextFileHasLongLinkpath"]), Si = (i2) => {
+        let e2 = i2.indexOf(0);
+        return (0, Dr.decodeUtf8)(i2, 0, e2 === -1 ? i2.length : e2);
+      }, Et = class {
+        maxMetaEntrySize;
+        position = 0;
+        offset = 0;
+        #e;
+        #t;
+        #i;
+        #n = [];
+        #s;
+        #r = 0;
+        #o;
+        #a = 0;
+        #c = bi;
+        #l;
+        #d;
+        #y;
+        #w = 0;
+        #u = 0;
+        #h = 0;
+        #p;
+        #_;
+        #S;
+        #g;
+        #b = false;
+        #m;
+        #f = false;
+        #v = 0;
+        constructor(e2 = {}, t2) {
+          e2 = this.#e = (0, Br.ownOptions)(e2), this.maxMetaEntrySize = e2.maxMetaEntrySize || 1024 * 1024, this.#t = e2.filter;
+          let n2 = e2.platform === "win32";
+          this.#i = t2 ?? ((r2, s2, o2) => new Ir.EntryData(r2, s2, o2, n2));
+        }
+        warn(e2, t2, n2) {
+          (0, Hr.warn)(this.#e, e2, t2, n2);
+        }
+        push(e2) {
+          this.#b || this.#n.push(e2);
+        }
+        end() {
+          this.#b = true;
+        }
+        get bodyRemain() {
+          let e2 = this.#s, t2 = this.#c;
+          return t2 !== De && t2 !== Le || this.#n.length || e2 && this.#r < e2.length ? 0 : this.#h;
+        }
+        skipBody() {
+          this.#f = this.#c === De, this.offset += this.#h, this.#u = this.#h = 0, this.#k();
+        }
+        next() {
+          if (this.#f) return this.#f = false, Pt;
+          for (; ; ) {
+            let e2 = this.#s, t2 = this.#r;
+            if (!e2 || t2 === e2.length) {
+              if (e2 = this.#s = this.#n.shift(), t2 = this.#r = 0, !e2) {
+                if (!this.#b || this.#v === 2) return;
+                let h2 = this.#O();
+                if (h2) return h2;
+              }
+              continue;
+            }
+            let n2 = e2.length - t2, r2 = this.#c;
+            if (r2 <= ae) {
+              let h2;
+              if (this.#a === 0 && n2 >= 512) this.#r = t2 + 512, h2 = this.#j(e2, t2);
+              else {
+                let d2 = this.#o ??= new Uint8Array(512), f2 = Math.min(512 - this.#a, n2);
+                if (d2.set(e2.subarray(t2, t2 + f2), this.#a), this.#r = t2 + f2, this.#a += f2, this.#a < 512) continue;
+                this.#a = 0, h2 = this.#j(d2, 0);
+              }
+              if (h2) return h2;
+              continue;
+            }
+            let s2 = this.#h, o2 = n2 < s2 ? n2 : s2, a2 = this.#u, c2 = o2 < a2 ? o2 : a2;
+            this.#r = t2 + o2, this.offset += o2, this.#h = s2 - o2, this.#u = a2 - c2;
+            let l2 = o2 === s2;
+            if (r2 === vi) {
+              let h2 = this.#y;
+              h2.set(e2.subarray(t2, t2 + c2), this.#w), this.#w += c2, l2 && (this.#k(), this.#P(h2));
+              continue;
+            }
+            if (l2 && this.#k(), r2 !== Le) {
+              if (c2 === 0) {
+                if (l2) return Pt;
+                continue;
+              }
+              return this.#f = l2, { type: "body", data: c2 === e2.length ? e2 : e2.subarray(t2, t2 + c2) };
+            }
+          }
+        }
+        #k() {
+          let e2 = this.#l;
+          e2 && (this.position = this.offset, this.#l = void 0), e2?.invalid || (this.#m = true), this.#c = ae;
+        }
+        #O() {
+          let e2 = this.#c;
+          if (e2 > ae) {
+            let t2 = this.#l, n2 = (512 - this.#h % 512) % 512, r2 = this.#h + n2;
+            this.#l = void 0, this.#y = void 0, this.#c = ae, t2?.invalid || (this.#m = true), this.#f = e2 === De, this.warn("TAR_BAD_ARCHIVE", `Truncated input (needed ${r2} more bytes, only ${n2} available)`, { entry: t2, header: this.#d });
+            return;
+          }
+          return this.#f ? (this.#f = false, Pt) : (this.#v === 0 && (this.#v = 1, (e2 === bi || this.#m === false) && this.warn("TAR_BAD_ARCHIVE", "Unrecognized archive format")), this.#v = 2, Wr);
+        }
+        #j(e2, t2) {
+          this.offset += 512, this.#m === void 0 && (this.#m = false);
+          let n2 = this.#p, r2 = this.#_, s2 = this.#S;
+          (r2 !== void 0 || s2 !== void 0) && (n2 = Object.assign(/* @__PURE__ */ Object.create(null), n2), n2.path ??= r2, n2.linkpath ??= s2);
+          let o2;
+          try {
+            o2 = new Lr.Header(e2, t2, n2, this.#g);
+          } catch (d2) {
+            this.warn("TAR_ENTRY_INVALID", d2);
+            return;
+          }
+          if (o2.nullBlock) {
+            this.#b = true, this.#s = void 0, this.#n.length = 0, this.#a = 0, this.#c = ae;
+            return;
+          }
+          if (!o2.cksumValid) {
+            this.warn("TAR_ENTRY_INVALID", "checksum failure", { header: o2 });
+            return;
+          }
+          if (!o2.path) {
+            this.warn("TAR_ENTRY_INVALID", "path is required", { header: o2 });
+            return;
+          }
+          let a2 = o2.type, c2 = a2 === "Link" || a2 === "SymbolicLink";
+          if (c2 && !o2.linkpath) {
+            this.warn("TAR_ENTRY_INVALID", "linkpath required", { header: o2 });
+            return;
+          }
+          if (!c2 && o2.linkpath && a2 !== "ExtendedHeader" && a2 !== "GlobalExtendedHeader") {
+            this.warn("TAR_ENTRY_INVALID", "linkpath forbidden", { header: o2 });
+            return;
+          }
+          let l2 = o2.size ?? 0;
+          if (this.#d = o2, this.#u = l2, this.#h = 512 * Math.ceil(l2 / 512), l2 || (this.#m = true), $r.has(a2)) {
+            l2 > this.maxMetaEntrySize ? this.#c = Le : l2 > 0 && (this.#y = new Uint8Array(l2), this.#w = 0, this.#c = vi);
+            return;
+          }
+          this.#p = this.#_ = this.#S = void 0;
+          let h2 = this.#i(o2, n2, this.#g);
+          return !h2.ignore && this.#t && !this.#t(h2.path, h2) && (h2.ignore = true), l2 ? (this.#l = h2, this.#c = h2.ignore ? Le : De) : (this.#c = ae, this.position = this.offset, this.#f = !h2.ignore), { type: "entry", entry: h2 };
+        }
+        #P(e2) {
+          switch (this.#d.type) {
+            case "ExtendedHeader":
+            case "OldExtendedHeader":
+              this.#p = gi.Pax.parseBytes(e2, this.#p, false);
+              break;
+            case "GlobalExtendedHeader":
+              this.#g = gi.Pax.parseBytes(e2, this.#g, true);
+              break;
+            case "NextFileHasLongPath":
+            case "OldGnuLongPath":
+              this.#_ = Si(e2);
+              break;
+            default:
+              this.#S = Si(e2);
+          }
+        }
+      };
+      Be.Parser = Et;
+    });
+    var ce = w2((M) => {
+      "use strict";
+      Object.defineProperty(M, "__esModule", { value: true });
+      M.readFileSync = M.readFile = M.SKIP = void 0;
+      var Gr = V(), Yr = 16 * 1024 * 1024, ki = 64 * 1024, Vr = 1024 * 1024;
+      M.SKIP = /* @__PURE__ */ Symbol.for("tar.readFile.skip");
+      var He = class {
+        pos = 0;
         size = 0;
+        #e;
+        #t = ki;
+        constructor(e2) {
+          this.#e = (0, Gr.countOption)("maxReadSize", e2, Yr);
+        }
+        next() {
+          let e2 = Math.min(this.#t, this.#e, this.size - this.pos);
+          return this.#t *= 2, e2;
+        }
+        skip(e2) {
+          return e2 < Vr || this.pos + e2 > this.size ? false : (this.pos += e2, this.#t = ki, true);
+        }
+      };
+      async function* Kr(i2, e2, t2) {
+        let n2 = await i2.open(e2, "r");
+        try {
+          t2.size = (await n2.stat()).size;
+          for (let r2; r2 = t2.next(); ) {
+            let s2 = new Uint8Array(r2), { bytesRead: o2 } = await n2.read(s2, 0, r2, t2.pos);
+            if (!o2) break;
+            t2.pos += o2, yield o2 < r2 ? s2.subarray(0, o2) : s2;
+          }
+        } finally {
+          await n2.close().catch(() => {
+          });
+        }
+      }
+      function* Xr(i2, e2, t2) {
+        let n2 = i2.openSync(e2, "r");
+        try {
+          t2.size = i2.fstatSync(n2).size;
+          for (let r2; r2 = t2.next(); ) {
+            let s2 = new Uint8Array(r2), o2 = i2.readSync(n2, s2, 0, r2, t2.pos);
+            if (!o2) break;
+            t2.pos += o2, yield o2 < r2 ? s2.subarray(0, o2) : s2;
+          }
+        } finally {
+          try {
+            i2.closeSync(n2);
+          } catch {
+          }
+        }
+      }
+      var Jr = (i2, e2, t2) => {
+        let n2 = new He(t2);
+        return Object.assign(Kr(i2, e2, n2), { [M.SKIP]: (r2) => n2.skip(r2) });
+      };
+      M.readFile = Jr;
+      var Zr = (i2, e2, t2) => {
+        let n2 = new He(t2);
+        return Object.assign(Xr(i2, e2, n2), { [M.SKIP]: (r2) => n2.skip(r2) });
+      };
+      M.readFileSync = Zr;
+    });
+    var H = w2((b2) => {
+      "use strict";
+      Object.defineProperty(b2, "__esModule", { value: true });
+      b2.entriesSync = b2.entries = b2.TarReaderSync = b2.TarReader = b2.EntryCursor = b2.findCodec = b2.headLength = void 0;
+      var le = $(), Qr = ne(), ji = re(), xt = Ce(), Oi = V(), Pi = Ie(), Ei = ve(), es = ce(), ts = oe(), Rt = () => {
+      }, is = (i2) => Math.max(512, ...i2.map((e2) => e2.headLength));
+      b2.headLength = is;
+      var ns = (i2) => {
+        try {
+          let e2 = new Qr.Header(i2);
+          return e2.cksumValid || e2.nullBlock;
+        } catch {
+          return false;
+        }
+      }, rs = (i2, e2, t2 = "") => i2.find((n2) => n2.detect(e2)) ?? (ns(e2) ? void 0 : i2.find((n2) => n2.extensions?.some((r2) => t2.endsWith(r2))));
+      b2.findCodec = rs;
+      var Ri = (i2) => typeof i2.maxDecompressionRatio == "number" ? i2.maxDecompressionRatio : 1e3, We = (i2, e2) => (0, ts.tarError)(i2, "TAR_ABORT", e2, { recoverable: false }), xi = (i2, e2, t2) => We(i2, new Error(`max decompression ratio exceeded: ${e2.toFixed(2)} > ${t2}`)), ss = () => new TypeError("The body of an entry cannot be read after a later entry"), Se = class {
+        parser;
+        current;
+        ended = false;
+        constructor(e2) {
+          this.parser = e2;
+        }
+        entry() {
+          if (this.current = void 0, this.ended) return null;
+          for (let e2; e2 = this.parser.next(); ) {
+            if (e2.type === "end") return this.ended = true, null;
+            if (e2.type === "entry" && !e2.entry.ignore) return this.current = e2.entry;
+          }
+        }
+        body(e2) {
+          if (e2 !== this.current) throw ss();
+          let t2 = this.parser.next();
+          if (t2) return t2.type === "body" ? t2.data : (this.current = void 0, null);
+        }
+      };
+      b2.EntryCursor = Se;
+      var Ai = (i2, e2) => {
+        if (i2.current) return;
+        let t2 = i2.parser.bodyRemain;
+        t2 && e2[es.SKIP]?.(t2) && i2.parser.skipBody();
+      }, os2 = (i2) => {
+        if ((0, le.isUint8Array)(i2)) return [i2].values();
+        if ((0, le.isArrayBuffer)(i2)) return [new Uint8Array(i2)].values();
+        if ((0, le.isBlob)(i2) && (i2 = i2.stream()), (0, le.isReadableStream)(i2)) {
+          let e2 = i2.getReader();
+          return { next: () => e2.read(), return: () => e2.cancel() };
+        }
+        return Symbol.asyncIterator in i2 ? i2[Symbol.asyncIterator]() : i2[Symbol.iterator]();
+      }, $e = class {
+        parser;
+        #e;
+        #t;
+        #i;
+        #n;
+        #s;
+        #r;
+        #o = false;
+        constructor(e2, t2 = {}) {
+          t2 = (0, Oi.ownOptions)(t2);
+          let n2 = t2.platform === "win32";
+          this.parser = new Pi.Parser(t2, (r2, s2, o2) => new Ei.ReadEntry(r2, s2, o2, n2, this)), this.#e = new Se(this.parser), this.#t = t2, this.#i = os2(e2);
+        }
+        poll() {
+          return this.#o ? null : this.#e.entry();
+        }
+        readBody(e2) {
+          return this.#e.body(e2);
+        }
+        fill() {
+          return this.#r ??= this.#a();
+        }
+        async #a() {
+          try {
+            let e2 = this.#n ??= await this.#c(this.#i), t2 = this.#s;
+            this.#s = void 0, e2 === this.#i && Ai(this.#e, e2);
+            let n2 = t2 ? { value: t2, done: false } : await e2.next();
+            n2.done ? this.parser.end() : this.parser.push(n2.value);
+          } finally {
+            this.#r = void 0;
+          }
+        }
+        async #c(e2) {
+          let t2 = this.#t, n2 = [...t2.codecs ?? [], ji.gzip], r2 = (0, b2.headLength)(n2), s2;
+          for (; !s2 || s2.length < r2; ) {
+            let y2 = await e2.next();
+            if (y2.done) break;
+            s2 = s2 ? (0, xt.concat)([s2, y2.value]) : y2.value;
+          }
+          let o2 = s2 && (0, b2.findCodec)(n2, s2, t2.file);
+          if (!o2) return this.#s = s2, e2;
+          let a2 = 0, c2 = 0, { readable: l2, writable: h2 } = o2.decompress(), d2 = h2.getWriter(), f2 = l2.getReader(), p2 = false;
+          (async () => {
+            try {
+              for (; ; ) {
+                if (await d2.ready, p2) return;
+                let y2 = s2 ? { value: s2, done: false } : await e2.next();
+                if (s2 = void 0, p2) return;
+                if (y2.done) return await d2.close();
+                a2 += y2.value.length, await d2.write(y2.value);
+              }
+            } catch (y2) {
+              p2 || await d2.abort(y2).catch(Rt);
+            }
+          })();
+          let m2 = Ri(t2);
+          return { next: async () => {
+            let y2 = await f2.read().catch((j) => {
+              throw We(t2, j);
+            });
+            if (!y2.done) {
+              c2 += y2.value.length;
+              let j = c2 / a2;
+              if (j > m2) throw xi(t2, j, m2);
+            }
+            return y2;
+          }, return: async () => (p2 = true, await f2.cancel().catch(Rt), await d2.abort().catch(Rt), await e2.return?.(), { value: void 0, done: true }) };
+        }
+        async next() {
+          try {
+            for (; ; ) {
+              let e2 = this.poll();
+              if (e2) return { value: e2, done: false };
+              if (e2 === null) break;
+              await this.fill();
+            }
+          } catch (e2) {
+            throw await this.return(), e2;
+          }
+          return this.return();
+        }
+        async return() {
+          return this.#o || (this.#o = true, this.#e.current = void 0, await (this.#n ?? this.#i).return?.()), { value: void 0, done: true };
+        }
+        [Symbol.asyncIterator]() {
+          return this;
+        }
+      };
+      b2.TarReader = $e;
+      var Ge = class {
+        parser;
+        #e;
+        #t;
+        #i;
+        #n;
+        #s;
+        #r = false;
+        constructor(e2, t2 = {}) {
+          t2 = (0, Oi.ownOptions)(t2);
+          let n2 = t2.platform === "win32";
+          this.parser = new Pi.Parser(t2, (r2, s2, o2) => new Ei.ReadEntrySync(r2, s2, o2, n2, this)), this.#e = new Se(this.parser), this.#t = t2, this.#i = (0, le.isUint8Array)(e2) ? [e2].values() : (0, le.isArrayBuffer)(e2) ? [new Uint8Array(e2)].values() : e2[Symbol.iterator]();
+        }
+        readBody(e2) {
+          for (; ; ) {
+            let t2 = this.#e.body(e2);
+            if (t2 !== void 0) return t2;
+            this.#o();
+          }
+        }
+        #o() {
+          let e2 = this.#n ??= this.#a(this.#i), t2 = this.#s;
+          this.#s = void 0, e2 === this.#i && Ai(this.#e, e2);
+          let n2 = t2 ? { value: t2, done: false } : e2.next();
+          n2.done ? this.parser.end() : this.parser.push(n2.value);
+        }
+        #a(e2) {
+          let t2 = this.#t, n2 = [...t2.codecs ?? [], ji.gzip], r2 = (0, b2.headLength)(n2), s2, o2;
+          for (; (!s2 || s2.length < r2) && !(o2 = e2.next()).done; ) s2 = s2 ? (0, xt.concat)([s2, o2.value]) : o2.value;
+          let a2 = s2 && (0, b2.findCodec)(n2, s2, t2.file);
+          if (!s2 || !a2) return this.#s = s2, e2;
+          let { decompressSync: c2 } = a2;
+          if (!c2) throw We(t2, new Error(`the ${a2.name} codec has no decompressSync function`));
+          let l2 = [s2];
+          for (; !(o2 = e2.next()).done; ) l2.push(o2.value);
+          let h2 = (0, xt.concat)(l2), d2 = Ri(t2), f2;
+          try {
+            f2 = c2(h2, { maxOutputLength: h2.length * d2 });
+          } catch (_2) {
+            throw We(t2, _2);
+          }
+          let p2 = f2.length / h2.length;
+          if (p2 > d2) throw xi(t2, p2, d2);
+          return [f2].values();
+        }
+        next() {
+          try {
+            for (; ; ) {
+              let e2 = this.#r ? null : this.#e.entry();
+              if (e2) return { value: e2, done: false };
+              if (e2 === null) break;
+              this.#o();
+            }
+          } catch (e2) {
+            throw this.return(), e2;
+          }
+          return this.return();
+        }
+        return() {
+          return this.#r || (this.#r = true, this.#e.current = void 0, (this.#n ?? this.#i).return?.()), { value: void 0, done: true };
+        }
+        [Symbol.iterator]() {
+          return this;
+        }
+      };
+      b2.TarReaderSync = Ge;
+      var as = (i2, e2) => new $e(i2, e2);
+      b2.entries = as;
+      var cs = (i2, e2) => new Ge(i2, e2);
+      b2.entriesSync = cs;
+    });
+    var Ti = w2((Ye) => {
+      "use strict";
+      Object.defineProperty(Ye, "__esModule", { value: true });
+      Ye.modeFix = void 0;
+      var ls = (i2, e2, t2) => (i2 &= 4095, t2 && (i2 = (i2 | 384) & -19), e2 && (i2 & 256 && (i2 |= 64), i2 & 32 && (i2 |= 8), i2 & 4 && (i2 |= 1)), i2);
+      Ye.modeFix = ls;
+    });
+    var Tt = w2((he) => {
+      "use strict";
+      Object.defineProperty(he, "__esModule", { value: true });
+      he.decode = he.encode = void 0;
+      var Ve = ["|", "<", ">", "?", ":"], At = Ve.map((i2) => String.fromCodePoint(61440 + Number(i2.codePointAt(0)))), hs = new Map(Ve.map((i2, e2) => [i2, At[e2]])), ds = new Map(At.map((i2, e2) => [i2, Ve[e2]])), us = (i2) => Ve.reduce((e2, t2) => e2.split(t2).join(hs.get(t2)), i2);
+      he.encode = us;
+      var fs2 = (i2) => At.reduce((e2, t2) => e2.split(t2).join(ds.get(t2)), i2);
+      he.decode = fs2;
+    });
+    var Ke = w2((E) => {
+      "use strict";
+      Object.defineProperty(E, "__esModule", { value: true });
+      E.win32Dirname = E.win32Resolve = E.win32IsAbsolute = E.win32Root = void 0;
+      var qi = C2(), X = (i2) => i2 === 47 || i2 === 92, ps = (i2) => i2 >= 65 && i2 <= 90 || i2 >= 97 && i2 <= 122, ms = (i2) => {
+        let e2 = i2.length, t2 = 0;
+        if (X(i2.charCodeAt(0))) {
+          if (t2 = 1, X(i2.charCodeAt(1))) {
+            let n2 = 2, r2 = n2;
+            for (; n2 < e2 && !X(i2.charCodeAt(n2)); ) n2++;
+            if (n2 < e2 && n2 !== r2) {
+              for (r2 = n2; n2 < e2 && X(i2.charCodeAt(n2)); ) n2++;
+              if (n2 < e2 && n2 !== r2) {
+                for (r2 = n2; n2 < e2 && !X(i2.charCodeAt(n2)); ) n2++;
+                n2 === e2 ? t2 = n2 : n2 !== r2 && (t2 = n2 + 1);
+              }
+            }
+          }
+        } else ps(i2.charCodeAt(0)) && i2.charCodeAt(1) === 58 && (t2 = X(i2.charCodeAt(2)) ? 3 : 2);
+        return i2.slice(0, t2);
+      };
+      E.win32Root = ms;
+      var ys = (i2) => X(i2.charCodeAt(0)) || (0, E.win32Root)(i2).length === 3;
+      E.win32IsAbsolute = ys;
+      var ws = (i2, e2) => {
+        let t2 = (0, E.win32IsAbsolute)(e2) ? e2 : i2 + "/" + e2, n2 = (0, E.win32Root)(t2);
+        return n2 + (0, qi.resolve)("/", t2.slice(n2.length)).slice(1);
+      };
+      E.win32Resolve = ws;
+      var _s = (i2) => {
+        let e2 = (0, E.win32Root)(i2), t2 = (0, qi.dirname)(i2.slice(e2.length));
+        return t2 === "." ? e2 : e2 + t2;
+      };
+      E.win32Dirname = _s;
+    });
+    var qt = w2((Xe) => {
+      "use strict";
+      Object.defineProperty(Xe, "__esModule", { value: true });
+      Xe.stripAbsolutePath = void 0;
+      var gs = Ke(), bs = (i2) => {
+        let e2 = "";
+        for (let t2; t2 = (0, gs.win32Root)(i2); ) i2.charAt(0) === "/" && i2.slice(0, 4) !== "//?/" && (t2 = "/"), i2 = i2.slice(t2.length), e2 += t2;
+        return [e2, i2];
+      };
+      Xe.stripAbsolutePath = bs;
+    });
+    var Mt = w2((Je) => {
+      "use strict";
+      Object.defineProperty(Je, "__esModule", { value: true });
+      Je.toStream = void 0;
+      var vs = (i2) => new ReadableStream({ pull: async (e2) => {
+        let t2 = await i2.next();
+        t2.done ? e2.close() : e2.enqueue(t2.value);
+      }, cancel: async () => {
+        await i2.return?.();
+      } }, { highWaterMark: 0 });
+      Je.toStream = vs;
+    });
+    var Qe = w2((Ze) => {
+      "use strict";
+      Object.defineProperty(Ze, "__esModule", { value: true });
+      Ze.stripTrailingSlashes = void 0;
+      var Ss = (i2) => {
+        let e2 = i2.length - 1, t2 = -1;
+        for (; e2 > -1 && i2.charAt(e2) === "/"; ) t2 = e2, e2--;
+        return t2 === -1 ? i2 : i2.slice(0, t2);
+      };
+      Ze.stripTrailingSlashes = Ss;
+    });
+    var zt = w2((tt) => {
+      "use strict";
+      Object.defineProperty(tt, "__esModule", { value: true });
+      tt.WriteEntry = void 0;
+      var et = $(), ks = ne(), js = V(), Os = Fe(), Ps = Qe(), Es = new TextEncoder(), Mi = (i2, e2) => e2 ? (0, Ps.stripTrailingSlashes)(e2) + "/" + i2.replace(/^\.(\/|$)/, "") : i2, Ft = class {
+        path;
+        type;
+        mode;
+        uid;
+        gid;
+        uname;
+        gname;
+        size;
         mtime;
         atime;
         ctime;
@@ -116401,1261 +116390,634 @@ var require_index_min3 = __commonJS({
         dev;
         ino;
         nlink;
-        invalid = false;
-        absolute;
-        unsupported = false;
-        constructor(e2, t2, i2) {
-          switch (super({}), this.pause(), this.extended = t2, this.globalExtended = i2, this.header = e2, this.remain = e2.size ?? 0, this.startBlockSize = 512 * Math.ceil(this.remain / 512), this.blockRemain = this.startBlockSize, this.type = e2.type, this.type) {
-            case "File":
-            case "OldFile":
-            case "Link":
-            case "SymbolicLink":
-            case "CharacterDevice":
-            case "BlockDevice":
-            case "Directory":
-            case "FIFO":
-            case "ContiguousFile":
-            case "GNUDumpDir":
-              break;
-            case "NextFileHasLongLinkpath":
-            case "NextFileHasLongPath":
-            case "OldGnuLongPath":
-            case "GlobalExtendedHeader":
-            case "ExtendedHeader":
-            case "OldExtendedHeader":
-              this.meta = true;
-              break;
-            default:
-              this.ignore = true;
-          }
-          if (!e2.path) throw new Error("no path provided for tar.ReadEntry");
-          this.path = (0, ni.normalizeWindowsPath)(e2.path), this.mode = e2.mode, this.mode && (this.mode = this.mode & 4095), this.uid = e2.uid, this.gid = e2.gid, this.uname = e2.uname, this.gname = e2.gname, this.size = this.remain, this.mtime = e2.mtime, this.atime = e2.atime, this.ctime = e2.ctime, this.linkpath = e2.linkpath ? (0, ni.normalizeWindowsPath)(e2.linkpath) : void 0, this.uname = e2.uname, this.gname = e2.gname, t2 && this.#e(t2), i2 && this.#e(i2, true);
-        }
-        write(e2) {
-          let t2 = e2.length;
-          if (t2 > this.blockRemain) throw new Error("writing more to entry than is appropriate");
-          let i2 = this.remain, r2 = this.blockRemain;
-          return this.remain = Math.max(0, i2 - t2), this.blockRemain = Math.max(0, r2 - t2), this.ignore ? true : i2 >= t2 ? super.write(e2) : super.write(e2.subarray(0, i2));
-        }
-        #e(e2, t2 = false) {
-          e2.path && (e2.path = (0, ni.normalizeWindowsPath)(e2.path)), e2.linkpath && (e2.linkpath = (0, ni.normalizeWindowsPath)(e2.linkpath)), Object.assign(this, Object.fromEntries(Object.entries(e2).filter(([i2, r2]) => !(r2 == null || i2 === "path" && t2))));
-        }
-      };
-      oi.ReadEntry = Fs;
-    });
-    var hi = d2((ai) => {
-      "use strict";
-      Object.defineProperty(ai, "__esModule", { value: true });
-      ai.warnMethod = void 0;
-      var za = (s2, e2, t2, i2 = {}) => {
-        s2.file && (i2.file = s2.file), s2.cwd && (i2.cwd = s2.cwd), i2.code = t2 instanceof Error && t2.code || e2, i2.tarCode = e2, !s2.strict && i2.recoverable !== false ? (t2 instanceof Error && (i2 = Object.assign(t2, i2), t2 = t2.message), s2.emit("warn", e2, t2, i2)) : t2 instanceof Error ? s2.emit("error", Object.assign(t2, i2)) : s2.emit("error", Object.assign(new Error(`${e2}: ${t2}`), i2));
-      };
-      ai.warnMethod = za;
-    });
-    var _i = d2((pi) => {
-      "use strict";
-      Object.defineProperty(pi, "__esModule", { value: true });
-      pi.Parser = void 0;
-      var ka = require("events"), Bs = Ps(), Xr = et(), Qr = si(), xa = Cs(), ja = hi(), Ua = 1024 * 1024, qs = Buffer.from([31, 139]), Ws = Buffer.from([40, 181, 47, 253]), qa = Math.max(qs.length, Ws.length), H = /* @__PURE__ */ Symbol("state"), ze = /* @__PURE__ */ Symbol("writeEntry"), me = /* @__PURE__ */ Symbol("readEntry"), zs = /* @__PURE__ */ Symbol("nextEntry"), Jr = /* @__PURE__ */ Symbol("processEntry"), re = /* @__PURE__ */ Symbol("extendedHeader"), gt = /* @__PURE__ */ Symbol("globalExtendedHeader"), Re = /* @__PURE__ */ Symbol("meta"), en = /* @__PURE__ */ Symbol("emitMeta"), _2 = /* @__PURE__ */ Symbol("buffer"), pe = /* @__PURE__ */ Symbol("queue"), Oe = /* @__PURE__ */ Symbol("ended"), ks = /* @__PURE__ */ Symbol("emittedEnd"), ke = /* @__PURE__ */ Symbol("emit"), y2 = /* @__PURE__ */ Symbol("unzip"), li = /* @__PURE__ */ Symbol("consumeChunk"), ci = /* @__PURE__ */ Symbol("consumeChunkSub"), xs = /* @__PURE__ */ Symbol("consumeBody"), tn = /* @__PURE__ */ Symbol("consumeMeta"), sn = /* @__PURE__ */ Symbol("consumeHeader"), Rt = /* @__PURE__ */ Symbol("consuming"), js = /* @__PURE__ */ Symbol("bufferConcat"), ui = /* @__PURE__ */ Symbol("maybeEnd"), it = /* @__PURE__ */ Symbol("writing"), ne = /* @__PURE__ */ Symbol("aborted"), fi = /* @__PURE__ */ Symbol("onDone"), xe = /* @__PURE__ */ Symbol("sawValidEntry"), di = /* @__PURE__ */ Symbol("sawNullBlock"), mi = /* @__PURE__ */ Symbol("sawEOF"), rn = /* @__PURE__ */ Symbol("closeStream"), Wa = 1e3, Ot = /* @__PURE__ */ Symbol("compressedBytesRead"), Us = /* @__PURE__ */ Symbol("decompressedBytesRead"), nn = /* @__PURE__ */ Symbol("checkDecompressionRatio"), Ha = () => true, Hs = class extends ka.EventEmitter {
-        file;
-        strict;
-        maxMetaEntrySize;
-        filter;
-        brotli;
-        zstd;
-        maxDecompressionRatio;
-        writable = true;
-        readable = false;
-        [pe] = [];
-        [_2];
-        [me];
-        [ze];
-        [H] = "begin";
-        [Re] = "";
-        [re];
-        [gt];
-        [Oe] = false;
-        [y2];
-        [ne] = false;
-        [xe];
-        [di] = false;
-        [mi] = false;
-        [it] = false;
-        [Rt] = false;
-        [ks] = false;
-        [Ot] = 0;
-        [Us] = 0;
-        constructor(e2 = {}) {
-          super(), this.file = e2.file || "", this.on(fi, () => {
-            (this[H] === "begin" || this[xe] === false) && this.warn("TAR_BAD_ARCHIVE", "Unrecognized archive format");
-          }), e2.ondone ? this.on(fi, e2.ondone) : this.on(fi, () => {
-            this.emit("prefinish"), this.emit("finish"), this.emit("end");
-          }), this.strict = !!e2.strict, this.maxDecompressionRatio = typeof e2.maxDecompressionRatio == "number" ? e2.maxDecompressionRatio : Wa, this.maxMetaEntrySize = e2.maxMetaEntrySize || Ua, this.filter = typeof e2.filter == "function" ? e2.filter : Ha;
-          let t2 = e2.file && (e2.file.endsWith(".tar.br") || e2.file.endsWith(".tbr"));
-          this.brotli = !(e2.gzip || e2.zstd) && e2.brotli !== void 0 ? e2.brotli : t2 ? void 0 : false;
-          let i2 = e2.file && (e2.file.endsWith(".tar.zst") || e2.file.endsWith(".tzst"));
-          this.zstd = !(e2.gzip || e2.brotli) && e2.zstd !== void 0 ? e2.zstd : i2 ? true : void 0, this.on("end", () => this[rn]()), typeof e2.onwarn == "function" && this.on("warn", e2.onwarn), typeof e2.onReadEntry == "function" && this.on("entry", e2.onReadEntry);
-        }
-        warn(e2, t2, i2 = {}) {
-          (0, ja.warnMethod)(this, e2, t2, i2);
-        }
-        [sn](e2, t2) {
-          this[xe] === void 0 && (this[xe] = false);
-          let i2;
-          try {
-            i2 = new Xr.Header(e2, t2, this[re], this[gt]);
-          } catch (r2) {
-            return this.warn("TAR_ENTRY_INVALID", r2);
-          }
-          if (i2.nullBlock) this[di] ? (this[mi] = true, this[H] === "begin" && (this[H] = "header"), this[ke]("eof")) : (this[di] = true, this[ke]("nullBlock"));
-          else if (this[di] = false, !i2.cksumValid) this.warn("TAR_ENTRY_INVALID", "checksum failure", { header: i2 });
-          else if (!i2.path) this.warn("TAR_ENTRY_INVALID", "path is required", { header: i2 });
-          else {
-            let r2 = i2.type;
-            if (/^(Symbolic)?Link$/.test(r2) && !i2.linkpath) this.warn("TAR_ENTRY_INVALID", "linkpath required", { header: i2 });
-            else if (!/^(Symbolic)?Link$/.test(r2) && !/^(Global)?ExtendedHeader$/.test(r2) && i2.linkpath) this.warn("TAR_ENTRY_INVALID", "linkpath forbidden", { header: i2 });
-            else {
-              let n2 = this[ze] = new xa.ReadEntry(i2, this[re], this[gt]);
-              if (!this[xe]) if (n2.remain) {
-                let o2 = () => {
-                  n2.invalid || (this[xe] = true);
-                };
-                n2.on("end", o2);
-              } else this[xe] = true;
-              n2.meta ? n2.size > this.maxMetaEntrySize ? (n2.ignore = true, this[ke]("ignoredEntry", n2), this[H] = "ignore", n2.resume()) : n2.size > 0 && (this[Re] = "", n2.on("data", (o2) => this[Re] += o2), this[H] = "meta") : (this[re] = void 0, n2.ignore = n2.ignore || !this.filter(n2.path, n2), n2.ignore ? (this[ke]("ignoredEntry", n2), this[H] = n2.remain ? "ignore" : "header", n2.resume()) : (n2.remain ? this[H] = "body" : (this[H] = "header", n2.end()), this[me] ? this[pe].push(n2) : (this[pe].push(n2), this[zs]())));
-            }
-          }
-        }
-        [rn]() {
-          queueMicrotask(() => this.emit("close"));
-        }
-        [Jr](e2) {
-          let t2 = true;
-          if (!e2) this[me] = void 0, t2 = false;
-          else if (Array.isArray(e2)) {
-            let [i2, ...r2] = e2;
-            this.emit(i2, ...r2);
-          } else this[me] = e2, this.emit("entry", e2), e2.emittedEnd || (e2.on("end", () => this[zs]()), t2 = false);
-          return t2;
-        }
-        [zs]() {
-          do
-            ;
-          while (this[Jr](this[pe].shift()));
-          if (this[pe].length === 0) {
-            let e2 = this[me];
-            !e2 || e2.flowing || e2.size === e2.remain ? this[it] || this.emit("drain") : e2.once("drain", () => this.emit("drain"));
-          }
-        }
-        [xs](e2, t2) {
-          let i2 = this[ze];
-          if (!i2) throw new Error("attempt to consume body without entry??");
-          let r2 = i2.blockRemain ?? 0, n2 = r2 >= e2.length && t2 === 0 ? e2 : e2.subarray(t2, t2 + r2);
-          return i2.write(n2), i2.blockRemain || (this[H] = "header", this[ze] = void 0, i2.end()), n2.length;
-        }
-        [tn](e2, t2) {
-          let i2 = this[ze], r2 = this[xs](e2, t2);
-          return !this[ze] && i2 && this[en](i2), r2;
-        }
-        [ke](e2, t2, i2) {
-          this[pe].length === 0 && !this[me] ? this.emit(e2, t2, i2) : this[pe].push([e2, t2, i2]);
-        }
-        [en](e2) {
-          switch (this[ke]("meta", this[Re]), e2.type) {
-            case "ExtendedHeader":
-            case "OldExtendedHeader":
-              this[re] = Qr.Pax.parse(this[Re], this[re], false);
-              break;
-            case "GlobalExtendedHeader":
-              this[gt] = Qr.Pax.parse(this[Re], this[gt], true);
-              break;
-            case "NextFileHasLongPath":
-            case "OldGnuLongPath": {
-              let t2 = this[re] ?? /* @__PURE__ */ Object.create(null);
-              this[re] = t2, t2.path = this[Re].replace(/\0.*/, "");
-              break;
-            }
-            case "NextFileHasLongLinkpath": {
-              let t2 = this[re] || /* @__PURE__ */ Object.create(null);
-              this[re] = t2, t2.linkpath = this[Re].replace(/\0.*/, "");
-              break;
-            }
-            default:
-              throw new Error("unknown meta: " + e2.type);
-          }
-        }
-        abort(e2) {
-          if (!this[ne]) {
-            if (this[y2]) {
-              let t2 = this[y2];
-              t2.write = () => true, t2.end = () => t2, t2.emit = () => false, t2.destroy?.();
-            }
-            this[ne] = true, this.emit("abort", e2), this.warn("TAR_ABORT", e2, { recoverable: false });
-          }
-        }
-        [nn](e2) {
-          this[Us] += e2.length;
-          let t2 = this[Us] / this[Ot];
-          return t2 > this.maxDecompressionRatio ? (this.abort(new Error(`max decompression ratio exceeded: ${t2.toFixed(2)} > ${this.maxDecompressionRatio}`)), false) : true;
-        }
-        write(e2, t2, i2) {
-          if (typeof t2 == "function" && (i2 = t2, t2 = void 0), typeof e2 == "string" && (e2 = Buffer.from(e2, typeof t2 == "string" ? t2 : "utf8")), this[ne]) return i2?.(), false;
-          if ((this[y2] === void 0 || this.brotli === void 0 && this[y2] === false) && e2) {
-            if (this[_2] && (e2 = Buffer.concat([this[_2], e2]), this[_2] = void 0), e2.length < qa) return this[_2] = e2, i2?.(), true;
-            for (let h2 = 0; this[y2] === void 0 && h2 < qs.length; h2++) e2[h2] !== qs[h2] && (this[y2] = false);
-            let o2 = false;
-            if (this[y2] === false && this.zstd !== false) {
-              o2 = true;
-              for (let h2 = 0; h2 < Ws.length; h2++) if (e2[h2] !== Ws[h2]) {
-                o2 = false;
-                break;
-              }
-            }
-            let a2 = this.brotli === void 0 && !o2;
-            if (this[y2] === false && a2) if (e2.length < 512) if (this[Oe]) this.brotli = true;
-            else return this[_2] = e2, i2?.(), true;
-            else try {
-              new Xr.Header(e2.subarray(0, 512)), this.brotli = false;
-            } catch {
-              this.brotli = true;
-            }
-            if (this[y2] === void 0 || this[y2] === false && (this.brotli || o2)) {
-              let h2 = this[Oe];
-              this[Oe] = false, this[y2] = this[y2] === void 0 ? new Bs.Unzip({}) : o2 ? new Bs.ZstdDecompress({}) : new Bs.BrotliDecompress({}), this[y2].on("data", (c2) => {
-                this[nn](c2) && this[li](c2);
-              }), this[y2].on("error", (c2) => {
-                this[ne] || this.abort(c2);
-              }), this[y2].on("end", () => {
-                this[Oe] = true, this[li]();
-              }), this[it] = true, this[Ot] += e2.length;
-              let l2 = !!this[y2][h2 ? "end" : "write"](e2);
-              return this[it] = false, i2?.(), l2;
-            }
-          }
-          this[it] = true, this[y2] ? (this[Ot] += e2.length, this[y2].write(e2)) : this[li](e2), this[it] = false;
-          let n2 = this[pe].length > 0 ? false : this[me] ? this[me].flowing : true;
-          return !n2 && this[pe].length === 0 && this[me]?.once("drain", () => this.emit("drain")), i2?.(), n2;
-        }
-        [js](e2) {
-          e2 && !this[ne] && (this[_2] = this[_2] ? Buffer.concat([this[_2], e2]) : e2);
-        }
-        [ui]() {
-          if (this[Oe] && !this[ks] && !this[ne] && !this[Rt]) {
-            this[ks] = true;
-            let e2 = this[ze];
-            if (e2?.blockRemain) {
-              let t2 = this[_2] ? this[_2].length : 0;
-              this.warn("TAR_BAD_ARCHIVE", `Truncated input (needed ${e2.blockRemain} more bytes, only ${t2} available)`, { entry: e2 }), this[_2] && e2.write(this[_2]), e2.end();
-            }
-            this[ke](fi);
-          }
-        }
-        [li](e2) {
-          if (this[Rt] && e2) this[js](e2);
-          else if (!e2 && !this[_2]) this[ui]();
-          else if (e2) {
-            if (this[Rt] = true, this[_2]) {
-              this[js](e2);
-              let t2 = this[_2];
-              this[_2] = void 0, this[ci](t2);
-            } else this[ci](e2);
-            for (; this[_2] && this[_2]?.length >= 512 && !this[ne] && !this[mi]; ) {
-              let t2 = this[_2];
-              this[_2] = void 0, this[ci](t2);
-            }
-            this[Rt] = false;
-          }
-          (!this[_2] || this[Oe]) && this[ui]();
-        }
-        [ci](e2) {
-          let t2 = 0, i2 = e2.length;
-          for (; t2 + 512 <= i2 && !this[ne] && !this[mi]; ) switch (this[H]) {
-            case "begin":
-            case "header":
-              this[sn](e2, t2), t2 += 512;
-              break;
-            case "ignore":
-            case "body":
-              t2 += this[xs](e2, t2);
-              break;
-            case "meta":
-              t2 += this[tn](e2, t2);
-              break;
-            default:
-              throw new Error("invalid state: " + this[H]);
-          }
-          t2 < i2 && (this[_2] = this[_2] ? Buffer.concat([e2.subarray(t2), this[_2]]) : e2.subarray(t2));
-        }
-        end(e2, t2, i2) {
-          return typeof e2 == "function" && (i2 = e2, t2 = void 0, e2 = void 0), typeof t2 == "function" && (i2 = t2, t2 = void 0), typeof e2 == "string" && (e2 = Buffer.from(e2, t2)), i2 && this.once("finish", i2), this[ne] || (this[y2] ? (e2 && (this[Ot] += e2.length, this[y2].write(e2)), this[y2].end()) : (this[Oe] = true, (this.brotli === void 0 || this.zstd === void 0) && (e2 = e2 || Buffer.alloc(0)), e2 && this.write(e2), this[ui]())), this;
-        }
-      };
-      pi.Parser = Hs;
-    });
-    var yi = d2((wi) => {
-      "use strict";
-      Object.defineProperty(wi, "__esModule", { value: true });
-      wi.stripTrailingSlashes = void 0;
-      var Ga = (s2) => {
-        let e2 = s2.length - 1, t2 = -1;
-        for (; e2 > -1 && s2.charAt(e2) === "/"; ) t2 = e2, e2--;
-        return t2 === -1 ? s2 : s2.slice(0, t2);
-      };
-      wi.stripTrailingSlashes = Ga;
-    });
-    var rt = d2((B) => {
-      "use strict";
-      var Za = B && B.__createBinding || (Object.create ? (function(s2, e2, t2, i2) {
-        i2 === void 0 && (i2 = t2);
-        var r2 = Object.getOwnPropertyDescriptor(e2, t2);
-        (!r2 || ("get" in r2 ? !e2.__esModule : r2.writable || r2.configurable)) && (r2 = { enumerable: true, get: function() {
-          return e2[t2];
-        } }), Object.defineProperty(s2, i2, r2);
-      }) : (function(s2, e2, t2, i2) {
-        i2 === void 0 && (i2 = t2), s2[i2] = e2[t2];
-      })), Ya = B && B.__setModuleDefault || (Object.create ? (function(s2, e2) {
-        Object.defineProperty(s2, "default", { enumerable: true, value: e2 });
-      }) : function(s2, e2) {
-        s2.default = e2;
-      }), Ka = B && B.__importStar || /* @__PURE__ */ (function() {
-        var s2 = function(e2) {
-          return s2 = Object.getOwnPropertyNames || function(t2) {
-            var i2 = [];
-            for (var r2 in t2) Object.prototype.hasOwnProperty.call(t2, r2) && (i2[i2.length] = r2);
-            return i2;
-          }, s2(e2);
-        };
-        return function(e2) {
-          if (e2 && e2.__esModule) return e2;
-          var t2 = {};
-          if (e2 != null) for (var i2 = s2(e2), r2 = 0; r2 < i2.length; r2++) i2[r2] !== "default" && Za(t2, e2, i2[r2]);
-          return Ya(t2, e2), t2;
-        };
-      })(), Va = B && B.__importDefault || function(s2) {
-        return s2 && s2.__esModule ? s2 : { default: s2 };
-      };
-      Object.defineProperty(B, "__esModule", { value: true });
-      B.list = B.filesFilter = void 0;
-      var $a = Ka(Ke()), st = Va(require("node:fs")), on = require("path"), Xa = Ve(), Ei = _i(), Gs = yi(), Qa = (s2) => {
-        let e2 = s2.onReadEntry;
-        s2.onReadEntry = e2 ? (t2) => {
-          e2(t2), t2.resume();
-        } : (t2) => t2.resume();
-      }, Ja = (s2, e2) => {
-        let t2 = new Map(e2.map((o2) => [(0, Gs.stripTrailingSlashes)(o2), true])), i2 = s2.filter, r2 = 100, n2 = (o2, a2 = "", h2 = 0) => {
-          if (h2 >= r2) return t2.set(o2, false), false;
-          let l2 = a2 || (0, on.parse)(o2).root || ".", c2;
-          if (o2 === l2) c2 = false;
-          else {
-            let u2 = t2.get(o2);
-            c2 = u2 !== void 0 ? u2 : n2((0, on.dirname)(o2), l2, h2 + 1);
-          }
-          return t2.set(o2, c2), c2;
-        };
-        s2.filter = i2 ? (o2, a2) => i2(o2, a2) && n2((0, Gs.stripTrailingSlashes)(o2)) : (o2) => n2((0, Gs.stripTrailingSlashes)(o2));
-      };
-      B.filesFilter = Ja;
-      var eh = (s2) => {
-        let e2 = new Ei.Parser(s2), t2 = s2.file, i2;
-        try {
-          i2 = st.default.openSync(t2, "r");
-          let r2 = st.default.fstatSync(i2), n2 = s2.maxReadSize || 16 * 1024 * 1024;
-          if (r2.size < n2) {
-            let o2 = Buffer.allocUnsafe(r2.size), a2 = st.default.readSync(i2, o2, 0, r2.size, 0);
-            e2.end(a2 === o2.byteLength ? o2 : o2.subarray(0, a2));
-          } else {
-            let o2 = 0, a2 = Buffer.allocUnsafe(n2);
-            for (; o2 < r2.size; ) {
-              let h2 = st.default.readSync(i2, a2, 0, n2, o2);
-              if (h2 === 0) break;
-              o2 += h2, e2.write(a2.subarray(0, h2));
-            }
-            e2.end();
-          }
-        } finally {
-          if (typeof i2 == "number") try {
-            st.default.closeSync(i2);
-          } catch {
-          }
-        }
-      }, th = (s2, e2) => {
-        let t2 = new Ei.Parser(s2), i2 = s2.maxReadSize || 16 * 1024 * 1024, r2 = s2.file;
-        return new Promise((o2, a2) => {
-          t2.on("error", a2), t2.on("end", o2), st.default.stat(r2, (h2, l2) => {
-            if (h2) a2(h2);
-            else {
-              let c2 = new $a.ReadStream(r2, { readSize: i2, size: l2.size });
-              c2.on("error", a2), c2.pipe(t2);
-            }
-          });
-        });
-      };
-      B.list = (0, Xa.makeCommand)(eh, th, (s2) => new Ei.Parser(s2), (s2) => new Ei.Parser(s2), (s2, e2) => {
-        e2?.length && (0, B.filesFilter)(s2, e2), s2.noResume || Qa(s2);
-      });
-    });
-    var an = d2((bi) => {
-      "use strict";
-      Object.defineProperty(bi, "__esModule", { value: true });
-      bi.modeFix = void 0;
-      var ih = (s2, e2, t2) => (s2 &= 4095, t2 && (s2 = (s2 | 384) & -19), e2 && (s2 & 256 && (s2 |= 64), s2 & 32 && (s2 |= 8), s2 & 4 && (s2 |= 1)), s2);
-      bi.modeFix = ih;
-    });
-    var Zs = d2((Si) => {
-      "use strict";
-      Object.defineProperty(Si, "__esModule", { value: true });
-      Si.stripAbsolutePath = void 0;
-      var sh = require("node:path"), { isAbsolute: rh, parse: hn } = sh.win32, nh = (s2) => {
-        let e2 = "", t2 = hn(s2);
-        for (; rh(s2) || t2.root; ) {
-          let i2 = s2.charAt(0) === "/" && s2.slice(0, 4) !== "//?/" ? "/" : t2.root;
-          s2 = s2.slice(i2.length), e2 += i2, t2 = hn(s2);
-        }
-        return [e2, s2];
-      };
-      Si.stripAbsolutePath = nh;
-    });
-    var Ks = d2((nt) => {
-      "use strict";
-      Object.defineProperty(nt, "__esModule", { value: true });
-      nt.decode = nt.encode = void 0;
-      var gi = ["|", "<", ">", "?", ":"], Ys = gi.map((s2) => String.fromCodePoint(61440 + Number(s2.codePointAt(0)))), oh = new Map(gi.map((s2, e2) => [s2, Ys[e2]])), ah = new Map(Ys.map((s2, e2) => [s2, gi[e2]])), hh = (s2) => gi.reduce((e2, t2) => e2.split(t2).join(oh.get(t2)), s2);
-      nt.encode = hh;
-      var lh = (s2) => Ys.reduce((e2, t2) => e2.split(t2).join(ah.get(t2)), s2);
-      nt.decode = lh;
-    });
-    var nr = d2((M) => {
-      "use strict";
-      var ch = M && M.__createBinding || (Object.create ? (function(s2, e2, t2, i2) {
-        i2 === void 0 && (i2 = t2);
-        var r2 = Object.getOwnPropertyDescriptor(e2, t2);
-        (!r2 || ("get" in r2 ? !e2.__esModule : r2.writable || r2.configurable)) && (r2 = { enumerable: true, get: function() {
-          return e2[t2];
-        } }), Object.defineProperty(s2, i2, r2);
-      }) : (function(s2, e2, t2, i2) {
-        i2 === void 0 && (i2 = t2), s2[i2] = e2[t2];
-      })), uh = M && M.__setModuleDefault || (Object.create ? (function(s2, e2) {
-        Object.defineProperty(s2, "default", { enumerable: true, value: e2 });
-      }) : function(s2, e2) {
-        s2.default = e2;
-      }), fh = M && M.__importStar || /* @__PURE__ */ (function() {
-        var s2 = function(e2) {
-          return s2 = Object.getOwnPropertyNames || function(t2) {
-            var i2 = [];
-            for (var r2 in t2) Object.prototype.hasOwnProperty.call(t2, r2) && (i2[i2.length] = r2);
-            return i2;
-          }, s2(e2);
-        };
-        return function(e2) {
-          if (e2 && e2.__esModule) return e2;
-          var t2 = {};
-          if (e2 != null) for (var i2 = s2(e2), r2 = 0; r2 < i2.length; r2++) i2[r2] !== "default" && ch(t2, e2, i2[r2]);
-          return uh(t2, e2), t2;
-        };
-      })(), mn = M && M.__importDefault || function(s2) {
-        return s2 && s2.__esModule ? s2 : { default: s2 };
-      };
-      Object.defineProperty(M, "__esModule", { value: true });
-      M.WriteEntryTar = M.WriteEntrySync = M.WriteEntry = void 0;
-      var ae = mn(require("fs")), pn = We(), ln = mn(require("path")), _n = et(), wn = an(), oe = tt(), yn = Qt(), En = si(), bn = Zs(), dh = yi(), Sn = hi(), mh = fh(Ks()), gn = (s2, e2) => e2 ? (s2 = (0, oe.normalizeWindowsPath)(s2).replace(/^\.(\/|$)/, ""), (0, dh.stripTrailingSlashes)(e2) + "/" + s2) : (0, oe.normalizeWindowsPath)(s2), ph = 16 * 1024 * 1024, cn = /* @__PURE__ */ Symbol("process"), un = /* @__PURE__ */ Symbol("file"), fn = /* @__PURE__ */ Symbol("directory"), $s = /* @__PURE__ */ Symbol("symlink"), dn = /* @__PURE__ */ Symbol("hardlink"), vt = /* @__PURE__ */ Symbol("header"), Ri = /* @__PURE__ */ Symbol("read"), Xs = /* @__PURE__ */ Symbol("lstat"), Oi = /* @__PURE__ */ Symbol("onlstat"), Qs = /* @__PURE__ */ Symbol("onread"), Js = /* @__PURE__ */ Symbol("onreadlink"), er = /* @__PURE__ */ Symbol("openfile"), tr = /* @__PURE__ */ Symbol("onopenfile"), ve = /* @__PURE__ */ Symbol("close"), vi = /* @__PURE__ */ Symbol("mode"), ir = /* @__PURE__ */ Symbol("awaitDrain"), Vs = /* @__PURE__ */ Symbol("ondrain"), he = /* @__PURE__ */ Symbol("prefix"), Ti = class extends pn.Minipass {
-        path;
-        portable;
-        myuid = process.getuid && process.getuid() || 0;
-        myuser = process.env.USER || "";
-        maxReadSize;
-        linkCache;
-        statCache;
-        preservePaths;
-        cwd;
-        strict;
-        mtime;
-        noPax;
-        noMtime;
-        prefix;
-        fd;
-        blockLen = 0;
-        blockRemain = 0;
-        buf;
-        pos = 0;
-        remain = 0;
-        length = 0;
-        offset = 0;
-        win32;
+        body;
         absolute;
         header;
-        type;
-        linkpath;
-        stat;
-        onWriteEntry;
-        #e = false;
-        constructor(e2, t2 = {}) {
-          let i2 = (0, yn.dealias)(t2);
-          super(), this.path = (0, oe.normalizeWindowsPath)(e2), this.portable = !!i2.portable, this.maxReadSize = i2.maxReadSize || ph, this.linkCache = i2.linkCache || /* @__PURE__ */ new Map(), this.statCache = i2.statCache || /* @__PURE__ */ new Map(), this.preservePaths = !!i2.preservePaths, this.cwd = (0, oe.normalizeWindowsPath)(i2.cwd || process.cwd()), this.strict = !!i2.strict, this.noPax = !!i2.noPax, this.noMtime = !!i2.noMtime, this.mtime = i2.mtime, this.prefix = i2.prefix ? (0, oe.normalizeWindowsPath)(i2.prefix) : void 0, this.onWriteEntry = i2.onWriteEntry, typeof i2.onwarn == "function" && this.on("warn", i2.onwarn);
-          let r2 = false;
-          if (!this.preservePaths) {
-            let [o2, a2] = (0, bn.stripAbsolutePath)(this.path);
-            o2 && typeof a2 == "string" && (this.path = a2, r2 = o2);
-          }
-          this.win32 = !!i2.win32 || process.platform === "win32", this.win32 && (this.path = mh.decode(this.path.replaceAll(/\\/g, "/")), e2 = e2.replaceAll(/\\/g, "/")), this.absolute = (0, oe.normalizeWindowsPath)(i2.absolute || ln.default.resolve(this.cwd, e2)), this.path === "" && (this.path = "./"), r2 && this.warn("TAR_ENTRY_INFO", `stripping ${r2} from absolute path`, { entry: this, path: r2 + this.path });
-          let n2 = this.statCache.get(this.absolute);
-          n2 ? this[Oi](n2) : this[Xs]();
-        }
-        warn(e2, t2, i2 = {}) {
-          return (0, Sn.warnMethod)(this, e2, t2, i2);
-        }
-        emit(e2, ...t2) {
-          return e2 === "error" && (this.#e = true), super.emit(e2, ...t2);
-        }
-        [Xs]() {
-          ae.default.lstat(this.absolute, (e2, t2) => {
-            if (e2) return this.emit("error", e2);
-            this[Oi](t2);
-          });
-        }
-        [Oi](e2) {
-          this.statCache.set(this.absolute, e2), this.stat = e2, e2.isFile() || (e2.size = 0), this.type = _h(e2), this.emit("stat", e2), this[cn]();
-        }
-        [cn]() {
-          switch (this.type) {
-            case "File":
-              return this[un]();
-            case "Directory":
-              return this[fn]();
-            case "SymbolicLink":
-              return this[$s]();
-            default:
-              return this.end();
-          }
-        }
-        [vi](e2) {
-          return (0, wn.modeFix)(e2, this.type === "Directory", this.portable);
-        }
-        [he](e2) {
-          return gn(e2, this.prefix);
-        }
-        [vt]() {
-          if (!this.stat) throw new Error("cannot write header before stat");
-          this.type === "Directory" && this.portable && (this.noMtime = true), this.onWriteEntry?.(this), this.header = new _n.Header({ path: this[he](this.path), linkpath: this.type === "Link" && this.linkpath !== void 0 ? this[he](this.linkpath) : this.linkpath, mode: this[vi](this.stat.mode), uid: this.portable ? void 0 : this.stat.uid, gid: this.portable ? void 0 : this.stat.gid, size: this.stat.size, mtime: this.noMtime ? void 0 : this.mtime || this.stat.mtime, type: this.type === "Unsupported" ? void 0 : this.type, uname: this.portable ? void 0 : this.stat.uid === this.myuid ? this.myuser : "", atime: this.portable ? void 0 : this.stat.atime, ctime: this.portable ? void 0 : this.stat.ctime }), this.header.encode() && !this.noPax && super.write(new En.Pax({ atime: this.portable ? void 0 : this.header.atime, ctime: this.portable ? void 0 : this.header.ctime, gid: this.portable ? void 0 : this.header.gid, mtime: this.noMtime ? void 0 : this.mtime || this.header.mtime, path: this[he](this.path), linkpath: this.type === "Link" && this.linkpath !== void 0 ? this[he](this.linkpath) : this.linkpath, size: this.header.size, uid: this.portable ? void 0 : this.header.uid, uname: this.portable ? void 0 : this.header.uname, dev: this.portable ? void 0 : this.stat.dev, ino: this.portable ? void 0 : this.stat.ino, nlink: this.portable ? void 0 : this.stat.nlink }).encode());
-          let e2 = this.header?.block;
-          if (!e2) throw new Error("failed to encode header");
-          super.write(e2);
-        }
-        [fn]() {
-          if (!this.stat) throw new Error("cannot create directory entry without stat");
-          this.path.slice(-1) !== "/" && (this.path += "/"), this.stat.size = 0, this[vt](), this.end();
-        }
-        [$s]() {
-          ae.default.readlink(this.absolute, (e2, t2) => {
-            if (e2) return this.emit("error", e2);
-            this[Js](t2);
-          });
-        }
-        [Js](e2) {
-          this.linkpath = (0, oe.normalizeWindowsPath)(e2), this[vt](), this.end();
-        }
-        [dn](e2) {
-          if (!this.stat) throw new Error("cannot create link entry without stat");
-          this.type = "Link", this.linkpath = (0, oe.normalizeWindowsPath)(ln.default.relative(this.cwd, e2)), this.stat.size = 0, this[vt](), this.end();
-        }
-        [un]() {
-          if (!this.stat) throw new Error("cannot create file entry without stat");
-          if (this.stat.nlink > 1) {
-            let e2 = `${this.stat.dev}:${this.stat.ino}`, t2 = this.linkCache.get(e2);
-            if (t2?.indexOf(this.cwd) === 0) return this[dn](t2);
-            this.linkCache.set(e2, this.absolute);
-          }
-          if (this[vt](), this.stat.size === 0) return this.end();
-          this[er]();
-        }
-        [er]() {
-          ae.default.open(this.absolute, "r", (e2, t2) => {
-            if (e2) return this.emit("error", e2);
-            this[tr](t2);
-          });
-        }
-        [tr](e2) {
-          if (this.fd = e2, this.#e) return this[ve]();
-          if (!this.stat) throw new Error("should stat before calling onopenfile");
-          this.blockLen = 512 * Math.ceil(this.stat.size / 512), this.blockRemain = this.blockLen;
-          let t2 = Math.min(this.blockLen, this.maxReadSize);
-          this.buf = Buffer.allocUnsafe(t2), this.offset = 0, this.pos = 0, this.remain = this.stat.size, this.length = this.buf.length, this[Ri]();
-        }
-        [Ri]() {
-          let { fd: e2, buf: t2, offset: i2, length: r2, pos: n2 } = this;
-          if (e2 === void 0 || t2 === void 0) throw new Error("cannot read file without first opening");
-          ae.default.read(e2, t2, i2, r2, n2, (o2, a2) => {
-            if (o2) return this[ve](() => this.emit("error", o2));
-            this[Qs](a2);
-          });
-        }
-        [ve](e2 = () => {
-        }) {
-          this.fd !== void 0 && ae.default.close(this.fd, e2);
-        }
-        [Qs](e2) {
-          if (e2 <= 0 && this.remain > 0) {
-            let r2 = Object.assign(new Error("encountered unexpected EOF"), { path: this.absolute, syscall: "read", code: "EOF" });
-            return this[ve](() => this.emit("error", r2));
-          }
-          if (e2 > this.remain) {
-            let r2 = Object.assign(new Error("did not encounter expected EOF"), { path: this.absolute, syscall: "read", code: "EOF" });
-            return this[ve](() => this.emit("error", r2));
-          }
-          if (!this.buf) throw new Error("should have created buffer prior to reading");
-          if (e2 === this.remain) for (let r2 = e2; r2 < this.length && e2 < this.blockRemain; r2++) this.buf[r2 + this.offset] = 0, e2++, this.remain++;
-          let t2 = this.offset === 0 && e2 === this.buf.length ? this.buf : this.buf.subarray(this.offset, this.offset + e2);
-          this.write(t2) ? this[Vs]() : this[ir](() => this[Vs]());
-        }
-        [ir](e2) {
-          this.once("drain", e2);
-        }
-        write(e2, t2, i2) {
-          if (typeof t2 == "function" && (i2 = t2, t2 = void 0), typeof e2 == "string" && (e2 = Buffer.from(e2, typeof t2 == "string" ? t2 : "utf8")), this.blockRemain < e2.length) {
-            let r2 = Object.assign(new Error("writing more data than expected"), { path: this.absolute });
-            return this.emit("error", r2);
-          }
-          return this.remain -= e2.length, this.blockRemain -= e2.length, this.pos += e2.length, this.offset += e2.length, super.write(e2, null, i2);
-        }
-        [Vs]() {
-          if (!this.remain) return this.blockRemain && super.write(Buffer.alloc(this.blockRemain)), this[ve]((e2) => e2 ? this.emit("error", e2) : this.end());
-          if (!this.buf) throw new Error("buffer lost somehow in ONDRAIN");
-          this.offset >= this.length && (this.buf = Buffer.allocUnsafe(Math.min(this.blockRemain, this.buf.length)), this.offset = 0), this.length = this.buf.length - this.offset, this[Ri]();
-        }
-      };
-      M.WriteEntry = Ti;
-      var sr = class extends Ti {
-        sync = true;
-        [Xs]() {
-          this[Oi](ae.default.lstatSync(this.absolute));
-        }
-        [$s]() {
-          this[Js](ae.default.readlinkSync(this.absolute));
-        }
-        [er]() {
-          this[tr](ae.default.openSync(this.absolute, "r"));
-        }
-        [Ri]() {
-          let e2 = true;
-          try {
-            let { fd: t2, buf: i2, offset: r2, length: n2, pos: o2 } = this;
-            if (t2 === void 0 || i2 === void 0) throw new Error("fd and buf must be set in READ method");
-            let a2 = ae.default.readSync(t2, i2, r2, n2, o2);
-            this[Qs](a2), e2 = false;
-          } finally {
-            if (e2) try {
-              this[ve](() => {
-              });
-            } catch {
-            }
-          }
-        }
-        [ir](e2) {
-          e2();
-        }
-        [ve](e2 = () => {
-        }) {
-          this.fd !== void 0 && ae.default.closeSync(this.fd), e2();
-        }
-      };
-      M.WriteEntrySync = sr;
-      var rr = class extends pn.Minipass {
-        blockLen = 0;
-        blockRemain = 0;
-        buf = 0;
-        pos = 0;
-        remain = 0;
-        length = 0;
-        preservePaths;
-        portable;
-        strict;
-        noPax;
-        noMtime;
-        readEntry;
-        type;
-        prefix;
-        path;
-        mode;
-        uid;
-        gid;
-        uname;
-        gname;
-        header;
-        mtime;
-        atime;
-        ctime;
-        linkpath;
-        size;
-        onWriteEntry;
-        warn(e2, t2, i2 = {}) {
-          return (0, Sn.warnMethod)(this, e2, t2, i2);
-        }
-        constructor(e2, t2 = {}) {
-          let i2 = (0, yn.dealias)(t2);
-          super(), this.preservePaths = !!i2.preservePaths, this.portable = !!i2.portable, this.strict = !!i2.strict, this.noPax = !!i2.noPax, this.noMtime = !!i2.noMtime, this.onWriteEntry = i2.onWriteEntry, this.readEntry = e2;
-          let { type: r2 } = e2;
-          if (r2 === "Unsupported") throw new Error("writing entry that should be ignored");
-          this.type = r2, this.type === "Directory" && this.portable && (this.noMtime = true), this.prefix = i2.prefix, this.path = (0, oe.normalizeWindowsPath)(e2.path), this.mode = e2.mode !== void 0 ? this[vi](e2.mode) : void 0, this.uid = this.portable ? void 0 : e2.uid, this.gid = this.portable ? void 0 : e2.gid, this.uname = this.portable ? void 0 : e2.uname, this.gname = this.portable ? void 0 : e2.gname, this.size = e2.size, this.mtime = this.noMtime ? void 0 : i2.mtime || e2.mtime, this.atime = this.portable ? void 0 : e2.atime, this.ctime = this.portable ? void 0 : e2.ctime, this.linkpath = e2.linkpath !== void 0 ? (0, oe.normalizeWindowsPath)(e2.linkpath) : void 0, typeof i2.onwarn == "function" && this.on("warn", i2.onwarn);
-          let n2 = false;
-          if (!this.preservePaths) {
-            let [a2, h2] = (0, bn.stripAbsolutePath)(this.path);
-            a2 && typeof h2 == "string" && (this.path = h2, n2 = a2);
-          }
-          this.remain = e2.size, this.blockRemain = e2.startBlockSize, this.onWriteEntry?.(this), this.header = new _n.Header({ path: this[he](this.path), linkpath: this.type === "Link" && this.linkpath !== void 0 ? this[he](this.linkpath) : this.linkpath, mode: this.mode, uid: this.portable ? void 0 : this.uid, gid: this.portable ? void 0 : this.gid, size: this.size, mtime: this.noMtime ? void 0 : this.mtime, type: this.type, uname: this.portable ? void 0 : this.uname, atime: this.portable ? void 0 : this.atime, ctime: this.portable ? void 0 : this.ctime }), n2 && this.warn("TAR_ENTRY_INFO", `stripping ${n2} from absolute path`, { entry: this, path: n2 + this.path }), this.header.encode() && !this.noPax && super.write(new En.Pax({ atime: this.portable ? void 0 : this.atime, ctime: this.portable ? void 0 : this.ctime, gid: this.portable ? void 0 : this.gid, mtime: this.noMtime ? void 0 : this.mtime, path: this[he](this.path), linkpath: this.type === "Link" && this.linkpath !== void 0 ? this[he](this.linkpath) : this.linkpath, size: this.size, uid: this.portable ? void 0 : this.uid, uname: this.portable ? void 0 : this.uname, dev: this.portable ? void 0 : this.readEntry.dev, ino: this.portable ? void 0 : this.readEntry.ino, nlink: this.portable ? void 0 : this.readEntry.nlink }).encode());
-          let o2 = this.header?.block;
-          if (!o2) throw new Error("failed to encode header");
-          super.write(o2), e2.pipe(this);
-        }
-        [he](e2) {
-          return gn(e2, this.prefix);
-        }
-        [vi](e2) {
-          return (0, wn.modeFix)(e2, this.type === "Directory", this.portable);
-        }
-        write(e2, t2, i2) {
-          typeof t2 == "function" && (i2 = t2, t2 = void 0), typeof e2 == "string" && (e2 = Buffer.from(e2, typeof t2 == "string" ? t2 : "utf8"));
-          let r2 = e2.length;
-          if (r2 > this.blockRemain) throw new Error("writing more to entry than is appropriate");
-          return this.blockRemain -= r2, super.write(e2, i2);
-        }
-        end(e2, t2, i2) {
-          return this.blockRemain && super.write(Buffer.alloc(this.blockRemain)), typeof e2 == "function" && (i2 = e2, t2 = void 0, e2 = void 0), typeof t2 == "function" && (i2 = t2, t2 = void 0), typeof e2 == "string" && (e2 = Buffer.from(e2, t2 ?? "utf8")), i2 && this.once("finish", i2), e2 ? super.end(e2, i2) : super.end(i2), this;
-        }
-      };
-      M.WriteEntryTar = rr;
-      var _h = (s2) => s2.isFile() ? "File" : s2.isDirectory() ? "Directory" : s2.isSymbolicLink() ? "SymbolicLink" : "Unsupported";
-    });
-    var Rn = d2((at) => {
-      "use strict";
-      Object.defineProperty(at, "__esModule", { value: true });
-      at.Node = at.Yallist = void 0;
-      var or = class s2 {
-        tail;
-        head;
-        length = 0;
-        static create(e2 = []) {
-          return new s2(e2);
-        }
-        constructor(e2 = []) {
-          for (let t2 of e2) this.push(t2);
-        }
-        *[Symbol.iterator]() {
-          for (let e2 = this.head; e2; e2 = e2.next) yield e2.value;
-        }
-        removeNode(e2) {
-          if (e2.list !== this) throw new Error("removing node which does not belong to this list");
-          let t2 = e2.next, i2 = e2.prev;
-          return t2 && (t2.prev = i2), i2 && (i2.next = t2), e2 === this.head && (this.head = t2), e2 === this.tail && (this.tail = i2), this.length--, e2.next = void 0, e2.prev = void 0, e2.list = void 0, t2;
-        }
-        unshiftNode(e2) {
-          if (e2 === this.head) return;
-          e2.list && e2.list.removeNode(e2);
-          let t2 = this.head;
-          e2.list = this, e2.next = t2, t2 && (t2.prev = e2), this.head = e2, this.tail || (this.tail = e2), this.length++;
-        }
-        pushNode(e2) {
-          if (e2 === this.tail) return;
-          e2.list && e2.list.removeNode(e2);
-          let t2 = this.tail;
-          e2.list = this, e2.prev = t2, t2 && (t2.next = e2), this.tail = e2, this.head || (this.head = e2), this.length++;
-        }
-        push(...e2) {
-          for (let t2 = 0, i2 = e2.length; t2 < i2; t2++) yh(this, e2[t2]);
-          return this.length;
-        }
-        unshift(...e2) {
-          for (var t2 = 0, i2 = e2.length; t2 < i2; t2++) Eh(this, e2[t2]);
-          return this.length;
-        }
-        pop() {
-          if (!this.tail) return;
-          let e2 = this.tail.value, t2 = this.tail;
-          return this.tail = this.tail.prev, this.tail ? this.tail.next = void 0 : this.head = void 0, t2.list = void 0, this.length--, e2;
-        }
-        shift() {
-          if (!this.head) return;
-          let e2 = this.head.value, t2 = this.head;
-          return this.head = this.head.next, this.head ? this.head.prev = void 0 : this.tail = void 0, t2.list = void 0, this.length--, e2;
-        }
-        forEach(e2, t2) {
-          t2 = t2 || this;
-          for (let i2 = this.head, r2 = 0; i2; r2++) e2.call(t2, i2.value, r2, this), i2 = i2.next;
-        }
-        forEachReverse(e2, t2) {
-          t2 = t2 || this;
-          for (let i2 = this.tail, r2 = this.length - 1; i2; r2--) e2.call(t2, i2.value, r2, this), i2 = i2.prev;
-        }
-        get(e2) {
-          let t2 = 0, i2 = this.head;
-          for (; i2 && t2 < e2; t2++) i2 = i2.next;
-          if (t2 === e2 && i2) return i2.value;
-        }
-        getReverse(e2) {
-          let t2 = 0, i2 = this.tail;
-          for (; i2 && t2 < e2; t2++) i2 = i2.prev;
-          if (t2 === e2 && i2) return i2.value;
-        }
-        map(e2, t2) {
-          t2 = t2 || this;
-          let i2 = new s2();
-          for (let r2 = this.head; r2; ) i2.push(e2.call(t2, r2.value, this)), r2 = r2.next;
-          return i2;
-        }
-        mapReverse(e2, t2) {
-          t2 = t2 || this;
-          var i2 = new s2();
-          for (let r2 = this.tail; r2; ) i2.push(e2.call(t2, r2.value, this)), r2 = r2.prev;
-          return i2;
-        }
-        reduce(e2, t2) {
-          let i2, r2 = this.head;
-          if (arguments.length > 1) i2 = t2;
-          else if (this.head) r2 = this.head.next, i2 = this.head.value;
-          else throw new TypeError("Reduce of empty list with no initial value");
-          for (var n2 = 0; r2; n2++) i2 = e2(i2, r2.value, n2), r2 = r2.next;
-          return i2;
-        }
-        reduceReverse(e2, t2) {
-          let i2, r2 = this.tail;
-          if (arguments.length > 1) i2 = t2;
-          else if (this.tail) r2 = this.tail.prev, i2 = this.tail.value;
-          else throw new TypeError("Reduce of empty list with no initial value");
-          for (let n2 = this.length - 1; r2; n2--) i2 = e2(i2, r2.value, n2), r2 = r2.prev;
-          return i2;
-        }
-        toArray() {
-          let e2 = new Array(this.length);
-          for (let t2 = 0, i2 = this.head; i2; t2++) e2[t2] = i2.value, i2 = i2.next;
-          return e2;
-        }
-        toArrayReverse() {
-          let e2 = new Array(this.length);
-          for (let t2 = 0, i2 = this.tail; i2; t2++) e2[t2] = i2.value, i2 = i2.prev;
-          return e2;
-        }
-        slice(e2 = 0, t2 = this.length) {
-          t2 < 0 && (t2 += this.length), e2 < 0 && (e2 += this.length);
-          let i2 = new s2();
-          if (t2 < e2 || t2 < 0) return i2;
-          e2 < 0 && (e2 = 0), t2 > this.length && (t2 = this.length);
-          let r2 = this.head, n2 = 0;
-          for (n2 = 0; r2 && n2 < e2; n2++) r2 = r2.next;
-          for (; r2 && n2 < t2; n2++, r2 = r2.next) i2.push(r2.value);
-          return i2;
-        }
-        sliceReverse(e2 = 0, t2 = this.length) {
-          t2 < 0 && (t2 += this.length), e2 < 0 && (e2 += this.length);
-          let i2 = new s2();
-          if (t2 < e2 || t2 < 0) return i2;
-          e2 < 0 && (e2 = 0), t2 > this.length && (t2 = this.length);
-          let r2 = this.length, n2 = this.tail;
-          for (; n2 && r2 > t2; r2--) n2 = n2.prev;
-          for (; n2 && r2 > e2; r2--, n2 = n2.prev) i2.push(n2.value);
-          return i2;
-        }
-        splice(e2, t2 = 0, ...i2) {
-          e2 > this.length && (e2 = this.length - 1), e2 < 0 && (e2 = this.length + e2);
-          let r2 = this.head;
-          for (let o2 = 0; r2 && o2 < e2; o2++) r2 = r2.next;
-          let n2 = [];
-          for (let o2 = 0; r2 && o2 < t2; o2++) n2.push(r2.value), r2 = this.removeNode(r2);
-          r2 ? r2 !== this.tail && (r2 = r2.prev) : r2 = this.tail;
-          for (let o2 of i2) r2 = wh(this, r2, o2);
-          return n2;
-        }
-        reverse() {
-          let e2 = this.head, t2 = this.tail;
-          for (let i2 = e2; i2; i2 = i2.prev) {
-            let r2 = i2.prev;
-            i2.prev = i2.next, i2.next = r2;
-          }
-          return this.head = t2, this.tail = e2, this;
-        }
-      };
-      at.Yallist = or;
-      function wh(s2, e2, t2) {
-        let i2 = e2, r2 = e2 ? e2.next : s2.head, n2 = new ot(t2, i2, r2, s2);
-        return n2.next === void 0 && (s2.tail = n2), n2.prev === void 0 && (s2.head = n2), s2.length++, n2;
-      }
-      function yh(s2, e2) {
-        s2.tail = new ot(e2, s2.tail, void 0, s2), s2.head || (s2.head = s2.tail), s2.length++;
-      }
-      function Eh(s2, e2) {
-        s2.head = new ot(e2, void 0, s2.head, s2), s2.tail || (s2.tail = s2.head), s2.length++;
-      }
-      var ot = class {
-        list;
-        next;
-        prev;
-        value;
-        constructor(e2, t2, i2, r2) {
-          this.list = r2, this.value = e2, t2 ? (t2.next = this, this.prev = t2) : this.prev = void 0, i2 ? (i2.prev = this, this.next = i2) : this.next = void 0;
-        }
-      };
-      at.Node = ot;
-    });
-    var Ci = d2((L) => {
-      "use strict";
-      var bh = L && L.__createBinding || (Object.create ? (function(s2, e2, t2, i2) {
-        i2 === void 0 && (i2 = t2);
-        var r2 = Object.getOwnPropertyDescriptor(e2, t2);
-        (!r2 || ("get" in r2 ? !e2.__esModule : r2.writable || r2.configurable)) && (r2 = { enumerable: true, get: function() {
-          return e2[t2];
-        } }), Object.defineProperty(s2, i2, r2);
-      }) : (function(s2, e2, t2, i2) {
-        i2 === void 0 && (i2 = t2), s2[i2] = e2[t2];
-      })), Sh = L && L.__setModuleDefault || (Object.create ? (function(s2, e2) {
-        Object.defineProperty(s2, "default", { enumerable: true, value: e2 });
-      }) : function(s2, e2) {
-        s2.default = e2;
-      }), gh = L && L.__importStar || /* @__PURE__ */ (function() {
-        var s2 = function(e2) {
-          return s2 = Object.getOwnPropertyNames || function(t2) {
-            var i2 = [];
-            for (var r2 in t2) Object.prototype.hasOwnProperty.call(t2, r2) && (i2[i2.length] = r2);
-            return i2;
-          }, s2(e2);
-        };
-        return function(e2) {
-          if (e2 && e2.__esModule) return e2;
-          var t2 = {};
-          if (e2 != null) for (var i2 = s2(e2), r2 = 0; r2 < i2.length; r2++) i2[r2] !== "default" && bh(t2, e2, i2[r2]);
-          return Sh(t2, e2), t2;
-        };
-      })(), Pn = L && L.__importDefault || function(s2) {
-        return s2 && s2.__esModule ? s2 : { default: s2 };
-      };
-      Object.defineProperty(L, "__esModule", { value: true });
-      L.PackSync = L.Pack = L.PackJob = void 0;
-      var Ii = Pn(require("fs")), fr = nr(), Nt = class {
-        path;
-        absolute;
-        entry;
-        stat;
-        readdir;
-        pending = false;
-        pendingLink = false;
-        ignore = false;
-        piped = false;
         constructor(e2, t2) {
-          this.path = e2 || "./", this.absolute = t2;
+          if (e2.type === "Unsupported") throw new Error("writing entry that should be ignored");
+          if (typeof t2 == "string" && (t2 = Es.encode(t2)), this.path = e2.path, this.type = e2.type ?? "File", this.mode = e2.mode, this.uid = e2.uid, this.gid = e2.gid, this.uname = e2.uname, this.gname = e2.gname, e2.size === void 0 && t2 !== void 0 && !(0, et.isUint8Array)(t2) && !(0, et.isBlob)(t2)) throw new TypeError("a stream body needs the size option");
+          this.size = e2.size ?? ((0, et.isUint8Array)(t2) ? t2.length : (0, et.isBlob)(t2) ? t2.size : 0), this.mtime = e2.mtime, this.atime = e2.atime, this.ctime = e2.ctime, this.linkpath = e2.linkpath, this.dev = e2.dev, this.ino = e2.ino, this.nlink = e2.nlink, this.body = t2;
+        }
+        encode(e2 = {}, t2 = new Uint8Array(512)) {
+          e2 = (0, js.ownOptions)(e2);
+          let n2 = Mi(this.path, e2.prefix), r2 = this.type === "Link" && this.linkpath !== void 0 ? Mi(this.linkpath, e2.prefix) : this.linkpath, { uid: s2, gid: o2, uname: a2, gname: c2, size: l2, mtime: h2, atime: d2, ctime: f2 } = this;
+          if (this.header = new ks.Header({ path: n2, linkpath: r2, mode: this.mode, uid: s2, gid: o2, size: l2, mtime: h2, type: this.type, uname: a2, gname: c2, atime: d2, ctime: f2 }), !this.header.encode(t2) || e2.noPax) return [t2];
+          let { dev: p2, ino: _2, nlink: m2 } = this;
+          return [new Os.Pax({ atime: d2, ctime: f2, gid: o2, gname: c2, mtime: h2, path: n2, linkpath: r2, size: l2, uid: s2, uname: a2, dev: p2, ino: _2, nlink: m2 }).encode(), t2];
         }
       };
-      L.PackJob = Nt;
-      var Rh = We(), ar = gh(Ps()), Oh = Rn(), vh = hi(), On = Buffer.alloc(1024), Pi = /* @__PURE__ */ Symbol("onStat"), Tt = /* @__PURE__ */ Symbol("ended"), X = /* @__PURE__ */ Symbol("queue"), Dt = /* @__PURE__ */ Symbol("pendingLinks"), Te = /* @__PURE__ */ Symbol("current"), je = /* @__PURE__ */ Symbol("process"), Pt = /* @__PURE__ */ Symbol("processing"), Di = /* @__PURE__ */ Symbol("processJob"), Q = /* @__PURE__ */ Symbol("jobs"), hr = /* @__PURE__ */ Symbol("jobDone"), Ni = /* @__PURE__ */ Symbol("addFSEntry"), vn = /* @__PURE__ */ Symbol("addTarEntry"), dr = /* @__PURE__ */ Symbol("stat"), mr = /* @__PURE__ */ Symbol("readdir"), Mi = /* @__PURE__ */ Symbol("onreaddir"), Li = /* @__PURE__ */ Symbol("pipe"), Tn = /* @__PURE__ */ Symbol("entry"), lr = /* @__PURE__ */ Symbol("entryOpt"), Ai = /* @__PURE__ */ Symbol("writeEntryClass"), Nn = /* @__PURE__ */ Symbol("write"), cr = /* @__PURE__ */ Symbol("ondrain"), Dn = Pn(require("path")), ur = tt(), Fi = class extends Rh.Minipass {
-        sync = false;
-        opt;
-        cwd;
-        maxReadSize;
-        preservePaths;
-        strict;
-        noPax;
-        prefix;
-        linkCache;
-        statCache;
-        file;
-        portable;
-        zip;
-        readdirCache;
-        noDirRecurse;
-        follow;
-        noMtime;
-        mtime;
-        filter;
-        jobs;
-        [Ai];
-        onWriteEntry;
-        [X];
-        [Dt] = /* @__PURE__ */ new Map();
-        [Q] = 0;
-        [Pt] = false;
-        [Tt] = false;
-        constructor(e2 = {}) {
-          if (super(), this.opt = e2, this.file = e2.file || "", this.cwd = e2.cwd || process.cwd(), this.maxReadSize = e2.maxReadSize, this.preservePaths = !!e2.preservePaths, this.strict = !!e2.strict, this.noPax = !!e2.noPax, this.prefix = (0, ur.normalizeWindowsPath)(e2.prefix || ""), this.linkCache = e2.linkCache || /* @__PURE__ */ new Map(), this.statCache = e2.statCache || /* @__PURE__ */ new Map(), this.readdirCache = e2.readdirCache || /* @__PURE__ */ new Map(), this.onWriteEntry = e2.onWriteEntry, this[Ai] = fr.WriteEntry, typeof e2.onwarn == "function" && this.on("warn", e2.onwarn), this.portable = !!e2.portable, e2.gzip || e2.brotli || e2.zstd) {
-            if ((e2.gzip ? 1 : 0) + (e2.brotli ? 1 : 0) + (e2.zstd ? 1 : 0) > 1) throw new TypeError("gzip, brotli, zstd are mutually exclusive");
-            if (e2.gzip && (typeof e2.gzip != "object" && (e2.gzip = {}), this.portable && (e2.gzip.portable = true), this.zip = new ar.Gzip(e2.gzip)), e2.brotli && (typeof e2.brotli != "object" && (e2.brotli = {}), this.zip = new ar.BrotliCompress(e2.brotli)), e2.zstd && (typeof e2.zstd != "object" && (e2.zstd = {}), this.zip = new ar.ZstdCompress(e2.zstd)), !this.zip) throw new Error("impossible");
-            let t2 = this.zip;
-            t2.on("data", (i2) => super.write(i2)), t2.on("end", () => super.end()), t2.on("drain", () => this[cr]()), this.on("resume", () => t2.resume());
-          } else this.on("drain", this[cr]);
-          this.noDirRecurse = !!e2.noDirRecurse, this.follow = !!e2.follow, this.noMtime = !!e2.noMtime, e2.mtime && (this.mtime = e2.mtime), this.filter = typeof e2.filter == "function" ? e2.filter : () => true, this[X] = new Oh.Yallist(), this[Q] = 0, this.jobs = Number(e2.jobs) || 4, this[Pt] = false, this[Tt] = false;
+      tt.WriteEntry = Ft;
+    });
+    var rt = w2((k) => {
+      "use strict";
+      var Rs = k && k.__createBinding || (Object.create ? (function(i2, e2, t2, n2) {
+        n2 === void 0 && (n2 = t2);
+        var r2 = Object.getOwnPropertyDescriptor(e2, t2);
+        (!r2 || ("get" in r2 ? !e2.__esModule : r2.writable || r2.configurable)) && (r2 = { enumerable: true, get: function() {
+          return e2[t2];
+        } }), Object.defineProperty(i2, n2, r2);
+      }) : (function(i2, e2, t2, n2) {
+        n2 === void 0 && (n2 = t2), i2[n2] = e2[t2];
+      })), xs = k && k.__setModuleDefault || (Object.create ? (function(i2, e2) {
+        Object.defineProperty(i2, "default", { enumerable: true, value: e2 });
+      }) : function(i2, e2) {
+        i2.default = e2;
+      }), As = k && k.__importStar || /* @__PURE__ */ (function() {
+        var i2 = function(e2) {
+          return i2 = Object.getOwnPropertyNames || function(t2) {
+            var n2 = [];
+            for (var r2 in t2) Object.prototype.hasOwnProperty.call(t2, r2) && (n2[n2.length] = r2);
+            return n2;
+          }, i2(e2);
+        };
+        return function(e2) {
+          if (e2 && e2.__esModule) return e2;
+          var t2 = {};
+          if (e2 != null) for (var n2 = i2(e2), r2 = 0; r2 < n2.length; r2++) n2[r2] !== "default" && Rs(t2, e2, n2[r2]);
+          return xs(t2, e2), t2;
+        };
+      })();
+      Object.defineProperty(k, "__esModule", { value: true });
+      k.PackSync = k.Pack = k.PackBase = k.PackJob = void 0;
+      var je = $(), Ts = Ti(), qs = As(Tt()), Ms = re(), Fs = Ce(), Nt = V(), Ut = C2(), zs = qt(), Us = Mt(), ke = oe(), Fi = Ke(), zi = zt(), Cs = 16 * 1024 * 1024, F = () => {
+      }, Oe = (i2) => 512 * Math.ceil(i2 / 512), J = (i2) => i2.replaceAll("\\", "/"), Ct = (i2) => `${i2.dev}:${i2.ino}`, it = { bigint: true }, Ns = ({ dev: i2, ino: e2 }) => !Number.isSafeInteger(i2) || !Number.isSafeInteger(e2), nt = (i2, e2) => i2.dev === e2.dev && i2.ino === e2.ino, Bt = (i2, e2) => Object.assign(new Error(i2), { path: e2, syscall: "read", code: "EOF" }), Li = (i2, e2) => Bt(`encountered unexpected EOF: ${i2} has fewer than the ${e2} bytes of its stat`, i2), Bi = (i2, e2) => Bt(`did not encounter expected EOF: ${i2} has more than the ${e2} bytes of its stat`, i2), Ii = (i2) => i2.absolute ?? i2.path, Ds = (i2) => Object.assign(new Error("writing more data than expected"), { path: Ii(i2) }), Hi = (i2) => Symbol.asyncIterator in i2 || Symbol.iterator in i2, Ls = (i2) => typeof i2.encode == "function", U = class {
+        path;
+        absolute;
+        up;
+        linkpath;
+        ready;
+        constructor(e2, t2) {
+          this.path = e2, this.absolute = t2;
         }
-        [Nn](e2) {
-          return super.write(e2);
+      };
+      k.PackJob = U;
+      var Pe = class {
+        opt;
+        fs;
+        cwd;
+        win32;
+        maxReadSize;
+        header;
+        codec;
+        codecOptions;
+        ended = false;
+        head;
+        tail;
+        wake;
+        #e = /* @__PURE__ */ new Map();
+        constructor(e2, t2) {
+          e2 = this.opt = (0, Nt.ownOptions)(e2), this.fs = e2.fs, this.win32 = e2.platform === "win32", this.maxReadSize = (0, Nt.countOption)("maxReadSize", e2.maxReadSize, Cs);
+          let { prefix: n2, noPax: r2 } = e2;
+          this.header = { prefix: n2 && this.win32 ? J(n2) : n2, noPax: r2 };
+          let s2 = e2.cwd && (this.win32 ? J(e2.cwd) : e2.cwd);
+          if (s2 && !(this.win32 ? Fi.win32IsAbsolute : Ut.isAbsolute)(s2)) throw new TypeError("cwd must be an absolute path");
+          this.cwd = s2 && this.#t(s2, "");
+          let o2 = e2, a2 = ["gzip", "brotli", "zstd", "compress"].filter((l2) => o2[l2]);
+          if (a2.length > 1) throw new TypeError(`${a2.join(", ")} are mutually exclusive`);
+          let [c2] = a2;
+          if (c2) {
+            let l2 = e2.compress, [h2, d2] = l2 ? Array.isArray(l2) ? l2 : [l2] : [[...e2.codecs ?? [], Ms.gzip].find((f2) => f2.name === c2), o2[c2]];
+            if (!h2?.[t2]) throw new TypeError(`no codec named ${h2?.name ?? c2} has a ${t2} function`);
+            this.codec = h2, this.codecOptions = { ...typeof d2 == "object" ? d2 : void 0, ...h2.name === "gzip" && e2.portable ? { portable: true } : void 0 };
+          }
+        }
+        #t(e2, t2) {
+          return this.win32 ? (0, Fi.win32Resolve)(e2, t2) : (0, Ut.resolve)(e2, t2);
+        }
+        resolve(e2) {
+          if (!this.cwd || !this.fs) throw new TypeError("a path needs the cwd and fs options");
+          return this.#t(this.cwd, this.win32 ? J(e2) : e2);
         }
         add(e2) {
-          return this.write(e2), this;
-        }
-        end(e2, t2, i2) {
-          return typeof e2 == "function" && (i2 = e2, e2 = void 0), typeof t2 == "function" && (i2 = t2, t2 = void 0), e2 && this.add(e2), this[Tt] = true, this[je](), i2 && i2(), this;
-        }
-        write(e2) {
-          if (this[Tt]) throw new Error("write after end");
-          return typeof e2 == "string" ? this[Ni](e2) : this[vn](e2), this.flowing;
-        }
-        [vn](e2) {
-          let t2 = (0, ur.normalizeWindowsPath)(Dn.default.resolve(this.cwd, e2.path));
-          if (!this.filter(e2.path, e2)) e2.resume();
+          if (this.ended) throw new Error("write after end");
+          if (typeof e2 != "string") this.push(e2);
           else {
-            let i2 = new Nt(e2.path, t2);
-            i2.entry = new fr.WriteEntryTar(e2, this[lr](i2)), i2.entry.on("end", () => this[hr](i2)), this[Q] += 1, this[X].push(i2);
+            let t2 = this.win32 ? J(e2) : e2;
+            this.push(new U(t2 || "./", this.resolve(t2)));
           }
-          this[je]();
+          return this;
         }
-        [Ni](e2) {
-          let t2 = (0, ur.normalizeWindowsPath)(Dn.default.resolve(this.cwd, e2));
-          this[X].push(new Nt(e2, t2)), this[je]();
+        end() {
+          return this.ended = true, this.wake?.(), this;
         }
-        [dr](e2) {
-          e2.pending = true, this[Q] += 1;
-          let t2 = this.follow ? "stat" : "lstat";
-          Ii.default[t2](e2.absolute, (i2, r2) => {
-            e2.pending = false, this[Q] -= 1, i2 ? this.emit("error", i2) : this[Pi](e2, r2);
-          });
+        push(e2) {
+          let t2 = { item: e2 };
+          this.tail ? this.tail.next = t2 : this.head = t2, this.tail = t2, this.wake?.();
         }
-        [Pi](e2, t2) {
-          if (this.statCache.set(e2.absolute, t2), e2.stat = t2, !this.filter(e2.path, t2)) e2.ignore = true;
-          else if (t2.isFile() && t2.nlink > 1 && !this.linkCache.get(`${t2.dev}:${t2.ino}`) && !this.sync) if (e2 === this[Te]) this[Di](e2);
-          else {
-            let i2 = `${t2.dev}:${t2.ino}`, r2 = this[Dt].get(i2);
-            r2 ? r2.push(e2) : this[Dt].set(i2, [e2]), e2.pendingLink = true, e2.pending = true;
-          }
-          this[je]();
+        shift() {
+          this.head = this.head?.next, this.head || (this.tail = void 0);
         }
-        [mr](e2) {
-          e2.pending = true, this[Q] += 1, Ii.default.readdir(e2.absolute, (t2, i2) => {
-            if (e2.pending = false, this[Q] -= 1, t2) return this.emit("error", t2);
-            this[Mi](e2, i2);
-          });
+        needsExact(e2) {
+          return Ns(e2) && (e2.isDirectory() ? !!this.opt.follow : e2.isFile() && e2.nlink > 1);
         }
-        [Mi](e2, t2) {
-          this.readdirCache.set(e2.absolute, t2), e2.readdir = t2, this[je]();
-        }
-        [je]() {
-          if (!this[Pt]) {
-            this[Pt] = true;
-            for (let e2 = this[X].head; e2 && this[Q] < this.jobs; e2 = e2.next) if (this[Di](e2.value), e2.value.ignore) {
-              let t2 = e2.next;
-              this[X].removeNode(e2), e2.next = t2;
-            }
-            this[Pt] = false, this[Tt] && this[X].length === 0 && this[Q] === 0 && (this.zip ? this.zip.end(On) : (super.write(On), super.end()));
-          }
-        }
-        get [Te]() {
-          return this[X] && this[X].head && this[X].head.value;
-        }
-        [hr](e2) {
-          this[X].shift(), this[Q] -= 1;
-          let { stat: t2 } = e2;
-          if (t2 && t2.isFile() && t2.nlink > 1) {
-            let i2 = `${t2.dev}:${t2.ino}`, r2 = this[Dt].get(i2);
-            if (r2) {
-              this[Dt].delete(i2);
-              for (let n2 of r2) n2.pending = false, this[Di](n2);
-            }
-          }
-          this[je]();
-        }
-        [Di](e2) {
-          if (e2.pending && e2.pendingLink && e2 === this[Te] && (e2.pending = false, e2.pendingLink = false), !e2.pending) {
-            if (e2.entry) {
-              e2 === this[Te] && !e2.piped && this[Li](e2);
-              return;
-            }
-            if (!e2.stat) {
-              let t2 = this.statCache.get(e2.absolute);
-              t2 ? this[Pi](e2, t2) : this[dr](e2);
-            }
-            if (e2.stat && !e2.ignore) {
-              if (!this.noDirRecurse && e2.stat.isDirectory() && !e2.readdir) {
-                let t2 = this.readdirCache.get(e2.absolute);
-                if (t2 ? this[Mi](e2, t2) : this[mr](e2), !e2.readdir) return;
-              }
-              if (e2.entry = this[Tn](e2), !e2.entry) {
-                e2.ignore = true;
+        plan(e2, t2, n2) {
+          let { filter: r2 } = this.opt;
+          if (!(r2 && !r2(e2.path, t2))) {
+            if (t2.isDirectory()) {
+              for (let s2 = e2.up; s2; s2 = s2.up) if (s2.key === Ct(n2)) {
+                (0, ke.warn)(this.opt, "TAR_ENTRY_ERROR", "directory is its own ancestor", { path: e2.path, absolute: e2.absolute });
                 return;
               }
-              e2 === this[Te] && !e2.piped && this[Li](e2);
+              return "Directory";
             }
+            if (t2.isSymbolicLink()) return "SymbolicLink";
+            if (!t2.isFile()) {
+              (0, ke.warn)(this.opt, "TAR_ENTRY_UNSUPPORTED", "unsupported file type", { path: e2.path, absolute: e2.absolute });
+              return;
+            }
+            if (t2.nlink > 1) {
+              let s2 = Ct(n2), o2 = this.#e.get(s2), a2 = this.cwd;
+              if (o2 !== e2.absolute && o2?.startsWith(a2.endsWith("/") ? a2 : a2 + "/")) return e2.linkpath = (0, Ut.relative)(a2, o2), "Link";
+              this.#e.set(s2, e2.absolute);
+            }
+            return "File";
           }
         }
-        [lr](e2) {
-          return { onwarn: (t2, i2, r2) => this.warn(t2, i2, r2), noPax: this.noPax, cwd: this.cwd, absolute: e2.absolute, preservePaths: this.preservePaths, maxReadSize: this.maxReadSize, strict: this.strict, portable: this.portable, linkCache: this.linkCache, statCache: this.statCache, noMtime: this.noMtime, mtime: this.mtime, prefix: this.prefix, onWriteEntry: this.onWriteEntry };
+        children(e2, t2, n2) {
+          let r2 = e2.path === "./" ? "" : e2.path.replace(/\/*$/, "/"), s2 = e2.absolute.endsWith("/") ? e2.absolute : e2.absolute + "/", o2 = this.opt.follow ? { key: Ct(n2), up: e2.up } : void 0;
+          return [...t2].sort().map((a2) => {
+            let c2 = new U(r2 + a2, s2 + a2);
+            return c2.up = o2, c2;
+          });
         }
-        [Tn](e2) {
-          this[Q] += 1;
+        missing(e2, t2) {
+          if (t2?.code !== "ENOENT") throw t2;
+          (0, ke.warn)(this.opt, "TAR_ENTRY_ERROR", t2, { path: e2.path, absolute: e2.absolute });
+        }
+        changed(e2, t2) {
+          (0, ke.warn)(this.opt, "TAR_ENTRY_ERROR", t2 === "Directory" ? "directory changed between lstat and readdir" : "file changed between lstat and open", { path: e2.path, absolute: e2.absolute });
+        }
+        pathEntry(e2, t2, n2, r2, s2) {
+          let { processUid: o2, processUname: a2 = "" } = this.opt, c2 = new zi.WriteEntry({ path: e2.path, type: n2, mode: t2.mode, uid: t2.uid, gid: t2.gid, uname: t2.uid === o2 ? a2 : "", size: n2 === "File" ? t2.size : 0, mtime: t2.mtime, atime: t2.atime, ctime: t2.ctime, linkpath: r2 && this.win32 ? J(r2) : r2, dev: t2.dev, ino: t2.ino, nlink: t2.nlink }, s2);
+          return c2.absolute = e2.absolute, this.#i(c2, true);
+        }
+        addedEntry(e2) {
+          if (Ls(e2)) return this.#i(e2, false);
+          let { filter: t2 } = this.opt;
+          if (!(t2 && !t2(e2.path, e2))) return this.#i(new zi.WriteEntry(e2, e2.body), false);
+        }
+        #i(e2, t2) {
+          let { opt: n2, win32: r2 } = this, s2 = e2.type === "Directory";
+          r2 && !t2 && (e2.path = J(e2.path), e2.linkpath && (e2.linkpath = J(e2.linkpath)));
+          let [o2, a2] = n2.preservePaths ? ["", e2.path] : (0, zs.stripAbsolutePath)(e2.path);
+          return e2.path = a2, t2 && (r2 && (e2.path = qs.decode(e2.path)), e2.path === "" && (e2.path = "./")), o2 && (0, ke.warn)(n2, "TAR_ENTRY_INFO", `stripping ${o2} from absolute path`, { entry: e2, path: o2 + e2.path }), t2 && s2 && !e2.path.endsWith("/") && (e2.path += "/"), n2.portable && (e2.uid = e2.gid = e2.dev = e2.ino = e2.nlink = void 0, e2.uname = e2.gname = void 0, e2.atime = e2.ctime = void 0), e2.mode !== void 0 && (e2.mode = (0, Ts.modeFix)(e2.mode, s2, !!n2.portable)), e2.mtime = n2.noMtime || n2.portable && s2 ? void 0 : n2.mtime || e2.mtime, e2;
+        }
+      };
+      k.PackBase = Pe;
+      var Ui = async (i2, e2, t2, n2, r2, s2) => {
+        for (; t2 < e2.length && n2 < r2; ) {
+          let { bytesRead: o2 } = await i2.read(e2, t2, e2.length - t2, n2);
+          if (o2 <= 0) throw Li(s2, r2);
+          if (o2 > r2 - n2) throw Bi(s2, r2);
+          t2 += o2, n2 += o2;
+        }
+        return n2;
+      }, Ci = (i2, e2, t2, n2, r2, s2, o2) => {
+        for (; n2 < t2.length && r2 < s2; ) {
+          let a2 = i2.readSync(e2, t2, n2, t2.length - n2, r2);
+          if (a2 <= 0) throw Li(o2, s2);
+          if (a2 > s2 - r2) throw Bi(o2, s2);
+          n2 += a2, r2 += a2;
+        }
+        return r2;
+      };
+      async function* Bs(i2) {
+        if ((0, je.isUint8Array)(i2)) yield i2;
+        else if ((0, je.isBlob)(i2) || (0, je.isReadableStream)(i2)) {
+          let e2 = ((0, je.isBlob)(i2) ? i2.stream() : i2).getReader();
           try {
-            return new this[Ai](e2.path, this[lr](e2)).on("end", () => this[hr](e2)).on("error", (i2) => this.emit("error", i2));
-          } catch (t2) {
-            this.emit("error", t2);
-          }
-        }
-        [cr]() {
-          this[Te] && this[Te].entry && this[Te].entry.resume();
-        }
-        [Li](e2) {
-          e2.piped = true, e2.readdir && e2.readdir.forEach((r2) => {
-            let n2 = e2.path, o2 = n2 === "./" ? "" : n2.replace(/\/*$/, "/");
-            this[Ni](o2 + r2);
-          });
-          let t2 = e2.entry, i2 = this.zip;
-          if (!t2) throw new Error("cannot pipe without source");
-          i2 ? t2.on("data", (r2) => {
-            i2.write(r2) || t2.pause();
-          }) : t2.on("data", (r2) => {
-            super.write(r2) || t2.pause();
-          });
-        }
-        pause() {
-          return this.zip && this.zip.pause(), super.pause();
-        }
-        warn(e2, t2, i2 = {}) {
-          (0, vh.warnMethod)(this, e2, t2, i2);
-        }
-      };
-      L.Pack = Fi;
-      var pr = class extends Fi {
-        sync = true;
-        constructor(e2) {
-          super(e2), this[Ai] = fr.WriteEntrySync;
-        }
-        pause() {
-        }
-        resume() {
-        }
-        [dr](e2) {
-          let t2 = this.follow ? "statSync" : "lstatSync";
-          this[Pi](e2, Ii.default[t2](e2.absolute));
-        }
-        [mr](e2) {
-          this[Mi](e2, Ii.default.readdirSync(e2.absolute));
-        }
-        [Li](e2) {
-          let t2 = e2.entry, i2 = this.zip;
-          if (e2.readdir && e2.readdir.forEach((r2) => {
-            let n2 = e2.path, o2 = n2 === "./" ? "" : n2.replace(/\/*$/, "/");
-            this[Ni](o2 + r2);
-          }), !t2) throw new Error("Cannot pipe without source");
-          i2 ? t2.on("data", (r2) => {
-            i2.write(r2);
-          }) : t2.on("data", (r2) => {
-            super[Nn](r2);
-          });
-        }
-      };
-      L.PackSync = pr;
-    });
-    var _r = d2((ht) => {
-      "use strict";
-      var Th = ht && ht.__importDefault || function(s2) {
-        return s2 && s2.__esModule ? s2 : { default: s2 };
-      };
-      Object.defineProperty(ht, "__esModule", { value: true });
-      ht.create = void 0;
-      var Mn = Ke(), Ln = Th(require("node:path")), An = rt(), Dh = Ve(), Bi = Ci(), Ph = (s2, e2) => {
-        let t2 = new Bi.PackSync(s2), i2 = new Mn.WriteStreamSync(s2.file, { mode: s2.mode || 438 });
-        t2.pipe(i2), In(t2, e2);
-      }, Nh = (s2, e2) => {
-        let t2 = new Bi.Pack(s2), i2 = new Mn.WriteStream(s2.file, { mode: s2.mode || 438 });
-        t2.pipe(i2);
-        let r2 = new Promise((n2, o2) => {
-          i2.on("error", o2), i2.on("close", n2), t2.on("error", o2);
-        });
-        return Fn(t2, e2).catch((n2) => t2.emit("error", n2)), r2;
-      }, In = (s2, e2) => {
-        e2.forEach((t2) => {
-          t2.charAt(0) === "@" ? (0, An.list)({ file: Ln.default.resolve(s2.cwd, t2.slice(1)), sync: true, noResume: true, onReadEntry: (i2) => s2.add(i2) }) : s2.add(t2);
-        }), s2.end();
-      }, Fn = async (s2, e2) => {
-        for (let t2 of e2) t2.charAt(0) === "@" ? await (0, An.list)({ file: Ln.default.resolve(String(s2.cwd), t2.slice(1)), noResume: true, onReadEntry: (i2) => {
-          s2.add(i2);
-        } }) : s2.add(t2);
-        s2.end();
-      }, Mh = (s2, e2) => {
-        let t2 = new Bi.PackSync(s2);
-        return In(t2, e2), t2;
-      }, Lh = (s2, e2) => {
-        let t2 = new Bi.Pack(s2);
-        return Fn(t2, e2).catch((i2) => t2.emit("error", i2)), t2;
-      };
-      ht.create = (0, Dh.makeCommand)(Ph, Nh, Mh, Lh, (s2, e2) => {
-        if (!e2?.length) throw new TypeError("no paths specified to add to archive");
-      });
-    });
-    var Wn = d2((lt) => {
-      "use strict";
-      var Ah = lt && lt.__importDefault || function(s2) {
-        return s2 && s2.__esModule ? s2 : { default: s2 };
-      };
-      Object.defineProperty(lt, "__esModule", { value: true });
-      lt.getWriteFlag = void 0;
-      var zn = Ah(require("fs")), Ih = process.env.__FAKE_PLATFORM__ || process.platform, kn = Ih === "win32", { O_CREAT: xn, O_NOFOLLOW: Cn, O_TRUNC: jn, O_WRONLY: Un } = zn.default.constants, qn = Number(process.env.__FAKE_FS_O_FILENAME__) || zn.default.constants.UV_FS_O_FILEMAP || 0, Fh = kn && !!qn, Ch = 512 * 1024, Bh = qn | jn | xn | Un, Bn = !kn && typeof Cn == "number" ? Cn | jn | xn | Un : null;
-      lt.getWriteFlag = Bn !== null ? () => Bn : Fh ? (s2) => s2 < Ch ? Bh : "w" : () => "w";
-    });
-    var Gn = d2((le) => {
-      "use strict";
-      var Hn = le && le.__importDefault || function(s2) {
-        return s2 && s2.__esModule ? s2 : { default: s2 };
-      };
-      Object.defineProperty(le, "__esModule", { value: true });
-      le.chownrSync = le.chownr = void 0;
-      var ki = Hn(require("node:fs")), Mt = Hn(require("node:path")), wr = (s2, e2, t2) => {
-        try {
-          return ki.default.lchownSync(s2, e2, t2);
-        } catch (i2) {
-          if (i2?.code !== "ENOENT") throw i2;
-        }
-      }, zi = (s2, e2, t2, i2) => {
-        ki.default.lchown(s2, e2, t2, (r2) => {
-          i2(r2 && r2?.code !== "ENOENT" ? r2 : null);
-        });
-      }, zh = (s2, e2, t2, i2, r2) => {
-        if (e2.isDirectory()) (0, le.chownr)(Mt.default.resolve(s2, e2.name), t2, i2, (n2) => {
-          if (n2) return r2(n2);
-          let o2 = Mt.default.resolve(s2, e2.name);
-          zi(o2, t2, i2, r2);
-        });
-        else {
-          let n2 = Mt.default.resolve(s2, e2.name);
-          zi(n2, t2, i2, r2);
-        }
-      }, kh = (s2, e2, t2, i2) => {
-        ki.default.readdir(s2, { withFileTypes: true }, (r2, n2) => {
-          if (r2) {
-            if (r2.code === "ENOENT") return i2();
-            if (r2.code !== "ENOTDIR" && r2.code !== "ENOTSUP") return i2(r2);
-          }
-          if (r2 || !n2.length) return zi(s2, e2, t2, i2);
-          let o2 = n2.length, a2 = null, h2 = (l2) => {
-            if (!a2) {
-              if (l2) return i2(a2 = l2);
-              if (--o2 === 0) return zi(s2, e2, t2, i2);
+            for (; ; ) {
+              let t2 = await e2.read();
+              if (t2.done) break;
+              yield t2.value;
             }
-          };
-          for (let l2 of n2) zh(s2, l2, e2, t2, h2);
-        });
+          } finally {
+            await e2.cancel().catch(F);
+          }
+        } else i2 && (yield* i2);
+      }
+      function* Is2(i2) {
+        if ((0, je.isUint8Array)(i2)) yield i2;
+        else if (i2 && Symbol.iterator in i2) yield* i2;
+        else if (i2) throw new TypeError("PackSync needs a body that is a string, a Uint8Array, or an iterable");
+      }
+      var Wi = (i2, e2, t2) => {
+        if (t2.length > e2) throw Ds(i2);
+        return e2 - t2.length;
+      }, $i = (i2, e2) => {
+        if (e2) throw Bt("encountered unexpected EOF", Ii(i2));
+        return new Uint8Array(Oe(i2.size) - i2.size);
       };
-      le.chownr = kh;
-      var xh = (s2, e2, t2, i2) => {
-        e2.isDirectory() && (0, le.chownrSync)(Mt.default.resolve(s2, e2.name), t2, i2), wr(Mt.default.resolve(s2, e2.name), t2, i2);
-      }, jh = (s2, e2, t2) => {
-        let i2;
-        try {
-          i2 = ki.default.readdirSync(s2, { withFileTypes: true });
-        } catch (r2) {
-          let n2 = r2;
-          if (n2?.code === "ENOENT") return;
-          if (n2?.code === "ENOTDIR" || n2?.code === "ENOTSUP") return wr(s2, e2, t2);
-          throw n2;
+      async function* Ni(i2) {
+        if (!i2.size) return;
+        let e2 = i2.size;
+        for await (let n2 of Bs(i2.body)) e2 = Wi(i2, e2, n2), yield n2;
+        let t2 = $i(i2, e2);
+        t2.length && (yield t2);
+      }
+      function* Di(i2) {
+        if (!i2.size) return;
+        let e2 = i2.size;
+        for (let n2 of Is2(i2.body)) e2 = Wi(i2, e2, n2), yield n2;
+        let t2 = $i(i2, e2);
+        t2.length && (yield t2);
+      }
+      var Dt = class extends Pe {
+        jobs;
+        #e;
+        #t = Promise.resolve();
+        constructor(e2 = {}) {
+          super(e2, "compress"), this.jobs = (0, Nt.countOption)("jobs", this.opt.jobs, 4);
         }
-        for (let r2 of i2) xh(s2, r2, e2, t2);
-        return wr(s2, e2, t2);
+        async next() {
+          let e2 = await (this.#e ??= this.#i()).next();
+          return e2.done ? { value: void 0, done: true } : e2;
+        }
+        async return() {
+          return this.end(), await this.#e?.return(), { value: void 0, done: true };
+        }
+        [Symbol.asyncIterator]() {
+          return this;
+        }
+        #i() {
+          let { codec: e2 } = this;
+          return e2?.compress ? this.#n(e2.compress(this.codecOptions)) : this.#s();
+        }
+        async *#n(e2) {
+          let t2 = this.#s(), n2, r2 = (0, Us.toStream)({ next: () => t2.next().catch((s2) => {
+            throw n2 = { er: s2 }, r2.cancel().catch(F), s2;
+          }) }).pipeThrough(e2).getReader();
+          try {
+            for (; ; ) {
+              let s2 = await r2.read();
+              if (n2) throw n2.er;
+              if (s2.done) break;
+              yield s2.value;
+            }
+          } finally {
+            await r2.cancel().catch(F), await t2.return();
+          }
+        }
+        async *#s() {
+          try {
+            for (; ; ) {
+              let e2 = this.head;
+              if (!e2) {
+                if (this.ended) break;
+                await new Promise((n2) => this.wake = n2);
+                continue;
+              }
+              this.#r();
+              let { item: t2 } = e2;
+              if (t2 instanceof U) yield* this.#c(t2);
+              else if (!Hi(t2)) yield* this.#d(t2);
+              else for await (let n2 of t2) yield* this.#d(n2);
+              this.shift();
+            }
+            yield new Uint8Array(1024);
+          } finally {
+            for (let e2 = this.head; e2; e2 = e2.next) {
+              let { item: t2 } = e2;
+              if (!(t2 instanceof U) || !t2.ready) break;
+              await (await t2.ready.catch(F))?.handle?.close().catch(F);
+            }
+          }
+        }
+        #r() {
+          let e2 = this.fs, t2 = this.head;
+          for (let n2 = 0; t2 && n2 < this.jobs; n2++, t2 = t2.next) {
+            let r2 = t2.item;
+            if (!(r2 instanceof U)) break;
+            if (r2.ready) continue;
+            let s2 = this.#o(e2, r2.absolute);
+            s2.catch(F);
+            let o2 = this.#t.then(() => s2).then(([a2, c2]) => {
+              let l2 = this.plan(r2, a2, c2);
+              return l2 && { load: this.#a(e2, r2, a2, c2, l2) };
+            }, (a2) => this.missing(r2, a2));
+            this.#t = o2.catch(F), r2.ready = o2.then((a2) => a2?.load), r2.ready.catch(F);
+          }
+        }
+        async #o(e2, t2) {
+          let { follow: n2 } = this.opt, r2 = await (n2 ? e2.stat(t2) : e2.lstat(t2)), s2 = this.needsExact(r2) ? await (n2 ? e2.stat(t2, it) : e2.lstat(t2, it)) : r2;
+          return [r2, s2];
+        }
+        async #a(e2, t2, n2, r2, s2) {
+          let { absolute: o2 } = t2, { follow: a2, noDirRecurse: c2 } = this.opt, l2 = { stat: n2, id: r2, type: s2 };
+          if (s2 === "SymbolicLink") l2.linkpath = await e2.readlink(o2);
+          else if (s2 === "Directory" && !c2) l2.names = await e2.readdir(o2), l2.changed = !a2 && !nt(n2, await e2.lstat(o2));
+          else if (s2 === "File" && n2.size) {
+            let h2 = await e2.open(o2, "r");
+            try {
+              let { size: d2 } = n2, f2 = Oe(d2);
+              !a2 && !nt(n2, await h2.stat()) ? l2.changed = true : f2 > this.maxReadSize ? l2.handle = h2 : (l2.buf = new Uint8Array(512 + f2), await Ui(h2, l2.buf, 512, 0, d2, o2));
+            } catch (d2) {
+              throw await h2.close().catch(F), d2;
+            }
+            l2.handle || await h2.close();
+          }
+          return l2;
+        }
+        async *#c(e2) {
+          let t2 = await e2.ready;
+          if (!t2) return;
+          let { stat: n2, id: r2, type: s2, names: o2, buf: a2, handle: c2 } = t2;
+          if (t2.changed) return this.changed(e2, s2);
+          let l2 = false;
+          try {
+            let h2 = a2 ? a2.subarray(512, 512 + n2.size) : c2 && this.#l(c2, n2.size, e2.absolute), d2 = this.pathEntry(e2, n2, s2, t2.linkpath ?? e2.linkpath, h2);
+            if (o2) for (let p2 of this.children(e2, o2, r2)) this.push(p2);
+            await this.opt.onWriteEntry?.(d2);
+            let f2 = a2 && d2.body === h2 && d2.size === n2.size;
+            yield* d2.encode(this.header, f2 ? a2 : void 0), f2 || (yield* Ni(d2)), l2 = true;
+          } finally {
+            if (c2) {
+              t2.handle = void 0;
+              let h2 = c2.close();
+              await (l2 ? h2 : h2.catch(F));
+            }
+          }
+        }
+        async *#l(e2, t2, n2) {
+          let r2 = Oe(t2);
+          for (let s2 = 0; s2 < t2; ) {
+            let o2 = new Uint8Array(Math.min(r2 - s2, this.maxReadSize)), a2 = await Ui(e2, o2, 0, s2, t2, n2);
+            yield o2.subarray(0, a2 - s2), s2 = a2;
+          }
+        }
+        async *#d(e2) {
+          let t2 = this.addedEntry(e2);
+          t2 && (await this.opt.onWriteEntry?.(t2), yield* t2.encode(this.header), yield* Ni(t2));
+        }
       };
-      le.chownrSync = jh;
+      k.Pack = Dt;
+      var Lt = class extends Pe {
+        #e;
+        constructor(e2 = {}) {
+          super(e2, "compressSync");
+        }
+        next() {
+          let e2 = (this.#e ??= this.#t()).next();
+          return e2.done ? { value: void 0, done: true } : e2;
+        }
+        return() {
+          return this.ended = true, this.#e?.return(), { value: void 0, done: true };
+        }
+        [Symbol.iterator]() {
+          return this;
+        }
+        *#t() {
+          let { codec: e2 } = this;
+          if (!e2?.compressSync) return yield* this.#i();
+          yield e2.compressSync((0, Fs.concat)([...this.#i()]), this.codecOptions);
+        }
+        *#i() {
+          for (let e2; e2 = this.head; this.shift()) {
+            let { item: t2 } = e2;
+            if (t2 instanceof U) {
+              let n2 = [t2];
+              for (let r2 of n2) yield* this.#n(r2, n2);
+            } else if (!Hi(t2)) yield* this.#r(t2);
+            else for (let n2 of t2) yield* this.#r(n2);
+          }
+          this.ended = true, yield new Uint8Array(1024);
+        }
+        *#n(e2, t2) {
+          let n2 = this.fs, { absolute: r2 } = e2, { follow: s2, noDirRecurse: o2 } = this.opt, a2;
+          try {
+            a2 = s2 ? n2.statSync(r2) : n2.lstatSync(r2);
+          } catch (m2) {
+            return this.missing(e2, m2);
+          }
+          let c2 = this.needsExact(a2) ? s2 ? n2.statSync(r2, it) : n2.lstatSync(r2, it) : a2, l2 = this.plan(e2, a2, c2);
+          if (!l2) return;
+          let { linkpath: h2 } = e2, d2, f2, p2, _2 = false;
+          try {
+            if (l2 === "SymbolicLink") h2 = n2.readlinkSync(r2);
+            else if (l2 === "Directory" && !o2) {
+              let j = n2.readdirSync(r2);
+              if (!s2 && !nt(a2, n2.lstatSync(r2))) return this.changed(e2, l2);
+              t2.push(...this.children(e2, j, c2));
+            } else if (l2 === "File" && a2.size) {
+              let { size: j } = a2, ci = Oe(j);
+              if (p2 = n2.openSync(r2, "r"), !s2 && !nt(a2, n2.fstatSync(p2))) return this.changed(e2, l2);
+              ci > this.maxReadSize ? f2 = this.#s(n2, p2, j, r2) : (d2 = new Uint8Array(512 + ci), Ci(n2, p2, d2, 512, 0, j, r2), f2 = d2.subarray(512, 512 + j));
+            }
+            let m2 = this.pathEntry(e2, a2, l2, h2, f2);
+            this.opt.onWriteEntry?.(m2);
+            let y2 = d2 && m2.body === f2 && m2.size === a2.size;
+            yield* m2.encode(this.header, y2 ? d2 : void 0), y2 || (yield* Di(m2)), _2 = true;
+          } finally {
+            if (p2 !== void 0 && !_2) try {
+              n2.closeSync(p2);
+            } catch {
+            }
+          }
+          p2 !== void 0 && n2.closeSync(p2);
+        }
+        *#s(e2, t2, n2, r2) {
+          let s2 = Oe(n2);
+          for (let o2 = 0; o2 < n2; ) {
+            let a2 = new Uint8Array(Math.min(s2 - o2, this.maxReadSize)), c2 = Ci(e2, t2, a2, 0, o2, n2, r2);
+            yield a2.subarray(0, c2 - o2), o2 = c2;
+          }
+        }
+        *#r(e2) {
+          let t2 = this.addedEntry(e2);
+          t2 && (this.opt.onWriteEntry?.(t2), yield* t2.encode(this.header), yield* Di(t2));
+        }
+      };
+      k.PackSync = Lt;
     });
-    var Zn = d2((xi) => {
+    var Re = w2((S) => {
       "use strict";
-      Object.defineProperty(xi, "__esModule", { value: true });
-      xi.CwdError = void 0;
-      var yr = class extends Error {
+      Object.defineProperty(S, "__esModule", { value: true });
+      S.packFilesSync = S.packFiles = S.writeChunksSync = S.writeChunks = void 0;
+      S.create = Xs;
+      S.createSync = Js;
+      var Yi = B(), Vi = H(), Ki = rt(), Xi = ce(), Hs = Mt(), Ee = 64 * 1024, st = 4 * Ee, Ws = () => {
+      }, It = (i2, e2) => {
+        if (!e2?.length) throw new TypeError("no paths specified to add to archive");
+        if (i2.file && !i2.fs) throw new TypeError("the file option needs the fs option");
+      }, Gi = async (i2, e2, t2, n2) => {
+        for (let r2 = 0; r2 < t2; ) r2 += (await i2.write(e2, r2, t2 - r2, n2 + r2)).bytesWritten;
+      }, $s = async (i2, e2, t2) => {
+        let n2 = new Uint8Array(st), r2 = 0, s2 = async () => {
+          await Gi(i2, n2, r2, t2), t2 += r2, r2 = 0;
+        };
+        for await (let o2 of e2) (r2 + o2.length > st || o2.length >= Ee) && await s2(), o2.length >= Ee ? (await Gi(i2, o2, o2.length, t2), t2 += o2.length) : (n2.set(o2, r2), r2 += o2.length);
+        await s2();
+      };
+      S.writeChunks = $s;
+      var Gs = (i2, e2, t2, n2) => {
+        let r2 = new Uint8Array(st), s2 = 0, o2 = (a2, c2) => {
+          for (let l2 = 0; l2 < c2; ) l2 += i2.writeSync(e2, a2, l2, c2 - l2, n2 + l2);
+          n2 += c2;
+        };
+        for (let a2 of t2) (s2 + a2.length > st || a2.length >= Ee) && (o2(r2, s2), s2 = 0), a2.length >= Ee ? o2(a2, a2.length) : (r2.set(a2, s2), s2 += a2.length);
+        o2(r2, s2);
+      };
+      S.writeChunksSync = Gs;
+      var Ys = async (i2, e2, t2, n2) => {
+        let r2 = await e2.open(t2, "w", n2), s2 = false;
+        try {
+          await (0, S.writeChunks)(r2, i2, 0), s2 = true;
+        } finally {
+          let o2 = r2.close();
+          await (s2 ? o2 : o2.catch(Ws));
+        }
+      }, Vs = (i2, e2) => {
+        let { fs: t2, strict: n2, onwarn: r2, codecs: s2, platform: o2 } = i2, a2 = new Ki.Pack(i2);
+        for (let c2 of e2) if (typeof c2 != "string" || c2.charAt(0) !== "@") a2.add(c2);
+        else {
+          let l2 = a2.resolve(c2.slice(1));
+          a2.add(new Vi.TarReader((0, Xi.readFile)(t2, l2, i2.maxReadSize), { strict: n2, onwarn: r2, codecs: s2, platform: o2, file: l2 }));
+        }
+        return a2.end();
+      };
+      S.packFiles = Vs;
+      var Ks = (i2, e2) => {
+        let { strict: t2, onwarn: n2, codecs: r2, platform: s2 } = i2, o2 = new Ki.PackSync(i2);
+        for (let a2 of e2) if (typeof a2 != "string" || a2.charAt(0) !== "@") o2.add(a2);
+        else {
+          let c2 = o2.resolve(a2.slice(1));
+          o2.add(new Vi.TarReaderSync((0, Xi.readFileSync)(i2.fs, c2, i2.maxReadSize), { strict: t2, onwarn: n2, codecs: r2, platform: s2, file: c2 }));
+        }
+        return o2;
+      };
+      S.packFilesSync = Ks;
+      function Xs(i2, e2) {
+        let t2 = (0, Yi.dealias)(i2);
+        if (!t2.file) return It(t2, e2), (0, Hs.toStream)((0, S.packFiles)(t2, e2));
+        try {
+          return It(t2, e2), Ys((0, S.packFiles)(t2, e2), t2.fs, t2.file, t2.mode || 438);
+        } catch (n2) {
+          return Promise.reject(n2);
+        }
+      }
+      function Js(i2, e2) {
+        let t2 = (0, Yi.dealias)(i2);
+        It(t2, e2);
+        let { file: n2 } = t2, r2 = t2.fs, s2 = (0, S.packFilesSync)(t2, e2);
+        if (!n2) return s2;
+        let o2 = r2.openSync(n2, "w", t2.mode || 438);
+        try {
+          (0, S.writeChunksSync)(r2, o2, s2, 0);
+        } catch (a2) {
+          try {
+            r2.closeSync(o2);
+          } catch {
+          }
+          throw a2;
+        }
+        r2.closeSync(o2);
+      }
+    });
+    var xe = w2((z) => {
+      "use strict";
+      Object.defineProperty(z, "__esModule", { value: true });
+      z.listSync = z.list = z.filesFilter = void 0;
+      var Ji = Qe(), Zi = B(), Qi = H(), en = ce(), Zs = oe(), Qs = (i2, e2) => {
+        let t2 = new Set(i2.map((o2) => (0, Ji.stripTrailingSlashes)(o2))), n2 = new Set(t2), r2 = 0;
+        for (let o2 of t2) r2 = Math.max(r2, o2.length);
+        let s2 = (o2) => {
+          let a2 = (0, Ji.stripTrailingSlashes)(o2), c2 = a2.charAt(0) === "/" ? "/" : ".", l2 = false;
+          for (let h2 = a2.length; h2 > 0; h2 = a2.lastIndexOf("/", h2 - 1)) {
+            if (h2 > r2) continue;
+            let d2 = a2.slice(0, h2);
+            if (!(d2 === c2 || !t2.has(d2)) && (l2 = true, n2.delete(d2), !n2.size)) break;
+          }
+          return l2;
+        };
+        return [(o2, a2) => {
+          let c2 = !e2 || e2(o2, a2);
+          return s2(o2) && c2;
+        }, (o2) => {
+          for (let a2 of n2) (0, Zs.warn)(o2, "TAR_ENTRY_ERROR", `${a2}: not found in archive`, { path: a2 });
+        }];
+      };
+      z.filesFilter = Qs;
+      var tn = () => new TypeError("list needs input, or file and fs"), eo = async (i2, e2) => {
+        let t2 = (0, Zi.dealias)(i2), { input: n2, file: r2, fs: s2, onEntry: o2 } = t2, a2 = n2 ?? (r2 && s2 ? (0, en.readFile)(s2, r2, t2.maxReadSize) : void 0);
+        if (!a2) throw tn();
+        let [c2, l2] = e2?.length ? (0, z.filesFilter)(e2, t2.filter) : [];
+        c2 && (t2.filter = c2);
+        let h2 = new Qi.TarReader(a2, t2);
+        try {
+          for (; ; ) {
+            let d2 = h2.poll();
+            if (d2 === null) break;
+            d2 === void 0 ? await h2.fill() : o2 && await o2(d2);
+          }
+        } finally {
+          await h2.return();
+        }
+        l2?.(t2);
+      };
+      z.list = eo;
+      var to = (i2, e2) => {
+        let t2 = (0, Zi.dealias)(i2), { input: n2, file: r2, fs: s2, onEntry: o2 } = t2, a2 = n2 ?? (r2 && s2 ? (0, en.readFileSync)(s2, r2, t2.maxReadSize) : void 0);
+        if (!a2) throw tn();
+        let [c2, l2] = e2?.length ? (0, z.filesFilter)(e2, t2.filter) : [];
+        c2 && (t2.filter = c2);
+        let h2 = new Qi.TarReaderSync(a2, t2);
+        for (let d2 of h2) o2?.(d2);
+        l2?.(t2);
+      };
+      z.listSync = to;
+    });
+    var Ht = w2((ue) => {
+      "use strict";
+      Object.defineProperty(ue, "__esModule", { value: true });
+      ue.delete = ue.deleteSync = void 0;
+      var io = re(), nn = Re(), rn = B(), de = H(), no = xe(), sn = ce(), ro = () => {
+      }, on = (i2, e2) => {
+        if (!i2.file) throw new TypeError("file is required");
+        if (!i2.fs) throw new TypeError("the file option needs the fs option");
+        let t2 = [...i2.codecs ?? [], io.gzip];
+        if (e2?.length) return [t2, ...(0, no.filesFilter)(e2, i2.filter)];
+        if (i2.filter) return [t2, i2.filter];
+        throw new TypeError("no paths specified to delete");
+      }, an = (i2) => `${i2}.${Math.random().toString(36).slice(2)}.tmp`, so = async (i2, e2) => {
+        let t2 = (0, rn.dealias)(i2), [n2, r2, s2] = on(t2, e2), { fs: o2, file: a2, filter: c2, maxReadSize: l2, ...h2 } = t2, d2 = new Uint8Array((0, de.headLength)(n2)), f2 = 0, p2 = await o2.open(a2, "r");
+        try {
+          for (let y2 = 1; y2 > 0 && f2 < d2.length; f2 += y2) y2 = (await p2.read(d2, f2, d2.length - f2, f2)).bytesRead;
+        } finally {
+          await p2.close();
+        }
+        let { mode: _2 } = await o2.stat(a2), m2 = an(a2);
+        try {
+          await (0, nn.create)({ ...h2, fs: o2, file: m2, mode: _2 & 511, compress: (0, de.findCodec)(n2, d2.subarray(0, f2), a2), preservePaths: true, filter: (y2, j) => !r2(y2, j) }, [new de.TarReader((0, sn.readFile)(o2, a2, l2), { ...h2, file: a2 })]), s2?.(t2), await o2.rename(m2, a2);
+        } catch (y2) {
+          throw await o2.unlink(m2).catch(ro), y2;
+        }
+      };
+      ue.delete = so;
+      var oo = (i2, e2) => {
+        let t2 = (0, rn.dealias)(i2), [n2, r2, s2] = on(t2, e2), { fs: o2, file: a2, filter: c2, maxReadSize: l2, ...h2 } = t2, d2 = new Uint8Array((0, de.headLength)(n2)), f2 = 0, p2 = o2.openSync(a2, "r");
+        try {
+          for (let y2 = 1; y2 > 0 && f2 < d2.length; f2 += y2) y2 = o2.readSync(p2, d2, f2, d2.length - f2, f2);
+        } finally {
+          o2.closeSync(p2);
+        }
+        let { mode: _2 } = o2.statSync(a2), m2 = an(a2);
+        try {
+          (0, nn.createSync)({ ...h2, fs: o2, file: m2, mode: _2 & 511, compress: (0, de.findCodec)(n2, d2.subarray(0, f2), a2), preservePaths: true, filter: (y2, j) => !r2(y2, j) }, [new de.TarReaderSync((0, sn.readFileSync)(o2, a2, l2), { ...h2, file: a2 })]), s2?.(t2), o2.renameSync(m2, a2);
+        } catch (y2) {
+          try {
+            o2.unlinkSync(m2);
+          } catch {
+          }
+          throw y2;
+        }
+      };
+      ue.deleteSync = oo;
+    });
+    var $t = w2((ot) => {
+      "use strict";
+      Object.defineProperty(ot, "__esModule", { value: true });
+      ot.CwdError = void 0;
+      var Wt = class extends Error {
         path;
         code;
         syscall = "chdir";
@@ -117666,13 +117028,13 @@ var require_index_min3 = __commonJS({
           return "CwdError";
         }
       };
-      xi.CwdError = yr;
+      ot.CwdError = Wt;
     });
-    var br = d2((ji) => {
+    var ct = w2((at) => {
       "use strict";
-      Object.defineProperty(ji, "__esModule", { value: true });
-      ji.SymlinkError = void 0;
-      var Er = class extends Error {
+      Object.defineProperty(at, "__esModule", { value: true });
+      at.SymlinkError = void 0;
+      var Gt = class extends Error {
         path;
         symlink;
         syscall = "symlink";
@@ -117684,849 +117046,1162 @@ var require_index_min3 = __commonJS({
           return "SymlinkError";
         }
       };
-      ji.SymlinkError = Er;
+      at.SymlinkError = Gt;
     });
-    var Xn = d2((De) => {
+    var pn = w2((fe) => {
       "use strict";
-      var gr = De && De.__importDefault || function(s2) {
-        return s2 && s2.__esModule ? s2 : { default: s2 };
-      };
-      Object.defineProperty(De, "__esModule", { value: true });
-      De.mkdirSync = De.mkdir = void 0;
-      var Yn = Gn(), j = gr(require("node:fs")), Uh = gr(require("node:fs/promises")), Ui = gr(require("node:path")), Kn = Zn(), _e = tt(), Vn = br(), qh = (s2, e2) => {
-        j.default.stat(s2, (t2, i2) => {
-          (t2 || !i2.isDirectory()) && (t2 = new Kn.CwdError(s2, t2?.code || "ENOTDIR")), e2(t2);
-        });
-      }, Wh = (s2, e2, t2) => {
-        s2 = (0, _e.normalizeWindowsPath)(s2);
-        let i2 = e2.umask ?? 18, r2 = e2.mode | 448, n2 = (r2 & i2) !== 0, o2 = e2.uid, a2 = e2.gid, h2 = typeof o2 == "number" && typeof a2 == "number" && (o2 !== e2.processUid || a2 !== e2.processGid), l2 = e2.preserve, c2 = e2.unlink, u2 = (0, _e.normalizeWindowsPath)(e2.cwd), b2 = (w2, P2) => {
-          w2 ? t2(w2) : P2 && h2 ? (0, Yn.chownr)(P2, o2, a2, (xt) => b2(xt)) : n2 ? j.default.chmod(s2, r2, t2) : t2();
-        };
-        if (s2 === u2) return qh(s2, b2);
-        if (l2) return Uh.default.mkdir(s2, { mode: r2, recursive: true }).then((w2) => b2(null, w2 ?? void 0), b2);
-        let A2 = (0, _e.normalizeWindowsPath)(Ui.default.relative(u2, s2)).split("/");
-        Sr(u2, A2, r2, c2, u2, void 0, b2);
-      };
-      De.mkdir = Wh;
-      var Sr = (s2, e2, t2, i2, r2, n2, o2) => {
-        if (e2.length === 0) return o2(null, n2);
-        let a2 = e2.shift(), h2 = (0, _e.normalizeWindowsPath)(Ui.default.resolve(s2 + "/" + a2));
-        j.default.mkdir(h2, t2, $n(h2, e2, t2, i2, r2, n2, o2));
-      }, $n = (s2, e2, t2, i2, r2, n2, o2) => (a2) => {
-        a2 ? j.default.lstat(s2, (h2, l2) => {
-          if (h2) h2.path = h2.path && (0, _e.normalizeWindowsPath)(h2.path), o2(h2);
-          else if (l2.isDirectory()) Sr(s2, e2, t2, i2, r2, n2, o2);
-          else if (i2) j.default.unlink(s2, (c2) => {
-            if (c2) return o2(c2);
-            j.default.mkdir(s2, t2, $n(s2, e2, t2, i2, r2, n2, o2));
-          });
-          else {
-            if (l2.isSymbolicLink()) return o2(new Vn.SymlinkError(s2, s2 + "/" + e2.join("/")));
-            o2(a2);
-          }
-        }) : (n2 = n2 || s2, Sr(s2, e2, t2, i2, r2, n2, o2));
-      }, Hh = (s2) => {
-        let e2 = false, t2;
-        try {
-          e2 = j.default.statSync(s2).isDirectory();
-        } catch (i2) {
-          t2 = i2?.code;
-        } finally {
-          if (!e2) throw new Kn.CwdError(s2, t2 ?? "ENOTDIR");
+      Object.defineProperty(fe, "__esModule", { value: true });
+      fe.mkdirSync = fe.mkdir = void 0;
+      var cn = $t(), ln = ct(), hn = C2(), dn = (i2) => {
+        let e2 = i2.mode | 448, { uid: t2, gid: n2 } = i2;
+        return { mode: e2, needChmod: (e2 & i2.umask) !== 0, owner: typeof t2 == "number" && typeof n2 == "number" && (t2 !== i2.processUid || n2 !== i2.processGid) ? { uid: t2, gid: n2 } : void 0 };
+      }, un = (i2, e2) => i2.endsWith("/") ? i2 + e2 : i2 + "/" + e2, fn = (i2, e2) => {
+        let t2 = i2.replaceAll("\\", "/"), n2 = [e2];
+        for (let r2 = e2.length; !t2.endsWith(e2.slice(0, r2)); ) {
+          if (r2 = e2.lastIndexOf("/", r2 - 1), r2 <= 0) return [e2];
+          n2.push(e2.slice(0, r2));
         }
-      }, Gh = (s2, e2) => {
-        s2 = (0, _e.normalizeWindowsPath)(s2);
-        let t2 = e2.umask ?? 18, i2 = e2.mode | 448, r2 = (i2 & t2) !== 0, n2 = e2.uid, o2 = e2.gid, a2 = typeof n2 == "number" && typeof o2 == "number" && (n2 !== e2.processUid || o2 !== e2.processGid), h2 = e2.preserve, l2 = e2.unlink, c2 = (0, _e.normalizeWindowsPath)(e2.cwd), u2 = (w2) => {
-          w2 && a2 && (0, Yn.chownrSync)(w2, n2, o2), r2 && j.default.chmodSync(s2, i2);
-        };
-        if (s2 === c2) return Hh(c2), u2();
-        if (h2) return u2(j.default.mkdirSync(s2, { mode: i2, recursive: true }) ?? void 0);
-        let D = (0, _e.normalizeWindowsPath)(Ui.default.relative(c2, s2)).split("/"), A2;
-        for (let w2 = D.shift(), P2 = c2; w2 && (P2 += "/" + w2); w2 = D.shift()) {
-          P2 = (0, _e.normalizeWindowsPath)(Ui.default.resolve(P2));
+        return n2;
+      }, ao = async (i2, e2, t2) => {
+        let { mode: n2, needChmod: r2, owner: s2 } = dn(t2), { cwd: o2 } = t2, a2 = [];
+        if (e2 === o2) {
+          let c2 = "ENOTDIR";
+          if (!await i2.stat(e2).then((h2) => h2.isDirectory(), (h2) => (c2 = h2?.code || c2, false))) throw new cn.CwdError(e2, c2);
+        } else if (t2.preserve) {
+          let c2 = await i2.mkdir(e2, { mode: n2, recursive: true });
+          c2 && (a2 = fn(c2, e2));
+        } else {
+          let c2 = (0, hn.relative)(o2, e2).split("/"), l2 = o2;
+          for (let h2 = 0; h2 < c2.length; h2++) {
+            l2 = un(l2, c2[h2]);
+            try {
+              await i2.mkdir(l2, { mode: n2 });
+            } catch (d2) {
+              let f2 = await i2.lstat(l2);
+              if (f2.isDirectory()) continue;
+              if (!t2.unlink) throw f2.isSymbolicLink() ? new ln.SymlinkError(l2, l2 + "/" + c2.slice(h2 + 1).join("/")) : d2;
+              await i2.unlink(l2), await i2.mkdir(l2, { mode: n2 });
+            }
+            a2.push(l2);
+          }
+        }
+        if (s2) for (let c2 of a2) await i2.lchown(c2, s2.uid, s2.gid);
+        r2 && await i2.chmod(e2, n2);
+      };
+      fe.mkdir = ao;
+      var co = (i2, e2, t2) => {
+        let { mode: n2, needChmod: r2, owner: s2 } = dn(t2), { cwd: o2 } = t2, a2 = [];
+        if (e2 === o2) {
+          let c2 = "ENOTDIR", l2 = false;
           try {
-            j.default.mkdirSync(P2, i2), A2 = A2 || P2;
-          } catch {
-            let xt = j.default.lstatSync(P2);
-            if (xt.isDirectory()) continue;
-            if (l2) {
-              j.default.unlinkSync(P2), j.default.mkdirSync(P2, i2), A2 = A2 || P2;
-              continue;
-            } else if (xt.isSymbolicLink()) return new Vn.SymlinkError(P2, P2 + "/" + D.join("/"));
+            l2 = i2.statSync(e2).isDirectory();
+          } catch (h2) {
+            c2 = h2?.code || c2;
+          }
+          if (!l2) throw new cn.CwdError(e2, c2);
+        } else if (t2.preserve) {
+          let c2 = i2.mkdirSync(e2, { mode: n2, recursive: true });
+          c2 && (a2 = fn(c2, e2));
+        } else {
+          let c2 = (0, hn.relative)(o2, e2).split("/"), l2 = o2;
+          for (let h2 = 0; h2 < c2.length; h2++) {
+            l2 = un(l2, c2[h2]);
+            try {
+              i2.mkdirSync(l2, { mode: n2 });
+            } catch (d2) {
+              let f2 = i2.lstatSync(l2);
+              if (f2.isDirectory()) continue;
+              if (!t2.unlink) throw f2.isSymbolicLink() ? new ln.SymlinkError(l2, l2 + "/" + c2.slice(h2 + 1).join("/")) : d2;
+              i2.unlinkSync(l2), i2.mkdirSync(l2, { mode: n2 });
+            }
+            a2.push(l2);
           }
         }
-        return u2(A2);
+        if (s2) for (let c2 of a2) i2.lchownSync(c2, s2.uid, s2.gid);
+        r2 && i2.chmodSync(e2, n2);
       };
-      De.mkdirSync = Gh;
+      fe.mkdirSync = co;
     });
-    var Jn = d2((qi) => {
+    var yn = w2((lt) => {
       "use strict";
-      Object.defineProperty(qi, "__esModule", { value: true });
-      qi.normalizeUnicode = void 0;
-      var Rr = /* @__PURE__ */ Object.create(null), Qn = 1e4, ct = /* @__PURE__ */ new Set(), Zh = (s2) => {
-        ct.has(s2) ? ct.delete(s2) : Rr[s2] = s2.normalize("NFD").toLocaleLowerCase("en").toLocaleUpperCase("en"), ct.add(s2);
-        let e2 = Rr[s2], t2 = ct.size - Qn;
-        if (t2 > Qn / 10) {
-          for (let i2 of ct) if (ct.delete(i2), delete Rr[i2], --t2 <= 0) break;
+      Object.defineProperty(lt, "__esModule", { value: true });
+      lt.normalizeUnicode = void 0;
+      var Yt = /* @__PURE__ */ Object.create(null), mn = 1e4, pe = /* @__PURE__ */ new Set(), lo = 256, ho = (i2) => {
+        if (i2.length > lo) return i2.normalize("NFD").toLocaleLowerCase("en").toLocaleUpperCase("en");
+        pe.has(i2) ? pe.delete(i2) : Yt[i2] = i2.normalize("NFD").toLocaleLowerCase("en").toLocaleUpperCase("en"), pe.add(i2);
+        let e2 = Yt[i2], t2 = pe.size - mn;
+        if (t2 > mn / 10) {
+          for (let n2 of pe) if (pe.delete(n2), delete Yt[n2], --t2 <= 0) break;
         }
         return e2;
       };
-      qi.normalizeUnicode = Zh;
+      lt.normalizeUnicode = ho;
     });
-    var to = d2((Wi) => {
+    var Kt = w2((ht) => {
       "use strict";
-      Object.defineProperty(Wi, "__esModule", { value: true });
-      Wi.PathReservations = void 0;
-      var eo = require("node:path"), Yh = Jn(), Kh = yi(), Vh = process.env.TESTING_TAR_FAKE_PLATFORM || process.platform, $h = Vh === "win32", Xh = (s2) => s2.split("/").slice(0, -1).reduce((t2, i2) => {
-        let r2 = t2.at(-1);
-        return r2 !== void 0 && (i2 = (0, eo.join)(r2, i2)), t2.push(i2 || "/"), t2;
-      }, []), Or = class {
-        #e = /* @__PURE__ */ new Map();
-        #i = /* @__PURE__ */ new Map();
-        #s = /* @__PURE__ */ new Set();
+      Object.defineProperty(ht, "__esModule", { value: true });
+      ht.PathReservations = void 0;
+      var uo = yn(), fo = Qe(), po = C2(), Vt = class {
+        #e = { queue: [], name: "" };
+        #t = /* @__PURE__ */ new Map();
+        #i = /* @__PURE__ */ new Set();
+        #n;
+        constructor(e2 = false) {
+          this.#n = e2;
+        }
         reserve(e2, t2) {
-          e2 = $h ? ["win32 parallelization disabled"] : e2.map((r2) => (0, Kh.stripTrailingSlashes)((0, eo.join)((0, Yh.normalizeUnicode)(r2))));
-          let i2 = new Set(e2.map((r2) => Xh(r2)).reduce((r2, n2) => r2.concat(n2)));
-          this.#i.set(t2, { dirs: i2, paths: e2 });
-          for (let r2 of e2) {
-            let n2 = this.#e.get(r2);
-            n2 ? n2.push(t2) : this.#e.set(r2, [t2]);
-          }
-          for (let r2 of i2) {
-            let n2 = this.#e.get(r2);
-            if (!n2) this.#e.set(r2, [/* @__PURE__ */ new Set([t2])]);
-            else {
-              let o2 = n2.at(-1);
-              o2 instanceof Set ? o2.add(t2) : n2.push(/* @__PURE__ */ new Set([t2]));
+          return new Promise((n2, r2) => {
+            let s2 = () => {
+              t2().then(() => {
+                this.#o(s2), n2();
+              }, (o2) => {
+                this.#o(s2), r2(o2);
+              });
+            };
+            this.#s(e2, s2);
+          });
+        }
+        #s(e2, t2) {
+          let n2 = this.#e, r2 = /* @__PURE__ */ new Set(), s2 = /* @__PURE__ */ new Set();
+          for (let o2 of this.#n ? ["win32 parallelization disabled"] : e2) {
+            let a2 = this.#n ? o2 : (0, fo.stripTrailingSlashes)((0, po.join)((0, uo.normalizeUnicode)(o2))), c2 = n2;
+            for (let l2 of a2.split("/")) {
+              c2 !== n2 && s2.add(c2);
+              let h2 = c2.kids ??= /* @__PURE__ */ new Map(), d2 = h2.get(l2);
+              d2 || h2.set(l2, d2 = { queue: [], name: l2, up: c2 }), c2 = d2;
             }
+            r2.add(c2);
           }
-          return this.#r(t2);
-        }
-        #n(e2) {
-          let t2 = this.#i.get(e2);
-          if (!t2) throw new Error("function does not have any path reservations");
-          return { paths: t2.paths.map((i2) => this.#e.get(i2)), dirs: [...t2.dirs].map((i2) => this.#e.get(i2)) };
-        }
-        check(e2) {
-          let { paths: t2, dirs: i2 } = this.#n(e2);
-          return t2.every((r2) => r2 && r2[0] === e2) && i2.every((r2) => r2 && r2[0] instanceof Set && r2[0].has(e2));
+          for (let o2 of r2) s2.delete(o2);
+          this.#t.set(t2, { dirs: s2, paths: r2 });
+          for (let o2 of r2) o2.queue.push(t2);
+          for (let { queue: o2 } of s2) {
+            let a2 = o2[o2.length - 1];
+            a2 instanceof Set ? a2.add(t2) : o2.push(/* @__PURE__ */ new Set([t2]));
+          }
+          this.#r(t2);
         }
         #r(e2) {
-          return this.#s.has(e2) || !this.check(e2) ? false : (this.#s.add(e2), e2(() => this.#t(e2)), true);
+          let { paths: t2, dirs: n2 } = this.#t.get(e2);
+          for (let r2 of t2) if (r2.queue[0] !== e2) return;
+          for (let { queue: r2 } of n2) {
+            let s2 = r2[0];
+            if (!(s2 instanceof Set) || !s2.has(e2)) return;
+          }
+          this.#i.add(e2), e2();
         }
-        #t(e2) {
-          if (!this.#s.has(e2)) return false;
-          let t2 = this.#i.get(e2);
-          if (!t2) throw new Error("invalid reservation");
-          let { paths: i2, dirs: r2 } = t2, n2 = /* @__PURE__ */ new Set();
-          for (let o2 of i2) {
-            let a2 = this.#e.get(o2);
-            if (!a2 || a2?.[0] !== e2) continue;
-            let h2 = a2[1];
-            if (!h2) {
-              this.#e.delete(o2);
-              continue;
-            }
-            if (a2.shift(), typeof h2 == "function") n2.add(h2);
-            else for (let l2 of h2) n2.add(l2);
+        #o(e2) {
+          let { paths: t2, dirs: n2 } = this.#t.get(e2), r2 = /* @__PURE__ */ new Set();
+          for (let { queue: s2 } of t2) {
+            s2.shift();
+            let o2 = s2[0];
+            if (typeof o2 == "function") r2.add(o2);
+            else if (o2) for (let a2 of o2) r2.add(a2);
           }
-          for (let o2 of r2) {
-            let a2 = this.#e.get(o2), h2 = a2?.[0];
-            if (!(!a2 || !(h2 instanceof Set))) if (h2.size === 1 && a2.length === 1) {
-              this.#e.delete(o2);
-              continue;
-            } else if (h2.size === 1) {
-              a2.shift();
-              let l2 = a2[0];
-              typeof l2 == "function" && n2.add(l2);
-            } else h2.delete(e2);
+          for (let { queue: s2 } of n2) {
+            let o2 = s2[0];
+            o2.size > 1 ? o2.delete(e2) : (s2.shift(), s2.length && r2.add(s2[0]));
           }
-          return this.#s.delete(e2), n2.forEach((o2) => this.#r(o2)), true;
+          for (let s2 of t2) for (; s2.up && !s2.queue.length && !s2.kids?.size; ) s2.up.kids?.delete(s2.name), s2 = s2.up;
+          this.#i.delete(e2), this.#t.delete(e2);
+          for (let s2 of r2) this.#r(s2);
         }
       };
-      Wi.PathReservations = Or;
+      ht.PathReservations = Vt;
     });
-    var io = d2((Hi) => {
+    var wn = w2((dt) => {
       "use strict";
-      Object.defineProperty(Hi, "__esModule", { value: true });
-      Hi.umask = void 0;
-      var Qh = () => process.umask();
-      Hi.umask = Qh;
+      Object.defineProperty(dt, "__esModule", { value: true });
+      dt.writeFlags = void 0;
+      var mo = 512 * 1024, yo = (i2, e2) => {
+        if (!i2) return () => "w";
+        let { O_CREAT: t2, O_TRUNC: n2, O_WRONLY: r2, O_NOFOLLOW: s2, UV_FS_O_FILEMAP: o2 } = i2, a2 = n2 | t2 | r2;
+        if (!e2) {
+          let l2 = typeof s2 == "number" ? s2 | a2 : "w";
+          return () => l2;
+        }
+        if (!o2) return () => "w";
+        let c2 = o2 | a2;
+        return (l2) => l2 < mo ? c2 : "w";
+      };
+      dt.writeFlags = yo;
     });
-    var Cr = d2((k) => {
+    var ft = w2((R) => {
       "use strict";
-      var Jh = k && k.__createBinding || (Object.create ? (function(s2, e2, t2, i2) {
-        i2 === void 0 && (i2 = t2);
+      var wo = R && R.__createBinding || (Object.create ? (function(i2, e2, t2, n2) {
+        n2 === void 0 && (n2 = t2);
         var r2 = Object.getOwnPropertyDescriptor(e2, t2);
         (!r2 || ("get" in r2 ? !e2.__esModule : r2.writable || r2.configurable)) && (r2 = { enumerable: true, get: function() {
           return e2[t2];
-        } }), Object.defineProperty(s2, i2, r2);
-      }) : (function(s2, e2, t2, i2) {
-        i2 === void 0 && (i2 = t2), s2[i2] = e2[t2];
-      })), el = k && k.__setModuleDefault || (Object.create ? (function(s2, e2) {
-        Object.defineProperty(s2, "default", { enumerable: true, value: e2 });
-      }) : function(s2, e2) {
-        s2.default = e2;
-      }), fo = k && k.__importStar || /* @__PURE__ */ (function() {
-        var s2 = function(e2) {
-          return s2 = Object.getOwnPropertyNames || function(t2) {
-            var i2 = [];
-            for (var r2 in t2) Object.prototype.hasOwnProperty.call(t2, r2) && (i2[i2.length] = r2);
-            return i2;
-          }, s2(e2);
+        } }), Object.defineProperty(i2, n2, r2);
+      }) : (function(i2, e2, t2, n2) {
+        n2 === void 0 && (n2 = t2), i2[n2] = e2[t2];
+      })), _o = R && R.__setModuleDefault || (Object.create ? (function(i2, e2) {
+        Object.defineProperty(i2, "default", { enumerable: true, value: e2 });
+      }) : function(i2, e2) {
+        i2.default = e2;
+      }), go = R && R.__importStar || /* @__PURE__ */ (function() {
+        var i2 = function(e2) {
+          return i2 = Object.getOwnPropertyNames || function(t2) {
+            var n2 = [];
+            for (var r2 in t2) Object.prototype.hasOwnProperty.call(t2, r2) && (n2[n2.length] = r2);
+            return n2;
+          }, i2(e2);
         };
         return function(e2) {
           if (e2 && e2.__esModule) return e2;
           var t2 = {};
-          if (e2 != null) for (var i2 = s2(e2), r2 = 0; r2 < i2.length; r2++) i2[r2] !== "default" && Jh(t2, e2, i2[r2]);
-          return el(t2, e2), t2;
+          if (e2 != null) for (var n2 = i2(e2), r2 = 0; r2 < n2.length; r2++) n2[r2] !== "default" && wo(t2, e2, n2[r2]);
+          return _o(t2, e2), t2;
         };
-      })(), Fr = k && k.__importDefault || function(s2) {
-        return s2 && s2.__esModule ? s2 : { default: s2 };
-      };
-      Object.defineProperty(k, "__esModule", { value: true });
-      k.UnpackSync = k.Unpack = void 0;
-      var tl = fo(Ke()), il = Fr(require("node:assert")), mo = require("node:crypto"), m2 = Fr(require("node:fs")), g2 = Fr(require("node:path")), po = Wn(), _o = Xn(), U = tt(), sl = _i(), rl = Zs(), so = fo(Ks()), nl = to(), wo = br(), ol = io(), ro = /* @__PURE__ */ Symbol("onEntry"), Pr = /* @__PURE__ */ Symbol("checkFs"), no = /* @__PURE__ */ Symbol("checkFs2"), Nr = /* @__PURE__ */ Symbol("isReusable"), G = /* @__PURE__ */ Symbol("makeFs"), Mr = /* @__PURE__ */ Symbol("file"), Lr = /* @__PURE__ */ Symbol("directory"), Zi = /* @__PURE__ */ Symbol("link"), oo = /* @__PURE__ */ Symbol("symlink"), ao = /* @__PURE__ */ Symbol("hardlink"), At = /* @__PURE__ */ Symbol("ensureNoSymlink"), ho = /* @__PURE__ */ Symbol("unsupported"), lo = /* @__PURE__ */ Symbol("checkPath"), vr = /* @__PURE__ */ Symbol("stripAbsolutePath"), Pe = /* @__PURE__ */ Symbol("mkdir"), T = /* @__PURE__ */ Symbol("onError"), Gi = /* @__PURE__ */ Symbol("pending"), co = /* @__PURE__ */ Symbol("pend"), ut = /* @__PURE__ */ Symbol("unpend"), Tr = /* @__PURE__ */ Symbol("ended"), Dr = /* @__PURE__ */ Symbol("maybeClose"), Ar = /* @__PURE__ */ Symbol("skip"), It = /* @__PURE__ */ Symbol("doChown"), Ft = /* @__PURE__ */ Symbol("uid"), Ct = /* @__PURE__ */ Symbol("gid"), Bt = /* @__PURE__ */ Symbol("checkedCwd"), al = process.env.TESTING_TAR_FAKE_PLATFORM || process.platform, zt = al === "win32", hl = 1024, ll = (s2, e2) => {
-        if (!zt) return m2.default.unlink(s2, e2);
-        let t2 = s2 + ".DELETE." + (0, mo.randomBytes)(16).toString("hex");
-        m2.default.rename(s2, t2, (i2) => {
-          if (i2) return e2(i2);
-          m2.default.unlink(t2, e2);
-        });
-      }, cl = (s2) => {
-        if (!zt) return m2.default.unlinkSync(s2);
-        let e2 = s2 + ".DELETE." + (0, mo.randomBytes)(16).toString("hex");
-        m2.default.renameSync(s2, e2), m2.default.unlinkSync(e2);
-      }, uo = (s2, e2, t2) => s2 !== void 0 && s2 === s2 >>> 0 ? s2 : e2 !== void 0 && e2 === e2 >>> 0 ? e2 : t2, Yi = class extends sl.Parser {
-        [Tr] = false;
-        [Bt] = false;
-        [Gi] = 0;
-        reservations = new nl.PathReservations();
-        transform;
-        writable = true;
-        readable = false;
-        uid;
-        gid;
-        setOwner;
-        preserveOwner;
-        processGid;
-        processUid;
-        maxDepth;
-        forceChown;
+      })();
+      Object.defineProperty(R, "__esModule", { value: true });
+      R.UnpackSync = R.Unpack = R.UnpackBase = void 0;
+      var bo = ct(), _n = go(Tt()), vn = H(), Sn = pn(), Xt = V(), vo = Kt(), T = C2(), So = qt(), ko = oe(), Ae = Ke(), jo = wn(), Oo = 1024, gn = 32768, Po = 16, ut = /* @__PURE__ */ new Set(["File", "OldFile", "ContiguousFile"]), me = /* @__PURE__ */ new Set(["Directory", "GNUDumpDir"]), Eo = /* @__PURE__ */ new Set(["Link", "SymbolicLink"]), bn = (i2, e2, t2) => i2 !== void 0 ? i2 : e2 !== void 0 && e2 === e2 >>> 0 ? e2 : t2, Te = class {
+        opt;
+        cwd;
         win32;
-        newer;
-        keep;
-        noMtime;
+        strip;
+        maxDepth;
         preservePaths;
         unlink;
-        cwd;
-        strip;
+        keep;
+        newer;
+        noMtime;
+        chmod;
+        uid;
+        gid;
+        preserveOwner;
+        forceChown;
+        processUid;
+        processGid;
         processUmask;
         umask;
         dmode;
         fmode;
-        chmod;
-        constructor(e2 = {}) {
-          if (e2.ondone = () => {
-            this[Tr] = true, this[Dr]();
-          }, super(e2), this.transform = e2.transform, this.chmod = !!e2.chmod, typeof e2.uid == "number" || typeof e2.gid == "number") {
-            if (typeof e2.uid != "number" || typeof e2.gid != "number") throw new TypeError("cannot set owner without number uid and gid");
-            if (e2.preserveOwner) throw new TypeError("cannot preserve owner in archive and also set owner explicitly");
-            this.uid = e2.uid, this.gid = e2.gid, this.setOwner = true;
-          } else this.uid = void 0, this.gid = void 0, this.setOwner = false;
-          this.preserveOwner = e2.preserveOwner === void 0 && typeof e2.uid != "number" ? process.getuid?.() === 0 : !!e2.preserveOwner, this.processUid = (this.preserveOwner || this.setOwner) && process.getuid ? process.getuid() : void 0, this.processGid = (this.preserveOwner || this.setOwner) && process.getgid ? process.getgid() : void 0, this.maxDepth = typeof e2.maxDepth == "number" ? e2.maxDepth : hl, this.forceChown = e2.forceChown === true, this.win32 = !!e2.win32 || zt, this.newer = !!e2.newer, this.keep = !!e2.keep, this.noMtime = !!e2.noMtime, this.preservePaths = !!e2.preservePaths, this.unlink = !!e2.unlink, this.cwd = (0, U.normalizeWindowsPath)(g2.default.resolve(e2.cwd || process.cwd())), this.strip = Number(e2.strip) || 0, this.processUmask = this.chmod ? typeof e2.processUmask == "number" ? e2.processUmask : (0, ol.umask)() : 0, this.umask = typeof e2.umask == "number" ? e2.umask : this.processUmask, this.dmode = e2.dmode || 511 & ~this.umask, this.fmode = e2.fmode || 438 & ~this.umask, this.on("entry", (t2) => this[ro](t2));
-        }
-        warn(e2, t2, i2 = {}) {
-          return (e2 === "TAR_BAD_ARCHIVE" || e2 === "TAR_ABORT") && (i2.recoverable = false), super.warn(e2, t2, i2);
-        }
-        [Dr]() {
-          this[Tr] && this[Gi] === 0 && (this.emit("prefinish"), this.emit("finish"), this.emit("end"));
-        }
-        [vr](e2, t2) {
-          let i2 = e2[t2], { type: r2 } = e2;
-          if (!i2 || this.preservePaths) return true;
-          let [n2, o2] = (0, rl.stripAbsolutePath)(i2), a2 = o2.replaceAll(/\\/g, "/").split("/");
-          if (a2.includes("..") || zt && /^[a-z]:\.\.$/i.test(a2[0] ?? "")) {
-            if (t2 === "path" || r2 === "Link") return this.warn("TAR_ENTRY_ERROR", `${t2} contains '..'`, { entry: e2, [t2]: i2 }), false;
-            let h2 = g2.default.posix.dirname(e2.path), l2 = g2.default.posix.normalize(g2.default.posix.join(h2, a2.join("/")));
-            if (l2.startsWith("../") || l2 === "..") return this.warn("TAR_ENTRY_ERROR", `${t2} escapes extraction directory`, { entry: e2, [t2]: i2 }), false;
+        writeFlag;
+        resolve;
+        dirname;
+        fatal;
+        constructor(e2) {
+          let t2 = this.opt = (0, Xt.ownOptions)(e2), n2 = this.win32 = t2.platform === "win32";
+          if (this.resolve = n2 ? Ae.win32Resolve : T.resolve, this.dirname = n2 ? Ae.win32Dirname : T.dirname, typeof t2.cwd != "string") throw new TypeError("cwd is required");
+          let r2 = n2 ? t2.cwd.replaceAll("\\", "/") : t2.cwd;
+          if (!(n2 ? Ae.win32IsAbsolute : T.isAbsolute)(r2)) throw new TypeError("cwd must be an absolute path");
+          if (this.cwd = this.resolve(r2, ""), typeof t2.uid == "number" || typeof t2.gid == "number") {
+            if (typeof t2.uid != "number" || typeof t2.gid != "number") throw new TypeError("cannot set owner without number uid and gid");
+            if (t2.uid !== t2.uid >>> 0 || t2.gid !== t2.gid >>> 0) throw new TypeError("uid and gid must be unsigned 32-bit integers");
+            if (t2.preserveOwner) throw new TypeError("cannot preserve owner in archive and also set owner explicitly");
+            this.uid = t2.uid, this.gid = t2.gid;
           }
-          return n2 && (e2[t2] = String(o2), this.warn("TAR_ENTRY_INFO", `stripping ${n2} from absolute ${t2}`, { entry: e2, [t2]: i2 })), true;
+          this.processUid = t2.processUid, this.processGid = t2.processGid, this.preserveOwner = t2.preserveOwner === void 0 && typeof t2.uid != "number" ? t2.processUid === 0 : !!t2.preserveOwner, this.forceChown = t2.forceChown === true, this.maxDepth = typeof t2.maxDepth == "number" ? t2.maxDepth : Oo, this.strip = Number(t2.strip) || 0, this.preservePaths = !!t2.preservePaths, this.unlink = !!t2.unlink, this.keep = !!t2.keep, this.newer = !!t2.newer, this.noMtime = !!t2.noMtime, this.chmod = !!t2.chmod, this.processUmask = this.chmod ? typeof t2.processUmask == "number" ? t2.processUmask : 18 : 0, this.umask = typeof t2.umask == "number" ? t2.umask : this.processUmask, this.dmode = t2.dmode || 511 & ~this.umask, this.fmode = t2.fmode || 438 & ~this.umask, this.writeFlag = (0, jo.writeFlags)(t2.fs.constants, n2);
         }
-        [lo](e2) {
-          let t2 = (0, U.normalizeWindowsPath)(e2.path), i2 = t2.split("/");
+        warn(e2, t2, n2 = {}) {
+          (e2 === "TAR_BAD_ARCHIVE" || e2 === "TAR_ABORT") && (n2.recoverable = false), n2.cwd = this.cwd, (0, ko.warn)(this.opt, e2, t2, n2);
+        }
+        readerOptions() {
+          return (0, Xt.ownOptions)(this.opt, { strict: false, onwarn: (e2, t2, n2) => n2 instanceof Error ? this.warn(e2, n2) : this.warn(e2, t2, n2) });
+        }
+        entryError(e2, t2) {
+          if (this.fatal?.error === e2 || e2?.name === "CwdError") throw e2;
+          this.warn("TAR_ENTRY_ERROR", e2, { entry: t2 });
+        }
+        fail(e2) {
+          return this.fatal ??= { error: e2 }, e2;
+        }
+        #e(e2, t2) {
+          let n2 = e2[t2];
+          if (!n2 || this.preservePaths) return true;
+          let [r2, s2] = (0, So.stripAbsolutePath)(n2), o2 = s2.replaceAll("\\", "/").split("/");
+          if (o2.includes("..")) {
+            if (t2 === "path" || e2.type === "Link") return this.warn("TAR_ENTRY_ERROR", `${t2} contains '..'`, { entry: e2, [t2]: n2 }), false;
+            let a2 = o2.findIndex((h2) => h2 !== ".." && h2 !== "." && h2 !== "");
+            if (a2 !== -1 && o2.includes("..", a2)) return this.warn("TAR_ENTRY_ERROR", `${t2} contains '..' after a path portion`, { entry: e2, [t2]: n2 }), false;
+            let c2 = (0, T.dirname)((0, T.normalize)(e2.path)), l2 = (0, T.normalize)((0, T.join)(c2, o2.join("/")));
+            if (l2.startsWith("../") || l2 === "..") return this.warn("TAR_ENTRY_ERROR", `${t2} escapes extraction directory`, { entry: e2, [t2]: n2 }), false;
+          }
+          return r2 && (e2[t2] = s2, this.warn("TAR_ENTRY_INFO", `stripping ${r2} from absolute ${t2}`, { entry: e2, [t2]: n2 })), true;
+        }
+        check(e2) {
+          let t2 = e2.path, n2 = t2.split("/");
           if (this.strip) {
-            if (i2.length < this.strip) return false;
+            if (n2.length < this.strip) return false;
             if (e2.type === "Link") {
-              let r2 = (0, U.normalizeWindowsPath)(String(e2.linkpath)).split("/");
-              if (r2.length >= this.strip) e2.linkpath = r2.slice(this.strip).join("/");
-              else return false;
+              let c2 = String(e2.linkpath).split("/");
+              if (c2.length < this.strip) return false;
+              e2.linkpath = c2.slice(this.strip).join("/");
             }
-            i2.splice(0, this.strip), e2.path = i2.join("/");
+            if (n2.splice(0, this.strip), n2.every((c2) => c2 === "")) return false;
+            e2.path = n2.join("/");
           }
-          if (isFinite(this.maxDepth) && i2.length > this.maxDepth) return this.warn("TAR_ENTRY_ERROR", "path excessively deep", { entry: e2, path: t2, depth: i2.length, maxDepth: this.maxDepth }), false;
-          if (!this[vr](e2, "path") || !this[vr](e2, "linkpath")) return false;
-          if (e2.absolute = g2.default.isAbsolute(e2.path) ? (0, U.normalizeWindowsPath)(g2.default.resolve(e2.path)) : (0, U.normalizeWindowsPath)(g2.default.resolve(this.cwd, e2.path)), !this.preservePaths && typeof e2.absolute == "string" && e2.absolute.indexOf(this.cwd + "/") !== 0 && e2.absolute !== this.cwd) return this.warn("TAR_ENTRY_ERROR", "path escaped extraction target", { entry: e2, path: (0, U.normalizeWindowsPath)(e2.path), resolvedPath: e2.absolute, cwd: this.cwd }), false;
-          if (e2.absolute === this.cwd && e2.type !== "Directory" && e2.type !== "GNUDumpDir") return false;
+          let { maxDepth: r2 } = this;
+          if (isFinite(r2) && n2.length > r2) return this.warn("TAR_ENTRY_ERROR", "path excessively deep", { entry: e2, path: t2, depth: n2.length, maxDepth: r2 }), false;
+          let { linkpath: s2 } = e2;
+          if (s2 && isFinite(r2) && s2.split("/").length > r2) return this.warn("TAR_ENTRY_ERROR", "linkpath excessively deep", { entry: e2, path: t2, linkpath: s2, maxDepth: r2 }), false;
+          for (let c2 of ["path", "linkpath"]) {
+            let { length: l2 } = e2[c2] ?? "";
+            if (l2 > gn) return this.warn("TAR_ENTRY_ERROR", `${c2} excessively long`, { entry: e2, path: t2, length: l2, maxLength: gn }), false;
+          }
+          if (!this.#e(e2, "path") || !this.#e(e2, "linkpath")) return false;
+          let { cwd: o2 } = this, a2 = this.resolve(o2, e2.path);
+          if (!this.preservePaths && a2 !== o2 && !a2.startsWith(o2.endsWith("/") ? o2 : o2 + "/")) return this.warn("TAR_ENTRY_ERROR", "path escaped extraction target", { entry: e2, path: e2.path, resolvedPath: a2, cwd: o2 }), false;
+          if (a2 === o2 && !me.has(e2.type)) return false;
           if (this.win32) {
-            let { root: r2 } = g2.default.win32.parse(String(e2.absolute));
-            e2.absolute = r2 + so.encode(String(e2.absolute).slice(r2.length));
-            let { root: n2 } = g2.default.win32.parse(e2.path);
-            e2.path = n2 + so.encode(e2.path.slice(n2.length));
+            let c2 = (0, Ae.win32Root)(a2);
+            a2 = c2 + _n.encode(a2.slice(c2.length));
+            let l2 = (0, Ae.win32Root)(e2.path);
+            e2.path = l2 + _n.encode(e2.path.slice(l2.length));
           }
+          if (e2.absolute = a2, typeof e2.mode == "number" && (e2.mode &= 511), me.has(e2.type)) e2.mode && (e2.mode |= 448);
+          else if (!ut.has(e2.type) && !Eo.has(e2.type)) return e2.unsupported = true, this.warn("TAR_ENTRY_UNSUPPORTED", `unsupported entry type: ${e2.type}`, { entry: e2 }), false;
           return true;
         }
-        [ro](e2) {
-          if (!this[lo](e2)) return e2.resume();
-          switch (il.default.equal(typeof e2.absolute, "string"), e2.type) {
-            case "Directory":
-            case "GNUDumpDir":
-              e2.mode && (e2.mode = e2.mode | 448);
-            case "File":
-            case "OldFile":
-            case "ContiguousFile":
-            case "Link":
-            case "SymbolicLink":
-              return this[Pr](e2);
-            default:
-              return this[ho](e2);
+        reservedPaths(e2) {
+          let { path: t2, linkpath: n2 } = e2;
+          return n2 ? [t2, e2.type === "SymbolicLink" && !(0, T.isAbsolute)(n2) ? (0, T.join)((0, T.dirname)(t2), n2) : n2] : [t2];
+        }
+        mkdirOptions(e2) {
+          return { uid: this.uid, gid: this.gid, processUid: this.processUid, processGid: this.processGid, umask: this.processUmask, preserve: this.preservePaths, unlink: this.unlink, cwd: this.cwd, mode: e2 };
+        }
+        owner(e2) {
+          let t2 = this.forceChown || this.preserveOwner && (typeof e2.uid == "number" && e2.uid !== this.processUid || typeof e2.gid == "number" && e2.gid !== this.processGid) || typeof this.uid == "number" && this.uid !== this.processUid || typeof this.gid == "number" && this.gid !== this.processGid, n2 = bn(this.uid, e2.uid, this.processUid), r2 = bn(this.gid, e2.gid, this.processGid);
+          return t2 && typeof n2 == "number" && typeof r2 == "number" ? { uid: n2, gid: r2 } : void 0;
+        }
+        times(e2) {
+          return e2.mtime && !this.noMtime ? { atime: e2.atime || /* @__PURE__ */ new Date(), mtime: e2.mtime } : void 0;
+        }
+        skip(e2, t2) {
+          return this.keep || this.newer && t2.mtime > (e2.mtime ?? t2.mtime);
+        }
+        isReusable(e2, t2) {
+          return e2.type === "File" && !this.unlink && t2.isFile() && t2.nlink <= 1 && !this.win32;
+        }
+        linkParts(e2, t2) {
+          let n2 = String(e2.linkpath);
+          return e2.type === "Link" ? n2.split("/") : (0, T.relative)(this.cwd, this.resolve(this.dirname(t2), n2)).split("/");
+        }
+        parentParts(e2) {
+          let { cwd: t2 } = this, n2 = e2 === t2 ? t2 : this.dirname(e2);
+          return n2 === t2 ? [] : (0, T.relative)(t2, n2).split("/");
+        }
+        symlinkError(e2, t2) {
+          return new bo.SymlinkError(e2, this.resolve(this.cwd, t2.join("/")));
+        }
+      };
+      R.UnpackBase = Te;
+      var kn = (i2) => i2 + ".DELETE." + Array.from(crypto.getRandomValues(new Uint8Array(16)), (e2) => e2.toString(16).padStart(2, "0")).join(""), Jt = class extends Te {
+        #e;
+        #t;
+        #i;
+        #n = 0;
+        #s;
+        #r = false;
+        #o;
+        constructor(e2) {
+          super(e2), this.#e = this.opt.fs, this.#t = new vo.PathReservations(this.win32), this.#i = (0, Xt.countOption)("jobs", this.opt.jobs, Po);
+        }
+        async extract(e2) {
+          let t2 = new vn.TarReader(e2, this.readerOptions()), { onEntry: n2 } = this.opt, r2 = !!this.opt.transform;
+          try {
+            for (; !this.fatal; ) {
+              let s2 = t2.poll();
+              if (s2 === null) break;
+              if (s2 === void 0) {
+                await t2.fill();
+                continue;
+              }
+              if (n2 && await n2(s2), s2.bodyUsed || !this.check(s2)) continue;
+              let o2 = [], a2 = !r2;
+              if (a2 && ut.has(s2.type)) for (; ; ) {
+                let l2 = t2.readBody(s2);
+                if (l2 === null) break;
+                if (l2 === void 0) {
+                  a2 = false;
+                  break;
+                }
+                o2.push(l2);
+              }
+              let c2 = this.#c(s2, o2, a2 ? void 0 : t2);
+              for (a2 || await c2; this.#n >= this.#i; ) await this.#a();
+            }
+          } catch (s2) {
+            this.fail(s2);
+          }
+          for (await t2.return().catch((s2) => this.fail(s2)); this.#n > 0; ) await this.#a();
+          if (this.fatal) {
+            let { error: s2 } = this.fatal;
+            throw s2 && typeof s2 == "object" && "tarCode" in s2 && Object.assign(s2, { cwd: this.cwd }), s2;
           }
         }
-        [T](e2, t2) {
-          e2.name === "CwdError" ? this.emit("error", e2) : (this.warn("TAR_ENTRY_ERROR", e2, { entry: t2 }), this[ut](), t2.resume());
-        }
-        [Pe](e2, t2, i2) {
-          (0, _o.mkdir)((0, U.normalizeWindowsPath)(e2), { uid: this.uid, gid: this.gid, processUid: this.processUid, processGid: this.processGid, umask: this.processUmask, preserve: this.preservePaths, unlink: this.unlink, cwd: this.cwd, mode: t2 }, i2);
-        }
-        [It](e2) {
-          return this.forceChown || this.preserveOwner && (typeof e2.uid == "number" && e2.uid !== this.processUid || typeof e2.gid == "number" && e2.gid !== this.processGid) || typeof this.uid == "number" && this.uid !== this.processUid || typeof this.gid == "number" && this.gid !== this.processGid;
-        }
-        [Ft](e2) {
-          return uo(this.uid, e2.uid, this.processUid);
-        }
-        [Ct](e2) {
-          return uo(this.gid, e2.gid, this.processGid);
-        }
-        [Mr](e2, t2) {
-          let i2 = typeof e2.mode == "number" ? e2.mode & 4095 : this.fmode, r2 = new tl.WriteStream(String(e2.absolute), { flags: (0, po.getWriteFlag)(e2.size), mode: i2, autoClose: false });
-          r2.on("error", (h2) => {
-            r2.fd && m2.default.close(r2.fd, () => {
-            }), r2.write = () => true, this[T](h2, e2), t2();
-          });
-          let n2 = 1, o2 = (h2) => {
-            if (h2) {
-              r2.fd && m2.default.close(r2.fd, () => {
-              }), this[T](h2, e2), t2();
-              return;
-            }
-            --n2 === 0 && r2.fd !== void 0 && m2.default.close(r2.fd, (l2) => {
-              l2 ? this[T](l2, e2) : this[ut](), t2();
-            });
-          };
-          r2.on("finish", () => {
-            let h2 = String(e2.absolute), l2 = r2.fd;
-            if (typeof l2 == "number" && e2.mtime && !this.noMtime) {
-              n2++;
-              let c2 = e2.atime || /* @__PURE__ */ new Date(), u2 = e2.mtime;
-              m2.default.futimes(l2, c2, u2, (b2) => b2 ? m2.default.utimes(h2, c2, u2, (D) => o2(D && b2)) : o2());
-            }
-            if (typeof l2 == "number" && this[It](e2)) {
-              n2++;
-              let c2 = this[Ft](e2), u2 = this[Ct](e2);
-              typeof c2 == "number" && typeof u2 == "number" && m2.default.fchown(l2, c2, u2, (b2) => b2 ? m2.default.chown(h2, c2, u2, (D) => o2(D && b2)) : o2());
-            }
-            o2();
-          });
-          let a2 = this.transform && this.transform(e2) || e2;
-          a2 !== e2 && (a2.on("error", (h2) => {
-            this[T](h2, e2), t2();
-          }), e2.pipe(a2)), a2.pipe(r2);
-        }
-        [Lr](e2, t2) {
-          let i2 = typeof e2.mode == "number" ? e2.mode & 4095 : this.dmode;
-          this[Pe](String(e2.absolute), i2, (r2) => {
-            if (r2) {
-              this[T](r2, e2), t2();
-              return;
-            }
-            let n2 = 1, o2 = () => {
-              --n2 === 0 && (t2(), this[ut](), e2.resume());
-            };
-            e2.mtime && !this.noMtime && (n2++, m2.default.utimes(String(e2.absolute), e2.atime || /* @__PURE__ */ new Date(), e2.mtime, o2)), this[It](e2) && (n2++, m2.default.chown(String(e2.absolute), Number(this[Ft](e2)), Number(this[Ct](e2)), o2)), o2();
+        #a() {
+          return new Promise((e2) => {
+            this.#s = e2;
           });
         }
-        [ho](e2) {
-          e2.unsupported = true, this.warn("TAR_ENTRY_UNSUPPORTED", `unsupported entry type: ${e2.type}`, { entry: e2 }), e2.resume();
-        }
-        [oo](e2, t2) {
-          let i2 = (0, U.normalizeWindowsPath)(g2.default.relative(this.cwd, g2.default.resolve(g2.default.dirname(String(e2.absolute)), String(e2.linkpath)))).split("/");
-          this[At](e2, this.cwd, i2, () => this[Zi](e2, String(e2.linkpath), "symlink", t2), (r2) => {
-            this[T](r2, e2), t2();
-          });
-        }
-        [ao](e2, t2) {
-          let i2 = (0, U.normalizeWindowsPath)(g2.default.resolve(this.cwd, String(e2.linkpath))), r2 = (0, U.normalizeWindowsPath)(String(e2.linkpath)).split("/");
-          this[At](e2, this.cwd, r2, () => this[Zi](e2, i2, "link", t2), (n2) => {
-            this[T](n2, e2), t2();
-          });
-        }
-        [At](e2, t2, i2, r2, n2) {
-          let o2 = i2.shift();
-          if (this.preservePaths || o2 === void 0) return r2();
-          let a2 = g2.default.resolve(t2, o2);
-          m2.default.lstat(a2, (h2, l2) => {
-            if (h2) return r2();
-            if (l2?.isSymbolicLink()) return n2(new wo.SymlinkError(a2, g2.default.resolve(a2, i2.join("/"))));
-            this[At](e2, a2, i2, r2, n2);
-          });
-        }
-        [co]() {
-          this[Gi]++;
-        }
-        [ut]() {
-          this[Gi]--, this[Dr]();
-        }
-        [Ar](e2) {
-          this[ut](), e2.resume();
-        }
-        [Nr](e2, t2) {
-          return e2.type === "File" && !this.unlink && t2.isFile() && t2.nlink <= 1 && !zt;
-        }
-        [Pr](e2) {
-          this[co]();
-          let t2 = [e2.path];
-          e2.linkpath && t2.push(e2.linkpath), this.reservations.reserve(t2, (i2) => this[no](e2, i2));
-        }
-        [no](e2, t2) {
-          let i2 = (a2) => {
-            t2(a2);
-          }, r2 = () => {
-            this[Pe](this.cwd, this.dmode, (a2) => {
-              if (a2) {
-                this[T](a2, e2), i2();
-                return;
+        #c(e2, t2, n2) {
+          return this.#n++, this.#t.reserve(this.reservedPaths(e2), async () => {
+            try {
+              this.fatal || await this.#y(e2, t2, n2);
+            } catch (r2) {
+              try {
+                this.entryError(r2, e2);
+              } catch (s2) {
+                this.fail(s2);
               }
-              this[Bt] = true, n2();
+            }
+            this.#n--, this.#s?.();
+          });
+        }
+        #l(e2, t2) {
+          return (0, Sn.mkdir)(this.#e, e2, this.mkdirOptions(t2));
+        }
+        #d() {
+          return this.#o ??= this.#l(this.cwd, this.dmode).then(() => {
+            this.#r = true;
+          }, (e2) => {
+            throw this.#o = void 0, e2;
+          });
+        }
+        async #y(e2, t2, n2) {
+          let r2 = this.#e, s2 = e2.absolute, { cwd: o2 } = this;
+          if (this.#r || await this.#d(), s2 !== o2) {
+            let c2 = this.dirname(s2);
+            c2 !== o2 && await this.#l(c2, this.dmode);
+          }
+          let a2 = await r2.lstat(s2).catch(() => {
+          });
+          if (!(a2 && this.skip(e2, a2))) {
+            if (a2 && !this.isReusable(e2, a2) && (a2.isDirectory() && me.has(e2.type) ? this.chmod && e2.mode && (a2.mode & 4095) !== e2.mode && await r2.chmod(s2, e2.mode) : s2 !== o2 && (a2.isDirectory() ? await r2.rmdir(s2) : await this.#w(s2))), ut.has(e2.type)) return this.#p(e2, s2, t2, n2);
+            if (me.has(e2.type)) await this.#h(e2, s2);
+            else {
+              await this.#u(this.linkParts(e2, s2));
+              let c2 = String(e2.linkpath);
+              e2.type === "Link" ? await r2.link(this.resolve(o2, c2), s2) : await r2.symlink(c2, s2);
+            }
+            await this.#u(this.parentParts(s2));
+          }
+        }
+        async #w(e2) {
+          let t2 = this.#e;
+          if (!this.win32) return t2.unlink(e2);
+          let n2 = kn(e2);
+          await t2.rename(e2, n2), await t2.unlink(n2);
+        }
+        async #u(e2) {
+          if (this.preservePaths) return;
+          let t2 = this.cwd;
+          for (let n2 of e2) {
+            t2 = this.resolve(t2, n2);
+            let r2 = await this.#e.lstat(t2).catch(() => {
             });
-          }, n2 = () => {
-            if (e2.absolute !== this.cwd) {
-              let a2 = (0, U.normalizeWindowsPath)(g2.default.dirname(String(e2.absolute)));
-              if (a2 !== this.cwd) return this[Pe](a2, this.dmode, (h2) => {
-                if (h2) {
-                  this[T](h2, e2), i2();
-                  return;
-                }
-                o2();
+            if (!r2) return;
+            if (r2.isSymbolicLink()) throw this.symlinkError(t2, e2);
+          }
+        }
+        async #h(e2, t2) {
+          let n2 = this.#e;
+          await this.#l(t2, e2.mode ?? this.dmode);
+          let r2 = this.times(e2);
+          r2 && await n2.lutimes(t2, r2.atime, r2.mtime).catch(() => {
+          });
+          let s2 = this.owner(e2);
+          s2 && await n2.lchown(t2, s2.uid, s2.gid).catch(() => {
+          });
+        }
+        async #p(e2, t2, n2, r2) {
+          let s2 = this.#e, o2 = await s2.open(t2, this.writeFlag(e2.size), e2.mode ?? this.fmode);
+          try {
+            if (await this.#u(this.parentParts(t2)), r2) await this.#_(e2, n2, r2, o2);
+            else for (let l2 of n2) await o2.write(l2);
+            let a2 = this.times(e2);
+            if (a2) {
+              let { atime: l2, mtime: h2 } = a2;
+              await o2.utimes(l2, h2).catch(async (d2) => {
+                await s2.utimes(t2, l2, h2).catch(() => {
+                  throw d2;
+                });
               });
             }
-            o2();
-          }, o2 = () => {
-            m2.default.lstat(String(e2.absolute), (a2, h2) => {
-              if (h2 && (this.keep || this.newer && h2.mtime > (e2.mtime ?? h2.mtime))) {
-                this[Ar](e2), i2();
-                return;
-              }
-              if (a2 || this[Nr](e2, h2)) return this[G](null, e2, i2);
-              if (h2.isDirectory()) {
-                if (e2.type === "Directory") {
-                  let l2 = this.chmod && e2.mode && (h2.mode & 4095) !== e2.mode, c2 = (u2) => this[G](u2 ?? null, e2, i2);
-                  return l2 ? m2.default.chmod(String(e2.absolute), Number(e2.mode), c2) : c2();
-                }
-                if (e2.absolute !== this.cwd) return m2.default.rmdir(String(e2.absolute), (l2) => this[G](l2 ?? null, e2, i2));
-              }
-              if (e2.absolute === this.cwd) return this[G](null, e2, i2);
-              ll(String(e2.absolute), (l2) => this[G](l2 ?? null, e2, i2));
-            });
-          };
-          this[Bt] ? n2() : r2();
-        }
-        [G](e2, t2, i2) {
-          if (e2) {
-            this[T](e2, t2), i2();
-            return;
-          }
-          switch (t2.type) {
-            case "File":
-            case "OldFile":
-            case "ContiguousFile":
-              return this[Mr](t2, i2);
-            case "Link":
-              return this[ao](t2, i2);
-            case "SymbolicLink":
-              return this[oo](t2, i2);
-            case "Directory":
-            case "GNUDumpDir":
-              return this[Lr](t2, i2);
-          }
-        }
-        [Zi](e2, t2, i2, r2) {
-          m2.default[i2](t2, String(e2.absolute), (n2) => {
-            n2 ? this[T](n2, e2) : (this[ut](), e2.resume()), r2();
-          });
-        }
-      };
-      k.Unpack = Yi;
-      var Lt = (s2) => {
-        try {
-          return [null, s2()];
-        } catch (e2) {
-          return [e2, null];
-        }
-      }, Ir = class extends Yi {
-        sync = true;
-        [G](e2, t2) {
-          return super[G](e2, t2, () => {
-          });
-        }
-        [Pr](e2) {
-          if (!this[Bt]) {
-            let n2 = this[Pe](this.cwd, this.dmode);
-            if (n2) return this[T](n2, e2);
-            this[Bt] = true;
-          }
-          if (e2.absolute !== this.cwd) {
-            let n2 = (0, U.normalizeWindowsPath)(g2.default.dirname(String(e2.absolute)));
-            if (n2 !== this.cwd) {
-              let o2 = this[Pe](n2, this.dmode);
-              if (o2) return this[T](o2, e2);
+            let c2 = this.owner(e2);
+            if (c2) {
+              let { uid: l2, gid: h2 } = c2;
+              await o2.chown(l2, h2).catch(async (d2) => {
+                await s2.chown(t2, l2, h2).catch(() => {
+                  throw d2;
+                });
+              });
             }
-          }
-          let [t2, i2] = Lt(() => m2.default.lstatSync(String(e2.absolute)));
-          if (i2 && (this.keep || this.newer && i2.mtime > (e2.mtime ?? i2.mtime))) return this[Ar](e2);
-          if (t2 || this[Nr](e2, i2)) return this[G](null, e2);
-          if (i2.isDirectory()) {
-            if (e2.type === "Directory") {
-              let o2 = this.chmod && e2.mode && (i2.mode & 4095) !== e2.mode, [a2] = o2 ? Lt(() => {
-                m2.default.chmodSync(String(e2.absolute), Number(e2.mode));
-              }) : [];
-              return this[G](a2, e2);
-            }
-            let [n2] = Lt(() => m2.default.rmdirSync(String(e2.absolute)));
-            this[G](n2, e2);
-          }
-          let [r2] = e2.absolute === this.cwd ? [] : Lt(() => cl(String(e2.absolute)));
-          this[G](r2, e2);
-        }
-        [Mr](e2, t2) {
-          let i2 = typeof e2.mode == "number" ? e2.mode & 4095 : this.fmode, r2 = (a2) => {
-            let h2;
-            try {
-              m2.default.closeSync(n2);
-            } catch (l2) {
-              h2 = l2;
-            }
-            (a2 || h2) && this[T](a2 || h2, e2), t2();
-          }, n2;
-          try {
-            n2 = m2.default.openSync(String(e2.absolute), (0, po.getWriteFlag)(e2.size), i2);
           } catch (a2) {
-            return r2(a2);
+            throw await o2.close().catch(() => {
+            }), a2;
           }
-          let o2 = this.transform && this.transform(e2) || e2;
-          o2 !== e2 && (o2.on("error", (a2) => this[T](a2, e2)), e2.pipe(o2)), o2.on("data", (a2) => {
-            try {
-              m2.default.writeSync(n2, a2, 0, a2.length);
-            } catch (h2) {
-              r2(h2);
-            }
-          }), o2.on("end", () => {
-            let a2 = null;
-            if (e2.mtime && !this.noMtime) {
-              let h2 = e2.atime || /* @__PURE__ */ new Date(), l2 = e2.mtime;
-              try {
-                m2.default.futimesSync(n2, h2, l2);
-              } catch (c2) {
-                try {
-                  m2.default.utimesSync(String(e2.absolute), h2, l2);
-                } catch {
-                  a2 = c2;
-                }
-              }
-            }
-            if (this[It](e2)) {
-              let h2 = this[Ft](e2), l2 = this[Ct](e2);
-              try {
-                m2.default.fchownSync(n2, Number(h2), Number(l2));
-              } catch (c2) {
-                try {
-                  m2.default.chownSync(String(e2.absolute), Number(h2), Number(l2));
-                } catch {
-                  a2 = a2 || c2;
-                }
-              }
-            }
-            r2(a2);
-          });
+          await o2.close();
         }
-        [Lr](e2, t2) {
-          let i2 = typeof e2.mode == "number" ? e2.mode & 4095 : this.dmode, r2 = this[Pe](String(e2.absolute), i2);
-          if (r2) {
-            this[T](r2, e2), t2();
+        async #_(e2, t2, n2, r2) {
+          let s2 = 0, o2 = async () => {
+            if (s2 < t2.length) return t2[s2++];
+            try {
+              for (; ; ) {
+                let p2 = n2.readBody(e2);
+                if (p2 !== void 0) return p2;
+                await n2.fill();
+              }
+            } catch (p2) {
+              throw this.fail(p2);
+            }
+          }, a2 = this.opt.transform?.(e2);
+          if (!a2) {
+            let p2, _2;
+            try {
+              for (let m2; (m2 = await o2()) && (await p2, !_2); ) p2 = r2.write(m2).then(() => {
+              }, (y2) => {
+                _2 = { error: y2 };
+              });
+            } finally {
+              await p2;
+            }
+            if (_2) throw _2.error;
             return;
           }
-          if (e2.mtime && !this.noMtime) try {
-            m2.default.utimesSync(String(e2.absolute), e2.atime || /* @__PURE__ */ new Date(), e2.mtime);
-          } catch {
-          }
-          if (this[It](e2)) try {
-            m2.default.chownSync(String(e2.absolute), Number(this[Ft](e2)), Number(this[Ct](e2)));
-          } catch {
-          }
-          t2(), e2.resume();
-        }
-        [Pe](e2, t2) {
+          let c2 = a2.writable.getWriter(), l2 = a2.readable.getReader(), h2, d2 = async (p2) => {
+            h2 ??= { error: p2 }, await l2.cancel(p2).catch(() => {
+            }), await c2.abort(p2).catch(() => {
+            });
+          }, f2 = (async () => {
+            try {
+              for (let p2; p2 = await o2(); ) await c2.write(p2);
+              await c2.close();
+            } catch (p2) {
+              await d2(p2);
+            }
+          })();
           try {
-            return (0, _o.mkdirSync)((0, U.normalizeWindowsPath)(e2), { uid: this.uid, gid: this.gid, processUid: this.processUid, processGid: this.processGid, umask: this.processUmask, preserve: this.preservePaths, unlink: this.unlink, cwd: this.cwd, mode: t2 });
-          } catch (i2) {
-            return i2;
+            for (; ; ) {
+              let { done: p2, value: _2 } = await l2.read();
+              if (p2) break;
+              await r2.write(_2);
+            }
+          } catch (p2) {
+            await d2(p2);
           }
-        }
-        [At](e2, t2, i2, r2, n2) {
-          if (this.preservePaths || i2.length === 0) return r2();
-          let o2 = t2;
-          for (let a2 of i2) {
-            o2 = g2.default.resolve(o2, a2);
-            let [h2, l2] = Lt(() => m2.default.lstatSync(o2));
-            if (h2) return r2();
-            if (l2.isSymbolicLink()) return n2(new wo.SymlinkError(o2, g2.default.resolve(t2, i2.join("/"))));
-          }
-          r2();
-        }
-        [Zi](e2, t2, i2, r2) {
-          let n2 = `${i2}Sync`;
-          try {
-            m2.default[n2](t2, String(e2.absolute)), r2(), e2.resume();
-          } catch (o2) {
-            return this[T](o2, e2);
-          }
+          if (await f2, h2) throw h2.error;
         }
       };
-      k.UnpackSync = Ir;
+      R.Unpack = Jt;
+      var Zt = class extends Te {
+        #e;
+        #t = false;
+        constructor(e2) {
+          super(e2), this.#e = this.opt.fs;
+        }
+        extract(e2) {
+          let t2 = new vn.TarReaderSync(e2, this.readerOptions()), { onEntry: n2 } = this.opt;
+          try {
+            for (let r2 of t2) if (n2?.(r2), !r2.bodyUsed && this.check(r2)) try {
+              this.#n(r2, t2);
+            } catch (s2) {
+              this.entryError(s2, r2);
+            }
+          } catch (r2) {
+            throw r2 && typeof r2 == "object" && "tarCode" in r2 && Object.assign(r2, { cwd: this.cwd }), r2;
+          }
+        }
+        #i(e2, t2) {
+          (0, Sn.mkdirSync)(this.#e, e2, this.mkdirOptions(t2));
+        }
+        #n(e2, t2) {
+          let n2 = this.#e, r2 = e2.absolute, { cwd: s2 } = this;
+          if (this.#t || (this.#i(s2, this.dmode), this.#t = true), r2 !== s2) {
+            let a2 = this.dirname(r2);
+            a2 !== s2 && this.#i(a2, this.dmode);
+          }
+          let o2;
+          try {
+            o2 = n2.lstatSync(r2);
+          } catch {
+          }
+          if (!(o2 && this.skip(e2, o2))) {
+            if (o2 && !this.isReusable(e2, o2) && (o2.isDirectory() && me.has(e2.type) ? this.chmod && e2.mode && (o2.mode & 4095) !== e2.mode && n2.chmodSync(r2, e2.mode) : r2 !== s2 && (o2.isDirectory() ? n2.rmdirSync(r2) : this.#s(r2))), ut.has(e2.type)) return this.#a(e2, r2, t2);
+            if (me.has(e2.type)) this.#o(e2, r2);
+            else {
+              this.#r(this.linkParts(e2, r2));
+              let a2 = String(e2.linkpath);
+              e2.type === "Link" ? n2.linkSync(this.resolve(s2, a2), r2) : n2.symlinkSync(a2, r2);
+            }
+            this.#r(this.parentParts(r2));
+          }
+        }
+        #s(e2) {
+          let t2 = this.#e;
+          if (!this.win32) return t2.unlinkSync(e2);
+          let n2 = kn(e2);
+          t2.renameSync(e2, n2), t2.unlinkSync(n2);
+        }
+        #r(e2) {
+          if (this.preservePaths) return;
+          let t2 = this.cwd;
+          for (let n2 of e2) {
+            t2 = this.resolve(t2, n2);
+            let r2;
+            try {
+              r2 = this.#e.lstatSync(t2);
+            } catch {
+              return;
+            }
+            if (r2.isSymbolicLink()) throw this.symlinkError(t2, e2);
+          }
+        }
+        #o(e2, t2) {
+          let n2 = this.#e;
+          this.#i(t2, e2.mode ?? this.dmode);
+          let r2 = this.times(e2);
+          if (r2) try {
+            n2.lutimesSync(t2, r2.atime, r2.mtime);
+          } catch {
+          }
+          let s2 = this.owner(e2);
+          if (s2) try {
+            n2.lchownSync(t2, s2.uid, s2.gid);
+          } catch {
+          }
+        }
+        #a(e2, t2, n2) {
+          let r2 = this.#e, s2 = r2.openSync(t2, this.writeFlag(e2.size), e2.mode ?? this.fmode);
+          try {
+            this.#r(this.parentParts(t2));
+            let o2 = this.opt.transform?.(e2);
+            for (; ; ) {
+              let l2;
+              try {
+                l2 = n2.readBody(e2);
+              } catch (h2) {
+                throw this.fail(h2);
+              }
+              if (!l2) break;
+              r2.writeSync(s2, o2 ? o2(l2) : l2);
+            }
+            let a2 = this.times(e2);
+            if (a2) {
+              let { atime: l2, mtime: h2 } = a2;
+              try {
+                r2.futimesSync(s2, l2, h2);
+              } catch (d2) {
+                try {
+                  r2.utimesSync(t2, l2, h2);
+                } catch {
+                  throw d2;
+                }
+              }
+            }
+            let c2 = this.owner(e2);
+            if (c2) {
+              let { uid: l2, gid: h2 } = c2;
+              try {
+                r2.fchownSync(s2, l2, h2);
+              } catch (d2) {
+                try {
+                  r2.chownSync(t2, l2, h2);
+                } catch {
+                  throw d2;
+                }
+              }
+            }
+          } catch (o2) {
+            try {
+              r2.closeSync(s2);
+            } catch {
+            }
+            throw o2;
+          }
+          r2.closeSync(s2);
+        }
+      };
+      R.UnpackSync = Zt;
     });
-    var Br = d2((Z) => {
+    var Qt = w2((ye) => {
       "use strict";
-      var ul = Z && Z.__createBinding || (Object.create ? (function(s2, e2, t2, i2) {
-        i2 === void 0 && (i2 = t2);
+      Object.defineProperty(ye, "__esModule", { value: true });
+      ye.extractSync = ye.extract = void 0;
+      var jn = B(), On = xe(), Pn = ce(), En = ft(), Rn = () => new TypeError("extract needs input or file"), Ro = async (i2, e2) => {
+        let t2 = (0, jn.dealias)(i2), n2 = t2.input ?? (t2.file ? (0, Pn.readFile)(t2.fs, t2.file, t2.maxReadSize) : void 0);
+        if (!n2) throw Rn();
+        let [r2, s2] = e2?.length ? (0, On.filesFilter)(e2, t2.filter) : [];
+        r2 && (t2.filter = r2), await new En.Unpack(t2).extract(n2), s2?.(t2);
+      };
+      ye.extract = Ro;
+      var xo = (i2, e2) => {
+        let t2 = (0, jn.dealias)(i2), n2 = t2.input ?? (t2.file ? (0, Pn.readFileSync)(t2.fs, t2.file, t2.maxReadSize) : void 0);
+        if (!n2) throw Rn();
+        let [r2, s2] = e2?.length ? (0, On.filesFilter)(e2, t2.filter) : [];
+        r2 && (t2.filter = r2), new En.UnpackSync(t2).extract(n2), s2?.(t2);
+      };
+      ye.extractSync = xo;
+    });
+    var yt = w2((W) => {
+      "use strict";
+      Object.defineProperty(W, "__esModule", { value: true });
+      W.replaceSync = W.replace = W.AppendScan = void 0;
+      var Ao = re(), Tn = B(), pt = Re(), To = Ie(), xn = 64 * 1024, An = {}, qo = () => {
+      }, mt = () => new Error("cannot append to compressed archives"), qn = (i2, e2) => {
+        let { file: t2 } = i2;
+        if (!t2) throw new TypeError("file is required");
+        if (i2.gzip || i2.brotli || i2.zstd || t2.endsWith(".br") || t2.endsWith(".tbr")) throw new TypeError(mt().message);
+        if (!e2?.length) throw new TypeError("no paths specified to add/replace");
+      }, qe = class {
+        buf = new Uint8Array(xn);
+        pos = 0;
+        #e;
+        #t;
+        #i;
+        #n;
+        constructor(e2, t2 = [], n2) {
+          this.#e = e2, this.#i = [...t2, Ao.gzip], this.#n = n2, this.#t = new To.Parser({ filter: () => false, onwarn: (r2, s2, o2) => {
+            throw o2 instanceof Error ? o2 : An;
+          } });
+        }
+        get position() {
+          return this.#t.position;
+        }
+        get want() {
+          return Math.min(xn, this.#e - this.pos);
+        }
+        push(e2) {
+          let t2 = this.buf.subarray(0, e2);
+          if (this.pos === 0 && this.#i.some((s2) => s2.detect(t2))) throw mt();
+          let n2 = this.#t;
+          this.pos += e2;
+          let r2 = 0;
+          n2.push(t2);
+          try {
+            for (let s2; s2 = n2.next(); ) {
+              if (s2.type !== "entry") return false;
+              let { entry: o2 } = s2;
+              if (r2 = n2.offset + 512 * Math.ceil(o2.size / 512), r2 > this.#e) return false;
+              o2.mtime && this.#n?.set(o2.path, o2.mtime);
+            }
+            this.pos < r2 && (n2.skipBody(), this.pos = r2);
+          } catch (s2) {
+            if (s2 !== An) throw s2;
+            return false;
+          }
+          return e2 > 0 && this.pos < this.#e;
+        }
+      };
+      W.AppendScan = qe;
+      var Mo = async (i2, e2) => {
+        let t2 = (0, Tn.dealias)(i2);
+        qn(t2, e2);
+        let { fs: n2, file: r2 } = t2, s2 = (0, pt.packFiles)(t2, e2);
+        if (s2.codec) throw new TypeError(mt().message);
+        let o2 = await n2.open(r2, "r+").catch((c2) => {
+          if (c2?.code !== "ENOENT") throw c2;
+          return n2.open(r2, "w+", t2.mode || 438);
+        }), a2 = false;
+        try {
+          let { size: c2 } = await o2.stat(), l2 = new qe(c2, t2.codecs, t2.mtimeCache);
+          for (; l2.push((await o2.read(l2.buf, 0, l2.want, l2.pos)).bytesRead); ) ;
+          await (0, pt.writeChunks)(o2, s2, l2.position), a2 = true;
+        } finally {
+          let c2 = o2.close();
+          await (a2 ? c2 : c2.catch(qo));
+        }
+      };
+      W.replace = Mo;
+      var Fo = (i2, e2) => {
+        let t2 = (0, Tn.dealias)(i2);
+        qn(t2, e2);
+        let { fs: n2, file: r2 } = t2, s2 = (0, pt.packFilesSync)(t2, e2);
+        if (s2.codec) throw new TypeError(mt().message);
+        let o2;
+        try {
+          o2 = n2.openSync(r2, "r+");
+        } catch (a2) {
+          if (a2?.code !== "ENOENT") throw a2;
+          o2 = n2.openSync(r2, "w+", t2.mode || 438);
+        }
+        try {
+          let { size: a2 } = n2.fstatSync(o2), c2 = new qe(a2, t2.codecs, t2.mtimeCache);
+          for (; c2.push(n2.readSync(o2, c2.buf, 0, c2.want, c2.pos)); ) ;
+          (0, pt.writeChunksSync)(n2, o2, s2, c2.position);
+        } catch (a2) {
+          try {
+            n2.closeSync(o2);
+          } catch {
+          }
+          throw a2;
+        }
+        n2.closeSync(o2);
+      };
+      W.replaceSync = Fo;
+    });
+    var ei = w2((we) => {
+      "use strict";
+      Object.defineProperty(we, "__esModule", { value: true });
+      we.updateSync = we.update = void 0;
+      var Mn = yt(), zo = (i2, e2) => {
+        let t2 = e2.getTime(), n2 = i2.getTime();
+        return (t2 % 1e3 === 0 ? n2 - n2 % 1e3 : n2) > t2;
+      }, Fn = (i2) => {
+        let { filter: e2 } = i2, t2 = i2.mtimeCache ?? /* @__PURE__ */ new Map();
+        return { ...i2, mtimeCache: t2, filter: (n2, r2) => {
+          if (e2 && !e2(n2, r2)) return false;
+          if ("isDirectory" in r2 && r2.isDirectory()) return true;
+          let s2 = t2.get(n2);
+          return !s2 || !r2.mtime || zo(r2.mtime, s2);
+        } };
+      }, Uo = (i2, e2) => (0, Mn.replace)(Fn(i2), e2);
+      we.update = Uo;
+      var Co = (i2, e2) => (0, Mn.replaceSync)(Fn(i2), e2);
+      we.updateSync = Co;
+    });
+    var ri = w2((u2) => {
+      "use strict";
+      var No = u2 && u2.__createBinding || (Object.create ? (function(i2, e2, t2, n2) {
+        n2 === void 0 && (n2 = t2);
         var r2 = Object.getOwnPropertyDescriptor(e2, t2);
         (!r2 || ("get" in r2 ? !e2.__esModule : r2.writable || r2.configurable)) && (r2 = { enumerable: true, get: function() {
           return e2[t2];
-        } }), Object.defineProperty(s2, i2, r2);
-      }) : (function(s2, e2, t2, i2) {
-        i2 === void 0 && (i2 = t2), s2[i2] = e2[t2];
-      })), fl = Z && Z.__setModuleDefault || (Object.create ? (function(s2, e2) {
-        Object.defineProperty(s2, "default", { enumerable: true, value: e2 });
-      }) : function(s2, e2) {
-        s2.default = e2;
-      }), dl = Z && Z.__importStar || /* @__PURE__ */ (function() {
-        var s2 = function(e2) {
-          return s2 = Object.getOwnPropertyNames || function(t2) {
-            var i2 = [];
-            for (var r2 in t2) Object.prototype.hasOwnProperty.call(t2, r2) && (i2[i2.length] = r2);
-            return i2;
-          }, s2(e2);
+        } }), Object.defineProperty(i2, n2, r2);
+      }) : (function(i2, e2, t2, n2) {
+        n2 === void 0 && (n2 = t2), i2[n2] = e2[t2];
+      })), Do = u2 && u2.__setModuleDefault || (Object.create ? (function(i2, e2) {
+        Object.defineProperty(i2, "default", { enumerable: true, value: e2 });
+      }) : function(i2, e2) {
+        i2.default = e2;
+      }), Lo = u2 && u2.__importStar || /* @__PURE__ */ (function() {
+        var i2 = function(e2) {
+          return i2 = Object.getOwnPropertyNames || function(t2) {
+            var n2 = [];
+            for (var r2 in t2) Object.prototype.hasOwnProperty.call(t2, r2) && (n2[n2.length] = r2);
+            return n2;
+          }, i2(e2);
         };
         return function(e2) {
           if (e2 && e2.__esModule) return e2;
           var t2 = {};
-          if (e2 != null) for (var i2 = s2(e2), r2 = 0; r2 < i2.length; r2++) i2[r2] !== "default" && ul(t2, e2, i2[r2]);
-          return fl(t2, e2), t2;
+          if (e2 != null) for (var n2 = i2(e2), r2 = 0; r2 < n2.length; r2++) n2[r2] !== "default" && No(t2, e2, n2[r2]);
+          return Do(t2, e2), t2;
         };
-      })(), ml = Z && Z.__importDefault || function(s2) {
-        return s2 && s2.__esModule ? s2 : { default: s2 };
-      };
-      Object.defineProperty(Z, "__esModule", { value: true });
-      Z.extract = void 0;
-      var yo = dl(Ke()), Eo = ml(require("node:fs")), pl = rt(), _l = Ve(), Ki = Cr(), wl = (s2) => {
-        let e2 = new Ki.UnpackSync(s2), t2 = s2.file, i2 = Eo.default.statSync(t2), r2 = s2.maxReadSize || 16 * 1024 * 1024;
-        new yo.ReadStreamSync(t2, { readSize: r2, size: i2.size }).pipe(e2);
-      }, yl = (s2, e2) => {
-        let t2 = new Ki.Unpack(s2), i2 = s2.maxReadSize || 16 * 1024 * 1024, r2 = s2.file;
-        return new Promise((o2, a2) => {
-          t2.on("error", a2), t2.on("close", o2), Eo.default.stat(r2, (h2, l2) => {
-            if (h2) a2(h2);
-            else {
-              let c2 = new yo.ReadStream(r2, { readSize: i2, size: l2.size });
-              c2.on("error", a2), c2.pipe(t2);
-            }
+      })();
+      Object.defineProperty(u2, "__esModule", { value: true });
+      u2.WriteEntry = u2.u = u2.update = u2.UnpackBase = u2.Unpack = u2.SymlinkError = u2.r = u2.replace = u2.AppendScan = u2.ReadEntry = u2.EntryData = u2.PathReservations = u2.Parser = u2.PackJob = u2.PackBase = u2.Pack = u2.t = u2.list = u2.x = u2.extract = u2.TarReader = u2.EntryCursor = u2.entries = u2.aliases = u2.CwdError = u2.delete = u2.c = u2.create = u2.gzip = u2.types = u2.Pax = u2.Header = void 0;
+      var Bo = ne();
+      Object.defineProperty(u2, "Header", { enumerable: true, get: function() {
+        return Bo.Header;
+      } });
+      var Io = Fe();
+      Object.defineProperty(u2, "Pax", { enumerable: true, get: function() {
+        return Io.Pax;
+      } });
+      u2.types = Lo(gt());
+      var Ho = re();
+      Object.defineProperty(u2, "gzip", { enumerable: true, get: function() {
+        return Ho.gzip;
+      } });
+      var zn = Re();
+      Object.defineProperty(u2, "create", { enumerable: true, get: function() {
+        return zn.create;
+      } });
+      Object.defineProperty(u2, "c", { enumerable: true, get: function() {
+        return zn.create;
+      } });
+      var Wo = Ht();
+      Object.defineProperty(u2, "delete", { enumerable: true, get: function() {
+        return Wo.delete;
+      } });
+      var $o = $t();
+      Object.defineProperty(u2, "CwdError", { enumerable: true, get: function() {
+        return $o.CwdError;
+      } });
+      var Go = B();
+      Object.defineProperty(u2, "aliases", { enumerable: true, get: function() {
+        return Go.aliases;
+      } });
+      var ti = H();
+      Object.defineProperty(u2, "entries", { enumerable: true, get: function() {
+        return ti.entries;
+      } });
+      Object.defineProperty(u2, "EntryCursor", { enumerable: true, get: function() {
+        return ti.EntryCursor;
+      } });
+      Object.defineProperty(u2, "TarReader", { enumerable: true, get: function() {
+        return ti.TarReader;
+      } });
+      var Un = Qt();
+      Object.defineProperty(u2, "extract", { enumerable: true, get: function() {
+        return Un.extract;
+      } });
+      Object.defineProperty(u2, "x", { enumerable: true, get: function() {
+        return Un.extract;
+      } });
+      var Cn = xe();
+      Object.defineProperty(u2, "list", { enumerable: true, get: function() {
+        return Cn.list;
+      } });
+      Object.defineProperty(u2, "t", { enumerable: true, get: function() {
+        return Cn.list;
+      } });
+      var ii = rt();
+      Object.defineProperty(u2, "Pack", { enumerable: true, get: function() {
+        return ii.Pack;
+      } });
+      Object.defineProperty(u2, "PackBase", { enumerable: true, get: function() {
+        return ii.PackBase;
+      } });
+      Object.defineProperty(u2, "PackJob", { enumerable: true, get: function() {
+        return ii.PackJob;
+      } });
+      var Yo = Ie();
+      Object.defineProperty(u2, "Parser", { enumerable: true, get: function() {
+        return Yo.Parser;
+      } });
+      var Vo = Kt();
+      Object.defineProperty(u2, "PathReservations", { enumerable: true, get: function() {
+        return Vo.PathReservations;
+      } });
+      var Nn = ve();
+      Object.defineProperty(u2, "EntryData", { enumerable: true, get: function() {
+        return Nn.EntryData;
+      } });
+      Object.defineProperty(u2, "ReadEntry", { enumerable: true, get: function() {
+        return Nn.ReadEntry;
+      } });
+      var ni = yt();
+      Object.defineProperty(u2, "AppendScan", { enumerable: true, get: function() {
+        return ni.AppendScan;
+      } });
+      Object.defineProperty(u2, "replace", { enumerable: true, get: function() {
+        return ni.replace;
+      } });
+      Object.defineProperty(u2, "r", { enumerable: true, get: function() {
+        return ni.replace;
+      } });
+      var Ko = ct();
+      Object.defineProperty(u2, "SymlinkError", { enumerable: true, get: function() {
+        return Ko.SymlinkError;
+      } });
+      var Dn = ft();
+      Object.defineProperty(u2, "Unpack", { enumerable: true, get: function() {
+        return Dn.Unpack;
+      } });
+      Object.defineProperty(u2, "UnpackBase", { enumerable: true, get: function() {
+        return Dn.UnpackBase;
+      } });
+      var Ln = ei();
+      Object.defineProperty(u2, "update", { enumerable: true, get: function() {
+        return Ln.update;
+      } });
+      Object.defineProperty(u2, "u", { enumerable: true, get: function() {
+        return Ln.update;
+      } });
+      var Xo = zt();
+      Object.defineProperty(u2, "WriteEntry", { enumerable: true, get: function() {
+        return Xo.WriteEntry;
+      } });
+    });
+    var oi = w2((P2) => {
+      "use strict";
+      var Jo = P2 && P2.__createBinding || (Object.create ? (function(i2, e2, t2, n2) {
+        n2 === void 0 && (n2 = t2);
+        var r2 = Object.getOwnPropertyDescriptor(e2, t2);
+        (!r2 || ("get" in r2 ? !e2.__esModule : r2.writable || r2.configurable)) && (r2 = { enumerable: true, get: function() {
+          return e2[t2];
+        } }), Object.defineProperty(i2, n2, r2);
+      }) : (function(i2, e2, t2, n2) {
+        n2 === void 0 && (n2 = t2), i2[n2] = e2[t2];
+      })), Zo = P2 && P2.__setModuleDefault || (Object.create ? (function(i2, e2) {
+        Object.defineProperty(i2, "default", { enumerable: true, value: e2 });
+      }) : function(i2, e2) {
+        i2.default = e2;
+      }), Qo = P2 && P2.__importStar || /* @__PURE__ */ (function() {
+        var i2 = function(e2) {
+          return i2 = Object.getOwnPropertyNames || function(t2) {
+            var n2 = [];
+            for (var r2 in t2) Object.prototype.hasOwnProperty.call(t2, r2) && (n2[n2.length] = r2);
+            return n2;
+          }, i2(e2);
+        };
+        return function(e2) {
+          if (e2 && e2.__esModule) return e2;
+          var t2 = {};
+          if (e2 != null) for (var n2 = i2(e2), r2 = 0; r2 < n2.length; r2++) n2[r2] !== "default" && Jo(t2, e2, n2[r2]);
+          return Zo(t2, e2), t2;
+        };
+      })();
+      Object.defineProperty(P2, "__esModule", { value: true });
+      P2.zlibCodecs = P2.codecStream = void 0;
+      var ea = require("node:buffer"), ta = Qo(require("node:zlib")), wt = 64 * 1024, ia = (i2, e2 = false, t2) => {
+        let n2, r2, s2 = false, o2 = false, a2, c2, l2 = e2 ? new Uint8Array(wt) : void 0, h2 = 0, d2 = (m2) => new Promise((y2) => {
+          a2 = y2, i2.write(m2, () => y2());
+        }), f2 = async (m2) => {
+          h2 && await d2(m2.subarray(0, h2)), h2 = 0;
+        }, p2 = () => {
+          o2 = true, a2?.(), c2?.();
+        }, _2 = () => {
+          p2(), i2.destroy();
+        };
+        return i2.pause(), i2.on("data", (m2) => {
+          t2?.(m2), t2 = void 0, s2 = false, i2.pause(), n2.enqueue(m2);
+        }), i2.on("end", () => {
+          o2 || n2.close();
+        }), i2.on("error", (m2) => {
+          n2.error(m2), r2.error(m2), p2();
+        }), i2.on("close", p2), { readable: new ReadableStream({ start: (m2) => {
+          n2 = m2;
+        }, pull: () => {
+          s2 = true, c2?.(), i2.resume();
+        }, cancel: (m2) => {
+          r2.error(m2), _2();
+        } }, { highWaterMark: 0 }), writable: new WritableStream({ start: (m2) => {
+          r2 = m2;
+          let { signal: y2 } = m2;
+          y2.addEventListener("abort", () => {
+            n2.error(y2.reason), _2();
           });
-        });
+        }, write: async (m2) => {
+          l2 ? (h2 + m2.length > wt && await f2(l2), m2.length > wt ? await d2(m2) : (l2.set(m2, h2), h2 += m2.length)) : await d2(m2), !s2 && !o2 && await new Promise((y2) => c2 = y2);
+        }, close: async () => {
+          l2 && await f2(l2), await new Promise((m2) => {
+            a2 = m2, i2.end();
+          });
+        } }) };
       };
-      Z.extract = (0, _l.makeCommand)(wl, yl, (s2) => new Ki.UnpackSync(s2), (s2) => new Ki.Unpack(s2), (s2, e2) => {
-        e2?.length && (0, pl.filesFilter)(s2, e2);
-      });
-    });
-    var Vi = d2((ft) => {
-      "use strict";
-      var bo = ft && ft.__importDefault || function(s2) {
-        return s2 && s2.__esModule ? s2 : { default: s2 };
-      };
-      Object.defineProperty(ft, "__esModule", { value: true });
-      ft.replace = void 0;
-      var So = Ke(), q = bo(require("node:fs")), go = bo(require("node:path")), Ro = et(), Oo = rt(), El = Ve(), bl = Qt(), vo = Ci(), Sl = (s2, e2) => {
-        let t2 = new vo.PackSync(s2), i2 = true, r2, n2;
+      P2.codecStream = ia;
+      var na = (i2) => i2 >= ea.constants.MAX_LENGTH ? {} : { maxOutputLength: Math.max(1, Math.floor(i2)) }, si = (i2, e2, t2, n2, r2) => ({ ...i2, decompress: () => (0, P2.codecStream)(t2({ chunkSize: wt })), compress: (s2) => (0, P2.codecStream)(e2(s2), true), decompressSync: (s2, { maxOutputLength: o2 }) => {
         try {
-          try {
-            r2 = q.default.openSync(s2.file, "r+");
-          } catch (h2) {
-            if (h2?.code === "ENOENT") r2 = q.default.openSync(s2.file, "w+");
-            else throw h2;
-          }
-          let o2 = q.default.fstatSync(r2), a2 = Buffer.alloc(512);
-          e: for (n2 = 0; n2 < o2.size; n2 += 512) {
-            for (let c2 = 0, u2 = 0; c2 < 512; c2 += u2) {
-              if (u2 = q.default.readSync(r2, a2, c2, a2.length - c2, n2 + c2), n2 === 0 && a2[0] === 31 && a2[1] === 139) throw new Error("cannot append to compressed archives");
-              if (!u2) break e;
-            }
-            let h2 = new Ro.Header(a2);
-            if (!h2.cksumValid) break;
-            let l2 = 512 * Math.ceil((h2.size || 0) / 512);
-            if (n2 + l2 + 512 > o2.size) break;
-            n2 += l2, s2.mtimeCache && h2.mtime && s2.mtimeCache.set(String(h2.path), h2.mtime);
-          }
-          i2 = false, gl(s2, t2, n2, r2, e2);
-        } finally {
-          if (i2) try {
-            q.default.closeSync(r2);
-          } catch {
-          }
+          return r2(s2, na(o2));
+        } catch (a2) {
+          throw a2?.code !== "ERR_BUFFER_TOO_LARGE" ? a2 : new Error(`max decompression ratio exceeded: the output is larger than ${o2} bytes`);
         }
-      }, gl = (s2, e2, t2, i2, r2) => {
-        let n2 = new So.WriteStreamSync(s2.file, { fd: i2, start: t2 });
-        e2.pipe(n2), Ol(e2, r2);
-      }, Rl = (s2, e2) => {
-        e2 = Array.from(e2);
-        let t2 = new vo.Pack(s2), i2 = (n2, o2, a2) => {
-          let h2 = (D, A2) => {
-            D ? q.default.close(n2, (w2) => a2(D)) : a2(null, A2);
-          }, l2 = 0;
-          if (o2 === 0) return h2(null, 0);
-          let c2 = 0, u2 = Buffer.alloc(512), b2 = (D, A2) => {
-            if (D || A2 === void 0) return h2(D);
-            if (c2 += A2, c2 < 512 && A2) return q.default.read(n2, u2, c2, u2.length - c2, l2 + c2, b2);
-            if (l2 === 0 && u2[0] === 31 && u2[1] === 139) return h2(new Error("cannot append to compressed archives"));
-            if (c2 < 512) return h2(null, l2);
-            let w2 = new Ro.Header(u2);
-            if (!w2.cksumValid) return h2(null, l2);
-            let P2 = 512 * Math.ceil((w2.size ?? 0) / 512);
-            if (l2 + P2 + 512 > o2 || (l2 += P2 + 512, l2 >= o2)) return h2(null, l2);
-            s2.mtimeCache && w2.mtime && s2.mtimeCache.set(String(w2.path), w2.mtime), c2 = 0, q.default.read(n2, u2, 0, 512, l2, b2);
-          };
-          q.default.read(n2, u2, 0, 512, l2, b2);
-        };
-        return new Promise((n2, o2) => {
-          t2.on("error", o2);
-          let a2 = "r+", h2 = (l2, c2) => {
-            if (l2 && l2.code === "ENOENT" && a2 === "r+") return a2 = "w+", q.default.open(s2.file, a2, h2);
-            if (l2 || !c2) return o2(l2);
-            q.default.fstat(c2, (u2, b2) => {
-              if (u2) return q.default.close(c2, () => o2(u2));
-              i2(c2, b2.size, (D, A2) => {
-                if (D) return o2(D);
-                let w2 = new So.WriteStream(s2.file, { fd: c2, start: A2 });
-                t2.pipe(w2), w2.on("error", o2), w2.on("close", n2), vl(t2, e2);
-              });
-            });
-          };
-          q.default.open(s2.file, a2, h2);
-        });
-      }, Ol = (s2, e2) => {
-        e2.forEach((t2) => {
-          t2.charAt(0) === "@" ? (0, Oo.list)({ file: go.default.resolve(s2.cwd, t2.slice(1)), sync: true, noResume: true, onReadEntry: (i2) => s2.add(i2) }) : s2.add(t2);
-        }), s2.end();
-      }, vl = async (s2, e2) => {
-        for (let t2 of e2) t2.charAt(0) === "@" ? await (0, Oo.list)({ file: go.default.resolve(String(s2.cwd), t2.slice(1)), noResume: true, onReadEntry: (i2) => s2.add(i2) }) : s2.add(t2);
-        s2.end();
+      }, compressSync: n2 }), Bn = (i2) => {
+        i2[9] = 255;
+      }, ra = (i2 = ta) => {
+        let { createBrotliCompress: e2, createBrotliDecompress: t2, brotliCompressSync: n2, brotliDecompressSync: r2, createZstdCompress: s2, createZstdDecompress: o2, zstdCompressSync: a2, zstdDecompressSync: c2 } = i2, h2 = [{ ...si({ name: "gzip", headLength: 2, detect: (d2) => d2[0] === 31 && d2[1] === 139 }, i2.createGzip, i2.createGunzip, i2.gzipSync, i2.gunzipSync), compress: ({ portable: d2, ...f2 } = {}) => (0, P2.codecStream)(i2.createGzip(f2), true, d2 ? Bn : void 0), compressSync: (d2, { portable: f2, ...p2 } = {}) => {
+          let _2 = i2.gzipSync(d2, p2);
+          return f2 && Bn(_2), _2;
+        } }];
+        return e2 && t2 && n2 && r2 && h2.push(si({ name: "brotli", headLength: 0, detect: () => false, extensions: [".tar.br", ".tbr"] }, e2, t2, n2, r2)), s2 && o2 && a2 && c2 && h2.push(si({ name: "zstd", headLength: 4, detect: (d2) => d2[0] === 40 && d2[1] === 181 && d2[2] === 47 && d2[3] === 253 }, s2, o2, a2, c2)), h2;
       };
-      ft.replace = (0, El.makeCommand)(Sl, Rl, () => {
-        throw new TypeError("file is required");
-      }, () => {
-        throw new TypeError("file is required");
-      }, (s2, e2) => {
-        if (!(0, bl.isFile)(s2)) throw new TypeError("file is required");
-        if (s2.gzip || s2.brotli || s2.zstd || s2.file.endsWith(".br") || s2.file.endsWith(".tbr")) throw new TypeError("cannot append to compressed archives");
-        if (!e2?.length) throw new TypeError("no paths specified to add/replace");
-      });
+      P2.zlibCodecs = ra;
     });
-    var zr = d2(($i) => {
-      "use strict";
-      Object.defineProperty($i, "__esModule", { value: true });
-      $i.update = void 0;
-      var Tl = Ve(), kt = Vi();
-      $i.update = (0, Tl.makeCommand)(kt.replace.syncFile, kt.replace.asyncFile, kt.replace.syncNoFile, kt.replace.asyncNoFile, (s2, e2 = []) => {
-        kt.replace.validate?.(s2, e2), Dl(s2);
-      });
-      var Dl = (s2) => {
-        let e2 = s2.filter;
-        s2.mtimeCache || (s2.mtimeCache = /* @__PURE__ */ new Map()), s2.filter = e2 ? (t2, i2) => e2(t2, i2) && !((s2.mtimeCache?.get(t2) ?? i2.mtime ?? 0) > (i2.mtime ?? 0)) : (t2, i2) => !((s2.mtimeCache?.get(t2) ?? i2.mtime ?? 0) > (i2.mtime ?? 0));
-      };
-    });
-    var To = exports2 && exports2.__createBinding || (Object.create ? (function(s2, e2, t2, i2) {
-      i2 === void 0 && (i2 = t2);
+    var In = exports2 && exports2.__createBinding || (Object.create ? (function(i2, e2, t2, n2) {
+      n2 === void 0 && (n2 = t2);
       var r2 = Object.getOwnPropertyDescriptor(e2, t2);
       (!r2 || ("get" in r2 ? !e2.__esModule : r2.writable || r2.configurable)) && (r2 = { enumerable: true, get: function() {
         return e2[t2];
-      } }), Object.defineProperty(s2, i2, r2);
-    }) : (function(s2, e2, t2, i2) {
-      i2 === void 0 && (i2 = t2), s2[i2] = e2[t2];
+      } }), Object.defineProperty(i2, n2, r2);
+    }) : (function(i2, e2, t2, n2) {
+      n2 === void 0 && (n2 = t2), i2[n2] = e2[t2];
     }));
-    var Pl = exports2 && exports2.__setModuleDefault || (Object.create ? (function(s2, e2) {
-      Object.defineProperty(s2, "default", { enumerable: true, value: e2 });
-    }) : function(s2, e2) {
-      s2.default = e2;
+    var sa = exports2 && exports2.__setModuleDefault || (Object.create ? (function(i2, e2) {
+      Object.defineProperty(i2, "default", { enumerable: true, value: e2 });
+    }) : function(i2, e2) {
+      i2.default = e2;
     });
-    var Y = exports2 && exports2.__exportStar || function(s2, e2) {
-      for (var t2 in s2) t2 !== "default" && !Object.prototype.hasOwnProperty.call(e2, t2) && To(e2, s2, t2);
-    };
-    var Nl = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
-      var s2 = function(e2) {
-        return s2 = Object.getOwnPropertyNames || function(t2) {
-          var i2 = [];
-          for (var r2 in t2) Object.prototype.hasOwnProperty.call(t2, r2) && (i2[i2.length] = r2);
-          return i2;
-        }, s2(e2);
+    var ai = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
+      var i2 = function(e2) {
+        return i2 = Object.getOwnPropertyNames || function(t2) {
+          var n2 = [];
+          for (var r2 in t2) Object.prototype.hasOwnProperty.call(t2, r2) && (n2[n2.length] = r2);
+          return n2;
+        }, i2(e2);
       };
       return function(e2) {
         if (e2 && e2.__esModule) return e2;
         var t2 = {};
-        if (e2 != null) for (var i2 = s2(e2), r2 = 0; r2 < i2.length; r2++) i2[r2] !== "default" && To(t2, e2, i2[r2]);
-        return Pl(t2, e2), t2;
+        if (e2 != null) for (var n2 = i2(e2), r2 = 0; r2 < n2.length; r2++) n2[r2] !== "default" && In(t2, e2, n2[r2]);
+        return sa(t2, e2), t2;
       };
     })();
+    var oa = exports2 && exports2.__exportStar || function(i2, e2) {
+      for (var t2 in i2) t2 !== "default" && !Object.prototype.hasOwnProperty.call(e2, t2) && In(e2, i2, t2);
+    };
     Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.u = exports2.types = exports2.r = exports2.t = exports2.x = exports2.c = void 0;
-    Y(_r(), exports2);
-    var Ml = _r();
-    Object.defineProperty(exports2, "c", { enumerable: true, get: function() {
-      return Ml.create;
+    exports2.u = exports2.r = exports2.t = exports2.x = exports2.delete = exports2.deleteSync = exports2.updateSync = exports2.update = exports2.replaceSync = exports2.replace = exports2.extractSync = exports2.extract = exports2.listSync = exports2.list = exports2.entriesSync = exports2.entries = exports2.codecStream = exports2.zlibCodecs = exports2.UnpackSync = exports2.ReadEntrySync = exports2.PackSync = exports2.TarReaderSync = void 0;
+    exports2.create = _t;
+    exports2.c = _t;
+    exports2.createSync = Ta;
+    exports2.create = _t;
+    exports2.c = _t;
+    var aa = ai(require("node:fs"));
+    var ca = ai(require("node:fs/promises"));
+    var la = require("node:path");
+    var Z = ai(ri());
+    var ha = Re();
+    var da = Ht();
+    var ua = B();
+    var fa = H();
+    var pa = Qt();
+    var ma = xe();
+    var ya = yt();
+    var wa = ei();
+    var _a = oi();
+    oa(ri(), exports2);
+    var ga = H();
+    Object.defineProperty(exports2, "TarReaderSync", { enumerable: true, get: function() {
+      return ga.TarReaderSync;
     } });
-    Y(Br(), exports2);
-    var Ll = Br();
-    Object.defineProperty(exports2, "x", { enumerable: true, get: function() {
-      return Ll.extract;
+    var ba = rt();
+    Object.defineProperty(exports2, "PackSync", { enumerable: true, get: function() {
+      return ba.PackSync;
     } });
-    Y(et(), exports2);
-    Y(rt(), exports2);
-    var Al = rt();
-    Object.defineProperty(exports2, "t", { enumerable: true, get: function() {
-      return Al.list;
+    var va = ve();
+    Object.defineProperty(exports2, "ReadEntrySync", { enumerable: true, get: function() {
+      return va.ReadEntrySync;
     } });
-    Y(Ci(), exports2);
-    Y(_i(), exports2);
-    Y(si(), exports2);
-    Y(Cs(), exports2);
-    Y(Vi(), exports2);
-    var Il = Vi();
-    Object.defineProperty(exports2, "r", { enumerable: true, get: function() {
-      return Il.replace;
+    var Sa = ft();
+    Object.defineProperty(exports2, "UnpackSync", { enumerable: true, get: function() {
+      return Sa.UnpackSync;
     } });
-    exports2.types = Nl(Ns());
-    Y(Cr(), exports2);
-    Y(zr(), exports2);
-    var Fl = zr();
-    Object.defineProperty(exports2, "u", { enumerable: true, get: function() {
-      return Fl.update;
+    var Hn = oi();
+    Object.defineProperty(exports2, "zlibCodecs", { enumerable: true, get: function() {
+      return Hn.zlibCodecs;
     } });
-    Y(nr(), exports2);
+    Object.defineProperty(exports2, "codecStream", { enumerable: true, get: function() {
+      return Hn.codecStream;
+    } });
+    var Q = ca;
+    var ee = aa;
+    var ka = process.platform === "win32" ? "win32" : "posix";
+    var ja = (0, _a.zlibCodecs)();
+    var x2 = (i2, e2, t2) => {
+      let n2 = (0, ua.dealias)(i2);
+      return n2.fs ??= e2, n2.platform ??= ka, n2.codecs = [...n2.codecs ?? [], ...ja], t2 && (n2.cwd = (0, la.resolve)(n2.cwd ?? ""), n2.processUid ??= process.getuid?.(), n2.processGid ??= process.getgid?.(), n2.processUname ??= process.env.USER, n2.chmod && (n2.processUmask ??= process.umask())), n2;
+    };
+    var Oa = (i2, e2 = {}) => Z.entries(i2, x2(e2, Q, false));
+    exports2.entries = Oa;
+    var Pa = (i2, e2 = {}) => (0, fa.entriesSync)(i2, x2(e2, ee, false));
+    exports2.entriesSync = Pa;
+    var Ea = (i2, e2) => Z.list(x2(i2, Q, false), e2);
+    exports2.list = Ea;
+    exports2.t = exports2.list;
+    var Ra = (i2, e2) => (0, ma.listSync)(x2(i2, ee, false), e2);
+    exports2.listSync = Ra;
+    var xa = (i2, e2) => Z.extract(x2(i2, Q, true), e2);
+    exports2.extract = xa;
+    exports2.x = exports2.extract;
+    var Aa = (i2, e2) => (0, pa.extractSync)(x2(i2, ee, true), e2);
+    exports2.extractSync = Aa;
+    function _t(i2, e2) {
+      return Z.create(x2(i2, Q, true), e2);
+    }
+    function Ta(i2, e2) {
+      return (0, ha.createSync)(x2(i2, ee, true), e2);
+    }
+    var qa = (i2, e2) => Z.replace(x2(i2, Q, true), e2);
+    exports2.replace = qa;
+    exports2.r = exports2.replace;
+    var Ma = (i2, e2) => (0, ya.replaceSync)(x2(i2, ee, true), e2);
+    exports2.replaceSync = Ma;
+    var Fa = (i2, e2) => Z.update(x2(i2, Q, true), e2);
+    exports2.update = Fa;
+    exports2.u = exports2.update;
+    var za = (i2, e2) => (0, wa.updateSync)(x2(i2, ee, true), e2);
+    exports2.updateSync = za;
+    var Ua = (i2, e2) => Z.delete(x2(i2, Q, false), e2);
+    exports2.delete = Ua;
+    var Ca = (i2, e2) => (0, da.deleteSync)(x2(i2, ee, false), e2);
+    exports2.deleteSync = Ca;
   }
 });
 
@@ -118761,62 +118436,58 @@ function download(urlInput, options3, token, obj = {}) {
           timer = void 0;
           logger33.info("Download completed:", url);
         });
-        let stream;
-        const attachStreamHandlers = () => {
-          stream.on("finish", () => {
-            if (hash) {
-              if (hash.digest("hex") !== etag) {
-                fail(new Error(`Etag check failed by ${etagAlgorithm}, content not match.`));
-                return;
-              }
+        const finish = () => {
+          if (hash) {
+            if (hash.digest("hex") !== etag) {
+              fail(new Error(`Etag check failed by ${etagAlgorithm}, content not match.`));
+              return;
             }
-            logger33.info(`Downloaded ${url} => ${dest}`);
-            setTimeout(() => {
-              succeed(dest);
-            }, 100);
-          });
-          stream.on("error", fail);
+          }
+          logger33.info(`Downloaded ${url} => ${dest}`);
+          setTimeout(() => {
+            succeed(dest);
+          }, 100);
         };
         if (extract === "untar") {
           const tar = require_index_min3();
           let entries = 0;
           let extractedSize = 0;
-          let rejected = false;
-          let extraction;
-          const rejectEntry = (error) => {
-            if (!rejected) {
-              rejected = true;
-              extraction.abort(error);
-            }
-            return false;
-          };
-          extraction = tar.x({
+          void tar.extract({
+            // tar can stop at the end marker before the HTTP response ends.
+            input: res.iterator({ destroyOnReturn: false }),
             strip: options3.strip ?? 1,
-            C: dest,
+            cwd: dest,
             preservePaths: false,
             filter: (_entryPath, entry) => {
               entries++;
               extractedSize += entry.size ?? 0;
               if (entry.type === "SymbolicLink" || entry.type === "Link") {
-                return rejectEntry(new Error("Tar archive links are not supported"));
+                throw new Error("Tar archive links are not supported");
               }
               if (entries > (options3.maxArchiveEntries ?? DEFAULT_MAX_ARCHIVE_ENTRIES) || extractedSize > (options3.maxExtractSize ?? DEFAULT_MAX_EXTRACT_SIZE)) {
-                return rejectEntry(new Error("Tar archive exceeds extraction limits"));
+                throw new Error("Tar archive exceeds extraction limits");
               }
               return true;
             }
+          }).then(() => {
+            if (res.readableEnded) return finish();
+            res.once("end", finish);
+            res.resume();
+          }).catch((error) => {
+            res.destroy();
+            fail(error);
           });
-          stream = extraction;
-          attachStreamHandlers();
-          res.pipe(stream);
           return;
-        } else if (extract === "unzip") {
+        }
+        let stream;
+        if (extract === "unzip") {
           stream = extractZip(res, dest, options3);
         } else {
           dest = path.join(dest, `${crypto2.randomUUID()}${extname}`);
           stream = res.pipe(fs.createWriteStream(dest));
         }
-        attachStreamHandlers();
+        stream.on("finish", finish);
+        stream.on("error", fail);
       } else {
         res.resume();
         fail(new Error(`Invalid response from ${url}: ${res.statusCode}`));
@@ -147898,7 +147569,7 @@ var init_workspace3 = __esm({
       }
       async showInfo() {
         let lines = [];
-        let version2 = workspace_default.version + (true ? "-075d4fc 2026-11-30 20:33:23 +0800" : "");
+        let version2 = workspace_default.version + (true ? "-2f73f50 2026-12-02 19:00:50 +0800" : "");
         lines.push("## versions");
         lines.push("");
         let out = await this.nvim.call("execute", ["version"]);
