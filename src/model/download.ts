@@ -2,7 +2,6 @@
 import { EventEmitter } from 'events'
 import http, { IncomingHttpHeaders, IncomingMessage } from 'http'
 import { pipeline } from 'stream/promises'
-import type { Writable } from 'stream'
 import { getFileNameLowLevel, open } from 'yauzl'
 import type { Entry, ZipFile } from 'yauzl'
 import { createLogger } from '../logger'
@@ -303,68 +302,59 @@ export default function download(urlInput: string | URL, options: DownloadOption
           timer = undefined
           logger.info('Download completed:', url)
         })
-        let stream: any
-        const attachStreamHandlers = (): void => {
-          stream.on('finish', () => {
-            if (hash) {
-              if (hash.digest('hex') !== etag) {
-                fail(new Error(`Etag check failed by ${etagAlgorithm}, content not match.`))
-                return
-              }
+        const finish = (): void => {
+          if (hash) {
+            if (hash.digest('hex') !== etag) {
+              fail(new Error(`Etag check failed by ${etagAlgorithm}, content not match.`))
+              return
             }
-            logger.info(`Downloaded ${url} => ${dest}`)
-            setTimeout(() => {
-              succeed(dest)
-            }, 100)
-          })
-          stream.on('error', fail)
+          }
+          logger.info(`Downloaded ${url} => ${dest}`)
+          setTimeout(() => {
+            succeed(dest)
+          }, 100)
         }
         if (extract === 'untar') {
-          const tar = require('tar')
+          const tar: typeof import('tar') = require('tar')
           let entries = 0
           let extractedSize = 0
-          let rejected = false
-          let extraction: Writable & { abort(error: Error): void }
-          const rejectEntry = (error: Error): false => {
-            if (!rejected) {
-              rejected = true
-              // tar's parser abort path destroys its underlying streams and
-              // emits `error`; unlike throwing from filter, it is caught by
-              // the handler installed below.
-              extraction.abort(error)
-            }
-            return false
-          }
-          extraction = tar.x({
+          void tar.extract({
+            // tar can stop at the end marker before the HTTP response ends.
+            input: res.iterator({ destroyOnReturn: false }),
             strip: options.strip ?? 1,
-            C: dest,
+            cwd: dest,
             preservePaths: false,
-            filter: (_entryPath: string, entry: { size?: number, type?: string }) => {
+            filter: (_entryPath, entry) => {
               entries++
               extractedSize += entry.size ?? 0
               if (entry.type === 'SymbolicLink' || entry.type === 'Link') {
-                return rejectEntry(new Error('Tar archive links are not supported'))
+                throw new Error('Tar archive links are not supported')
               }
               if (entries > (options.maxArchiveEntries ?? DEFAULT_MAX_ARCHIVE_ENTRIES)
                 || extractedSize > (options.maxExtractSize ?? DEFAULT_MAX_EXTRACT_SIZE)) {
-                return rejectEntry(new Error('Tar archive exceeds extraction limits'))
+                throw new Error('Tar archive exceeds extraction limits')
               }
               return true
             }
+          }).then(() => {
+            if (res.readableEnded) return finish()
+            res.once('end', finish)
+            res.resume()
+          }).catch(error => {
+            res.destroy()
+            fail(error)
           })
-          stream = extraction
-          // Attach the rejection handler before piping. The tar parser invokes
-          // filter synchronously while consuming a response data event.
-          attachStreamHandlers()
-          res.pipe(stream)
           return
-        } else if (extract === 'unzip') {
+        }
+        let stream
+        if (extract === 'unzip') {
           stream = extractZip(res, dest, options)
         } else {
           dest = path.join(dest, `${crypto.randomUUID()}${extname}`)
           stream = res.pipe(fs.createWriteStream(dest))
         }
-        attachStreamHandlers()
+        stream.on('finish', finish)
+        stream.on('error', fail)
       } else {
         res.resume()
         fail(new Error(`Invalid response from ${url}: ${res.statusCode}`))

@@ -1,5 +1,6 @@
 import workspace from '../../workspace'
 import * as shared from '../sharedUtil'
+import { createHash } from 'crypto'
 import fs from 'fs'
 import http, { Server } from 'http'
 import net from 'net'
@@ -8,6 +9,7 @@ import path from 'path'
 import semver from 'semver'
 import { URL } from 'url'
 import { promisify } from 'util'
+import { gunzipSync } from 'zlib'
 import { CancellationTokenSource } from 'vscode-languageserver-protocol'
 import download, { getEtag, getExtname } from '../../model/download'
 import fetch, { getAgent, getDataType, getRequestModule, getSystemProxyURI, getText, request, resolveRequestOptions, toPort, toURL } from '../../model/fetch'
@@ -132,6 +134,14 @@ async function createServer(): Promise<number> {
         res.writeHead(200)
         let stream = fs.createReadStream(zipfile)
         stream.pipe(res)
+      }
+      if (req.url === '/padded-tar') {
+        const archive = gunzipSync(fs.readFileSync(path.resolve(import.meta.dirname, '../test.tar.gz')))
+        const padding = Buffer.alloc(512)
+        const etag = createHash('sha256').update(archive).update(padding).digest('hex')
+        res.setHeader('ETag', `"${etag}"`)
+        res.write(archive)
+        setTimeout(() => res.end(padding), 150)
       }
       if (req.url === '/tgz') {
         res.setHeader('Content-Disposition', 'attachment; filename="file.tgz"')
@@ -653,6 +663,16 @@ describe('download', () => {
     opts.strip = undefined
     res = await download(url, opts)
     assert.notStrictEqual(res, undefined)
+  })
+
+  it('should verify the entire tar response including trailing padding', async () => {
+    await download(`http://127.0.0.1:${port}/padded-tar`, {
+      dest: tempdir,
+      extract: 'untar',
+      strip: 0,
+      etagAlgorithm: 'sha256'
+    })
+    assert.ok(fs.existsSync(path.join(tempdir, 'test.js')))
   })
 
   it('should reject tgz extraction limits without an uncaught exception', async () => {
