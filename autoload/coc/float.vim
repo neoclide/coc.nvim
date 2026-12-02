@@ -221,6 +221,9 @@ function! coc#float#create_float_win(winid, bufnr, config) abort
       return [a:winid, bufnr]
     endif
   endif
+  if get(a:config, 'reuseOnly', 0)
+    return []
+  endif
   let winid = 0
   if s:is_vim
     let [line, col] = s:popup_position(a:config)
@@ -639,6 +642,21 @@ function! coc#float#close(winid, ...) abort
     call s:close_win(a:winid, noautocmd)
   endif
   return 1
+endfunction
+
+" Report whether this call closed a visible float.
+function! coc#float#close_visible(winid) abort
+  if !coc#float#valid(a:winid)
+    return 0
+  endif
+  if s:is_vim
+    let visible = get(popup_getpos(a:winid), 'visible', 0)
+  else
+    let visible = nvim_win_get_tabpage(a:winid) == nvim_get_current_tabpage()
+          \ && !get(nvim_win_get_config(a:winid), 'hide', 0)
+  endif
+  call coc#float#close(a:winid)
+  return visible
 endfunction
 
 " Get visible float windows
