@@ -5294,13 +5294,15 @@ var require_commonjs4 = __commonJS({
       return wpe ? n2 + 12 : n2;
     };
     var copyOptions2 = (o2) => {
-      const copy = {};
+      const copy = /* @__PURE__ */ Object.create(null);
       for (const k in o2)
         copy[k] = o2[k];
       return copy;
     };
+    var noOptions2 = {};
     var cachedMinimatch2 = (pattern, options3) => {
-      const key = options3 ? optionsKey2(options3) : 0;
+      options3 ||= noOptions2;
+      const key = optionsKey2(options3);
       let mm = cache2.get(key)?.get(pattern);
       if (mm)
         return mm;
@@ -98537,7 +98539,7 @@ var init_unescape = __esm({
 });
 
 // node_modules/minimatch/dist/esm/index.js
-var DEFAULT_BRACE_EXPAND_MAX, DEFAULT_GLOB_STAR_RECURSION_MAX, AWE_KEY, minimatch2, cache, oldCache, cacheSize, cacheTotalWeight, cacheMax, cacheMaxWeight, cacheMaxEntryWeight, cacheWeight, tri, booleanWeights, optionsKey, copyOptions, cachedMinimatch, defaultPlatform, path2, sep, GLOBSTAR, filter, ext, defaults, braceExpand, RANGE_MIN, rangeRe, inRepeatOrNegExt, match, globMagic, classEnd, literal, MAX_EXTGLOBS, extglobCount, assertValidExtglobs, extSafe, lastSplit, lastChecked, portionMatch, endIndex, isDots, isDrive, isLongUNC, uncHost, walkable, dotPortion, isSep, nextSep, lastSep, PENDING, Minimatch;
+var DEFAULT_BRACE_EXPAND_MAX, DEFAULT_GLOB_STAR_RECURSION_MAX, AWE_KEY, minimatch2, cache, oldCache, cacheSize, cacheTotalWeight, cacheMax, cacheMaxWeight, cacheMaxEntryWeight, cacheWeight, tri, booleanWeights, optionsKey, copyOptions, noOptions, cachedMinimatch, defaultPlatform, path2, sep, GLOBSTAR, filter, ext, defaults, braceExpand, RANGE_MIN, rangeRe, inRepeatOrNegExt, match, globMagic, classEnd, literal, MAX_EXTGLOBS, extglobCount, assertValidExtglobs, extSafe, lastSplit, lastChecked, portionMatch, endIndex, isDots, isDrive, isLongUNC, uncHost, walkable, dotPortion, isSep, nextSep, lastSep, PENDING, Minimatch;
 var init_esm5 = __esm({
   "node_modules/minimatch/dist/esm/index.js"() {
     init_esm3();
@@ -98646,13 +98648,15 @@ var init_esm5 = __esm({
       return wpe ? n2 + 12 : n2;
     };
     copyOptions = (o2) => {
-      const copy = {};
+      const copy = /* @__PURE__ */ Object.create(null);
       for (const k in o2)
         copy[k] = o2[k];
       return copy;
     };
+    noOptions = {};
     cachedMinimatch = (pattern, options3) => {
-      const key = options3 ? optionsKey(options3) : 0;
+      options3 ||= noOptions;
+      const key = optionsKey(options3);
       let mm = cache.get(key)?.get(pattern);
       if (mm)
         return mm;
@@ -147569,7 +147573,7 @@ var init_workspace3 = __esm({
       }
       async showInfo() {
         let lines = [];
-        let version2 = workspace_default.version + (true ? "-2f73f50 2026-12-02 19:00:50 +0800" : "");
+        let version2 = workspace_default.version + (true ? "-63fd360 2026-12-07 09:42:51 +0800" : "");
         lines.push("## versions");
         lines.push("");
         let out = await this.nvim.call("execute", ["version"]);
