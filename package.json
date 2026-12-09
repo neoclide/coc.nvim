@@ -71,7 +71,7 @@
     "marked": "^10.0.0",
     "minimatch": "^11.0.12",
     "semver": "^7.8.6",
-    "tar": "^8.0.2",
+    "tar": "^8.1.5",
     "tslib": "^2.9.1",
     "unidecode": "^1.1.0",
     "vscode-languageserver-protocol": "^3.18.7",
