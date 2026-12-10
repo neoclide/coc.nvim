@@ -119,7 +119,9 @@ function! coc#dialog#_create_prompt_vim(title, default, opts) abort
         \ 'tty_type': 'conpty',
         \ 'term_highlight': 'CocPopupTerminal'
         \ }
-  let bufnr = term_start([node, s:root . '/bin/prompt.js', a:default, empty(placeHolder) ? '' : placeHolder], opt)
+  let border = get(a:opts, 'border', [1, 1, 1, 1])
+  let has_lr_border = type(border) == v:t_list && len(border) == 4 && border[1] && border[3]
+  let bufnr = term_start([node, s:root . '/bin/prompt.js', a:default, empty(placeHolder) ? '' : placeHolder, has_lr_border ? 'border' : ''], opt)
   call term_setapi(bufnr, 'Coc')
   call setbufvar(bufnr, 'current', type(a:default) == v:t_string ? a:default : '')
   let res = s:create_prompt_win(bufnr, a:title, a:default, a:opts)
@@ -128,6 +130,17 @@ function! coc#dialog#_create_prompt_vim(title, default, opts) abort
   endif
   let winid = res[0]
   call setwinvar(winid, 'prompt', 1)
+  call setbufvar(bufnr, 'prompt_winid', winid)
+  if has_lr_border
+    let base_chars = copy(get(popup_getoptions(winid), 'borderchars', ['─', '│', '─', '│', '╭', '╮', '╯', '╰']))
+    if len(base_chars) >= 4
+      call setbufvar(bufnr, 'prompt_borderchars', base_chars)
+      let pending_scroll = getbufvar(bufnr, 'prompt_scroll', '')
+      if !empty(pending_scroll)
+        call CocPopupCallback(bufnr, ['scroll', pending_scroll])
+      endif
+    endif
+  endif
   " call win_gotoid(winid)
   call coc#util#do_autocmd('CocOpenFloatPrompt')
   let pos = popup_getpos(winid)

@@ -1515,6 +1515,40 @@ describe('Popup', () => {
     await nvim.input('<cr>')
     assert.strictEqual(await p, 'entry-one')
   })
+
+  it('updates popup border scroll indicators when input overflows', { skip: process.platform === 'win32' }, async t => {
+    let input = await getCurrentPlugin().window.createInputBox('title', '', { minWidth: 12, maxWidth: 12, placeHolder: 'ph' })
+    disposables.push(input)
+    let winid = input.winid!
+    let text = '0123456789abcdefghij'
+    let getBorders = async () => {
+      let chars = await nvim.eval(`get(popup_getoptions(${winid}), 'borderchars', [])`) as string[]
+      return chars.length >= 4 ? `${chars[3]}|${chars[1]}` : ''
+    }
+    // wait until the prompt terminal is ready (placeholder rendered)
+    await shared.waitValue(async () => {
+      let line = await nvim.call('term_getline', [input.bufnr, 1]) as string
+      return line.includes('ph')
+    }, true)
+    assert.strictEqual(await getBorders(), '│|│')
+
+    await nvim.input(text)
+    await shared.waitValue(() => input.value, text)
+    await shared.waitValue(getBorders, '‹|│')
+
+    await nvim.input('<C-a>')
+    await shared.waitValue(getBorders, '│|›')
+
+    for (let i = 0; i < 12; i++) {
+      await nvim.input('<Right>')
+    }
+    await shared.waitValue(getBorders, '‹|›')
+
+    input.value = 'short'
+    await shared.waitValue(() => input.value, 'short')
+    await shared.waitValue(getBorders, '│|│')
+    input.dispose()
+  })
 })
 
 describe('Tabpage API', () => {
