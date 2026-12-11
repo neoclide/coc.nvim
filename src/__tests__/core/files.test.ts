@@ -1491,7 +1491,8 @@ describe('getOriginalLine', () => {
         assert.strictEqual(fs.readFileSync(target, 'utf8'), 'existing')
         assert.strictEqual(did, 0)
         if (doc) {
-          assert.strictEqual(await nvim.call('bufname', [doc.bufnr]), source)
+          let bufname = await nvim.call('bufname', [doc.bufnr]) as string
+          assert.strictEqual(path.normalize(bufname), path.normalize(source))
           assert.strictEqual((await doc.buffer.lines)[0], 'source')
         }
       }

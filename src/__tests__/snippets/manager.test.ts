@@ -1,7 +1,6 @@
 import { getCurrentPlugin } from '../../attach'
 import * as shared from '../sharedUtil'
 import { Neovim } from '@chemzqm/neovim'
-import path from 'path'
 import { CompletionItem, Disposable, InsertTextFormat, InsertTextMode, Position, Range, TextEdit } from 'vscode-languageserver-protocol'
 import commandManager from '../../commands'
 import events from '../../events'
@@ -21,9 +20,8 @@ let doc: Document
 let disposables: Disposable[] = []
 before(async () => {
   nvim = workspace.nvim
-  let pyfile = path.join(import.meta.dirname, '../ultisnips.py')
-  await nvim.command(`execute 'pyxfile '.fnameescape('${pyfile}')`)
-})
+  await nvim.callAsync('LoadTestSnippetPython')
+}, { timeout: 15_000 })
 
 afterEach(async () => {
   disposeAll(disposables)

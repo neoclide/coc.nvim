@@ -18,9 +18,8 @@ import workspace from '../../workspace'
 let nvim: Neovim
 before(async () => {
   nvim = workspace.nvim
-  let pyfile = path.join(import.meta.dirname, '../ultisnips.py')
-  await nvim.command(`execute 'pyxfile '.fnameescape('${pyfile}')`)
-})
+  await nvim.callAsync('LoadTestSnippetPython')
+}, { timeout: 15_000 })
 
 async function createSnippet(snippet: string | TextmateSnippet, opts?: UltiSnippetOption, range = Range.create(0, 0, 0, 0), line = '') {
   let resolver = new SnippetVariableResolver(nvim, workspace.workspaceFolderControl)

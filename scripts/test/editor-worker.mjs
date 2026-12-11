@@ -186,6 +186,7 @@ function createEditorSession(signal) {
       cwd: nvimCwd,
       env: {COC_NVIM_REMOTE_ADDRESS: address, ...process.env},
     })
+    proc.stdout.resume()
     proc.on('error', error => console.error(error))
     proc.on('exit', (code, signal) => {
       if (!stopped) {
