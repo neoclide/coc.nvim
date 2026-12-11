@@ -1861,7 +1861,8 @@ SIGNATURE
 
 "signature.enable"					*coc-config-signature-enable*
 
-	Show signature help when a trigger character is typed.
+	Automatically open signature help when a trigger character is typed.
+	Trigger characters still update an open signature float when disabled.
 
 	Scope: `language-overridable`, default: `true`
 

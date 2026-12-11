@@ -128,6 +128,8 @@ export interface FloatConfig {
 export interface FloatOptions extends FloatConfig {
   title?: string
   offsetX?: number
+  /** @internal Update this window without creating another. */
+  reuseWindow?: number
 }
 
 export interface HighlightItemOption {
