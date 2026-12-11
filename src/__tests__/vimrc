@@ -22,6 +22,12 @@ execute 'set runtimepath+='.s:root
 
 call coc#add_command('config', 'let g:coc_config_init = 1')
 
+" Python provider startup on Windows can exceed the test RPC request timeout.
+function! LoadTestSnippetPython(callback) abort
+  execute 'pyxfile ' . fnameescape(s:dir . '/ultisnips.py')
+  call a:callback(v:null)
+endfunction
+
 " Float window id on current tab.
 function! GetFloatWin() abort
   if has('nvim')
