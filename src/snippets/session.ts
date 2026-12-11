@@ -75,15 +75,17 @@ export class SnippetSession {
     if (edits.length === 1) return await this.start(toSnippetString(edits[0].snippet), edits[0].range, false)
     const textDocument = this.document.textDocument
     const textEdits = filterSortEdits(textDocument, edits.map(e => TextEdit.replace(e.range, toSnippetString(e.snippet))))
-    const editableFinals = this.getEditableFinals(textEdits.map(o => o.newText))
-    if (editableFinals.size === 0) return await this.insertNestedSnippetEdits(textEdits)
+    const snippets = textEdits.map(o => new SnippetParser().parse(o.newText))
+    const editableFinals = this.getEditableFinals(snippets)
+    if (editableFinals.size === 0 && !this.hasTrailingFinal(snippets)) {
+      return await this.insertNestedSnippetEdits(textEdits)
+    }
     const len = textEdits.length
     // Merge all edits into a single snippet so placeholders share one
     // session. Each edit keeps its local tabstop namespace, except repeated
     // editable final tabstops used by assists like rust-analyzer "Add Label",
     // which intentionally mirror across edits.
     let combined = ''
-    const snippets = textEdits.map(o => new SnippetParser().parse(o.newText))
     let nextIndex = 1
     for (const snippet of snippets) {
       const localIndexes = new Set<number>()
@@ -139,11 +141,19 @@ export class SnippetSession {
     return placeholder.toTextmateString()
   }
 
-  private getEditableFinals(snippets: string[]): Set<string> {
+  private hasTrailingFinal(snippets: TextmateSnippet[]): boolean {
+    const last = snippets.at(-1)
+    if (!last || !last.placeholders.some(p => p.index > 0) || last.placeholders.filter(p => p.index === 0).length !== 1) return false
+    const earlier = snippets.slice(0, -1).flatMap(snippet => snippet.placeholders)
+    // Keep an explicit final stop on the last edit without visiting the
+    // implicit stops added by nesting the earlier edits.
+    return earlier.some(p => p.index > 0) && earlier.every(p => p.index !== 0)
+  }
+
+  private getEditableFinals(snippets: TextmateSnippet[]): Set<string> {
     const counts = new Map<string, number>()
-    for (const text of snippets) {
+    for (const snippet of snippets) {
       const keys = new Set<string>()
-      const snippet = new SnippetParser().parse(text)
       snippet.walk(m => {
         if (m instanceof Placeholder && m.index === 0 && m.children.length > 0) {
           keys.add(this.getEditableFinalKey(m))

@@ -270,6 +270,31 @@ describe('SnippetSession', () => {
       assert.deepStrictEqual(lines, ['foo(first)', '', 'bar(two)'])
     })
 
+    for (let withDelete of [false, true]) {
+      it(`should visit only the declared tabstops across edits (delete: ${withDelete}, #5815)`, async () => {
+        let session = await createSession()
+        let doc = session.document
+        await doc.applyEdits([TextEdit.insert(Position.create(0, 0), (withDelete ? 'old: ' : '') + 'aaa $ bbb;')])
+        let offset = withDelete ? 5 : 0
+        let edits: SnippetEdit[] = [
+          { range: Range.create(0, offset, 0, offset + 3), snippet: 'Some(${1:_})' },
+          { range: Range.create(0, offset + 6, 0, offset + 9), snippet: '${2:todo!()}' },
+          { range: Range.create(0, offset + 10, 0, offset + 10), snippet: '\nNone => ${3:todo!()},$0' },
+        ]
+        if (withDelete) edits.unshift({ range: Range.create(0, 0, 0, offset), snippet: '' })
+        assert.strictEqual(await session.insertSnippetEdits(edits), true)
+        assert.deepStrictEqual(await doc.buffer.lines, ['Some(_) $ todo!();', 'None => todo!(),'])
+        assert.deepStrictEqual(session.placeholder!.range, Range.create(0, 5, 0, 6))
+        await session.nextPlaceholder()
+        assert.deepStrictEqual(session.placeholder!.range, Range.create(0, 10, 0, 17))
+        await session.nextPlaceholder()
+        assert.deepStrictEqual(session.placeholder!.range, Range.create(1, 8, 1, 15))
+        await session.nextPlaceholder()
+        assert.strictEqual(session.isActive, false)
+        assert.deepStrictEqual(await window.getCursorPosition(), Position.create(1, 16))
+      })
+    }
+
     it('should mirror same-index placeholders across multiple snippet edits (#5485)', async t => {
       let session = await createSession()
       let doc = session.document
