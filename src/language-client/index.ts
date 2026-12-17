@@ -71,7 +71,8 @@ export interface ExecutableOptions {
   cwd?: string
   env?: any
   detached?: boolean
-  shell?: boolean
+  // Settings also accept a path. The extension declaration stays boolean.
+  shell?: boolean | string
 }
 
 export interface Executable {
@@ -450,7 +451,7 @@ export class LanguageClient extends BaseLanguageClient {
         } else if (transport === TransportKind.ipc) {
           throw new Error(`Transport kind ipc is not supported for command executable`)
         }
-        let options = Object.assign({ shell: process.platform === 'win32' }, command.options) as SpawnOptions
+        const options: SpawnOptions = { ...command.options }
         options.env = getEnvironment(options.env, false)
         options.cwd = options.cwd ?? serverWorkingDir
         options.windowsHide = true
@@ -463,7 +464,7 @@ export class LanguageClient extends BaseLanguageClient {
         }
         let cmd = workspace.expand(json.command)
         if (transport === undefined || transport === TransportKind.stdio) {
-          const serverProcess = child_process.spawn(cmd, args, options)
+          const serverProcess = spawnServer(cmd, args, options)
           if (!serverProcess || !serverProcess.pid) {
             return handleChildProcessStartError(serverProcess, `Launching server using command ${cmd} failed.`)
           }
@@ -477,7 +478,7 @@ export class LanguageClient extends BaseLanguageClient {
             promise = createClientSocketTransport(transport.port)
           }
           return promise.then(transport => {
-            const serverProcess = child_process.spawn(cmd, args, options)
+            const serverProcess = spawnServer(cmd, args, options)
             if (!serverProcess || !serverProcess.pid) {
               transport.dispose()
               return handleChildProcessStartError(serverProcess, `Launching server using command ${cmd} failed.`)
@@ -582,6 +583,36 @@ export function getServerWorkingDir(options?: { cwd?: string }): Promise<string 
       s(!err && stats.isDirectory() ? cwd : undefined)
     })
   })
+}
+
+function quoteCmdArg(arg: string): string {
+  if (arg.includes('"') || (arg && !/\s/.test(arg))) return arg
+  // A trailing backslash would escape the closing quote.
+  const trailing = arg.match(/\\+$/)?.[0] ?? ''
+  return `"${arg}${trailing}"`
+}
+
+function quoteShArg(arg: string): string {
+  if (/\$[({]|`/.test(arg)) return arg
+  // Ignore quotes and sh escapes when looking for spaces or Windows separators.
+  const bare = arg.replace(/\\[\\\s'"()]|'[^']*'|"(?:\\.|[^"\\])*"/g, '')
+  const windowsPath = bare.includes('\\') && (process.platform === 'win32' || /\b[a-z]:|[a-z]:\\/i.test(bare))
+  if (arg && !windowsPath && !/[\s'"()]/.test(bare)) return arg
+  return "'" + arg.replaceAll("'", "'\\''") + "'"
+}
+
+function spawnServer(command: string, args: string[], options: SpawnOptions): ChildProcess {
+  const windows = process.platform === 'win32'
+  // Bare names can resolve to .cmd or .bat scripts on PATH.
+  if (windows) options.shell ??= !/\.(exe|com)$/i.test(command)
+  const { shell } = options
+  if (!shell || (!windows && shell === true)) return child_process.spawn(command, args, options)
+
+  // Node joins shell arguments with spaces without quoting them.
+  const cmd = windows && (shell === true || /(^|[\\/])cmd(\.exe)?$/i.test(shell))
+  if (cmd && typeof shell === 'string') options.shell = shell.replaceAll('/', '\\')
+  const line = [command, ...args].map(cmd ? quoteCmdArg : quoteShArg).join(' ')
+  return child_process.spawn(line, [], options)
 }
 
 /**

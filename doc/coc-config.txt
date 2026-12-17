@@ -717,11 +717,17 @@ Language server started with a command: ~
 	- "command": Executable program name in $PATH, or the absolute path of
 	  the executable used to start the language server.
 
-	- "args": Command line arguments of the command.
+	- "args": Pass each argument as a separate string. For direct launches,
+	  omit surrounding quotes on paths with spaces.
 
 	- "detached": Detach the language server when true.
 
-	- "shell": Use a shell for the server process. Default: `false`.
+	- "shell": Set to `true` for the default shell, `false` to run directly,
+	  or the path to a shell executable, e.g. `"/bin/bash"` or
+	  `"C:/Windows/System32/cmd.exe"`. Supply the path without flags.
+	  Custom shells other than Windows cmd.exe must accept `-c`.
+	  If omitted, Windows uses a shell unless the command ends in .exe
+	  or .com. Other platforms run the command directly by default.
 
 Language server started with a Node module: ~
 

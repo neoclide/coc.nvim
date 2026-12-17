@@ -91,9 +91,43 @@ describe('services', () => {
       assert.strictEqual(stateString(null as any), 'unknown')
     })
 
-    it('should getSpawnOptions', async t => {
-      assert.notStrictEqual(getSpawnOptions(toConfig({ cwd: process.cwd() })), undefined)
-      assert.notStrictEqual(getSpawnOptions(toConfig({ cwd: process.cwd(), detached: true, shell: true, env: {} })), undefined)
+    it('should preserve the shell setting in getSpawnOptions', () => {
+      assert.strictEqual(getSpawnOptions(toConfig({})).shell, undefined)
+      assert.strictEqual(getSpawnOptions(toConfig({ shell: '' })).shell, undefined)
+      assert.strictEqual(getSpawnOptions(toConfig({ shell: false })).shell, false)
+      assert.strictEqual(getSpawnOptions(toConfig({ shell: true })).shell, true)
+      const shell = 'C:\\My Tools\\cmd.exe'
+      assert.strictEqual(getSpawnOptions(toConfig({ shell })).shell, shell)
+      assert.strictEqual(getSpawnOptions(toConfig({ shell: '~/bin/sh' })).shell, os.homedir() + '/bin/sh')
+      assert.strictEqual(getSpawnOptions(toConfig({ shell: '${workspaceFolder}/bin/sh' })).shell, workspace.root + '/bin/sh')
+    })
+
+    it('should launch the configured shell from a path with spaces', async t => {
+      if (process.platform === 'win32') return t.skip('requires /bin/sh')
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'coc shell '))
+      t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+      const shell = path.join(dir, 'custom sh')
+      fs.writeFileSync(shell, '#!/bin/sh\nexec /bin/sh -c "$2 --custom-shell"\n', { mode: 0o755 })
+      const [options, executable] = getLanguageServerOptions('test', 'Test', toConfig({
+        command: process.execPath, shell,
+        cwd: path.join(import.meta.dirname, '../client/server'),
+        env: { COC_TEST_SERVER: 'eventServer.js' },
+        args: [
+          '${COC_TEST_SERVER:?Set COC_TEST_SERVER}', '--stdio', 'a b', '', "O'Neil Foo",
+          "--config='/My Project/file'", '--log=/My\\ Project/log', 'C:\\Tools\\server.js',
+          '--header=X:\\(debug\\)', '--header=X:\\"My\\ Project\\"'
+        ]
+      }))
+      const client = new LanguageClient('test', 'Test', executable, options)
+      try {
+        await client.start()
+        assert.deepStrictEqual(await client.sendRequest('argv'), [
+          '--stdio', 'a b', '', "O'Neil Foo", '--config=/My Project/file', '--log=/My Project/log',
+          'C:\\Tools\\server.js', '--header=X:(debug)', '--header=X:"My Project"', '--custom-shell'
+        ])
+      } finally {
+        await client.dispose()
+      }
     })
 
     it('should getForkOptions', async t => {

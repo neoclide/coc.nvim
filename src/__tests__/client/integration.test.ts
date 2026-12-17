@@ -12,6 +12,7 @@ import * as lsclient from '../../language-client'
 import { CloseAction, ErrorAction } from '../../language-client'
 import { FeatureState, LSPCancellationError, StaticFeature } from '../../language-client/features'
 import { DefaultErrorHandler, ErrorHandlerResult, InitializationFailedHandler } from '../../language-client/utils/errorHandler'
+import { getSpawnOptions } from '../../services'
 import { disposeAll } from '../../util'
 import { CancellationError } from '../../util/errors'
 import * as extension from '../../util/extensionRegistry'
@@ -668,6 +669,70 @@ describe('Client integration', () => {
       }
       await testLanguageServer(option, {})
     }, /ENOENT/)
+  })
+
+  it('should choose the Windows shell after expanding the server command', async t => {
+    t.mock.property(process, 'platform', 'win32')
+    const exe = 'C:/My Tools/server.EXE'
+    t.mock.method(workspace, 'expand', (s: string) => s === '${server}' ? exe : s)
+    const stop = new Error('captured spawn')
+    const spawn = t.mock.method(cp, 'spawn', () => { throw stop })
+    async function launch(command: string, args: string[], shell?: boolean | string) {
+      const options = getSpawnOptions({ shell, filetypes: [] })
+      const client = new lsclient.LanguageClient('css', 'Test', { command, args, options }, {})
+      try {
+        await assert.rejects(client['createMessageTransports']('utf8'), stop)
+        const [file, argv, opts] = spawn.mock.calls.at(-1).arguments
+        return [file, argv, opts.shell]
+      } finally {
+        await client.dispose()
+      }
+    }
+
+    const args = ['a b', '', '-DNAME="Test"']
+    assert.deepStrictEqual(await launch('${server}', args), [exe, args, false])
+    assert.deepStrictEqual(await launch('server.com', args), ['server.com', args, false])
+    assert.deepStrictEqual(await launch('node', args, false), ['node', args, false])
+    assert.deepStrictEqual(await launch(exe, [], true), ['"' + exe + '"', [], true])
+    assert.deepStrictEqual(await launch('node', ['C:/My Tools/server.js']), ['node "C:/My Tools/server.js"', [], true])
+    assert.deepStrictEqual(await launch('C:/My Tools/server.bat', ['C:\\A B\\', '']), [
+      '"C:/My Tools/server.bat" "C:\\A B\\\\" ""', [], true
+    ])
+    assert.deepStrictEqual(await launch('s.cmd', ['--config="a b"'], 'C:/Tools/cmd.exe'), [
+      's.cmd --config="a b"', [], 'C:\\Tools\\cmd.exe'
+    ])
+  })
+
+  it('should preserve spaces in the executable path and server arguments', async t => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'coc server '))
+    const bin = path.join(dir, 'bin')
+    const server = path.join(import.meta.dirname, 'server/eventServer.js')
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+    fs.symlinkSync(path.dirname(process.execPath), bin, 'junction')
+    const command = path.join(bin, path.basename(process.execPath))
+    const args = ['a b', '--config=C:/A B/file', '', '-DNAME="Test"']
+    const client = await testLanguageServer({ command, args: [server, ...args], transport: lsclient.TransportKind.stdio })
+    try {
+      assert.deepStrictEqual(await client.sendRequest('argv'), [...args, '--stdio'])
+    } finally {
+      await client.dispose()
+    }
+  })
+
+  it('should preserve arguments passed through a Windows batch server', async t => {
+    if (process.platform !== 'win32') return t.skip('requires cmd.exe')
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'coc server '))
+    const command = path.join(dir, 'server.cmd')
+    const server = path.join(import.meta.dirname, 'server/eventServer.js')
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+    fs.writeFileSync(command, `@"${process.execPath}" %*\r\n`)
+    const args = ['C:\\A B\\', '', '--config=C:/A B/config.json']
+    const client = await testLanguageServer({ command, args: [server, ...args], transport: lsclient.TransportKind.stdio })
+    try {
+      assert.deepStrictEqual(await client.sendRequest('argv'), [...args, '--stdio'])
+    } finally {
+      await client.dispose()
+    }
   })
 
   it('should initialize as command', async t => {

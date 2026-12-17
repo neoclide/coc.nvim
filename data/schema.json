@@ -487,8 +487,7 @@
             "boolean",
             "string"
           ],
-          "default": false,
-          "description": "If true, runs the command inside a shell; always true on Windows."
+          "description": "Set true to use the default shell, false to run directly, or specify a shell executable path. If omitted, Windows uses a shell unless the command ends in .exe or .com. Other platforms run the command directly."
         },
         "enable": {
           "$ref": "#/definitions/languageserver.enable"
