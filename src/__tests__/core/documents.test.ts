@@ -48,6 +48,17 @@ describe('BufferSync', () => {
 describe('documents', () => {
   afterEach(editorReset)
 
+  it('should settle all current document callers when the buffer query fails', async t => {
+    const query = t.mock.method(nvim, 'eval', async () => { throw new Error('query failed') })
+    const first = documents.document
+    const second = documents.document
+    assert.strictEqual(await first, undefined)
+    assert.strictEqual(query.mock.callCount(), 1)
+    query.mock.restore()
+    assert.ok(await documents.document)
+    assert.strictEqual(await second, undefined)
+  })
+
   it('should convert filetype', t => {
     const shouldConvert = (from: string, to: string): void => {
       assert.strictEqual(documents.convertFiletype(from), to)
