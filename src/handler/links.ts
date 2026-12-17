@@ -10,7 +10,6 @@ import { DidChangeTextDocumentParams, Documentation, FloatFactory, HighlightItem
 import { disposeAll, getConditionValue } from '../util'
 import { debounce } from '../util/node'
 import { isFalsyOrEmpty, toArray } from '../util/array'
-import { equals } from '../util/object'
 import { positionInRange } from '../util/position'
 import { CancellationTokenSource, Disposable } from '../util/protocol'
 import window from '../window'
@@ -49,7 +48,7 @@ export default class Links implements Disposable {
     languages.onDidLinksRefresh(selector => {
       for (let item of this.buffers.items) {
         if (workspace.match(selector, item.doc)) {
-          item.fetchLinks()
+          item.refresh()
         }
       }
     }, null, this.disposables)
@@ -80,25 +79,30 @@ export default class Links implements Disposable {
   public async getLinks(): Promise<ReadonlyArray<DocumentLink>> {
     let { doc } = await this.handler.getCurrentState()
     let buf = this.buffers.getItem(doc.bufnr)
+    if (!buf) return []
+    await doc.synchronize()
+    if (!doc.attached) return []
     await buf.getLinks()
-    return toArray(buf.links)
+    return buf.links
   }
 
   public async getCurrentLink(): Promise<DocumentLink | undefined> {
     let links = await this.getLinks()
     let pos = await window.getCursorPosition()
-    if (links && links.length) {
-      for (let link of links) {
-        if (positionInRange(pos, link.range) == 0) {
-          if (!link.target) {
-            let tokenSource = this.tokenSource = this.tokenSource || new CancellationTokenSource()
-            link = await languages.resolveDocumentLink(link, this.tokenSource.token)
-            this.tokenSource = undefined
-            if (!link.target || tokenSource.token.isCancellationRequested) continue
-          }
-          return link
-        }
+    for (let link of links) {
+      if (positionInRange(pos, link.range) !== 0) continue
+      const buf = this.getBuffer(workspace.bufnr)
+      if (buf?.links !== links) return
+      if (link.target) return link
+      const source = this.tokenSource ??= new CancellationTokenSource()
+      try {
+        link = await languages.resolveDocumentLink(link, source.token)
+        await buf.doc.synchronize()
+      } finally {
+        if (this.tokenSource === source) this.tokenSource = undefined
       }
+      if (source.token.isCancellationRequested || this.getBuffer(workspace.bufnr)?.links !== links) return
+      if (link.target) return link
     }
     let line = await this.nvim.call('getline', ['.']) as string
     let regex = /\w+?:\/\/[-a-zA-Z0-9@:%._\\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b[-a-zA-Z0-9@:%_\\+.~#?&//=]*/gi
@@ -148,9 +152,8 @@ class LinkBuffer implements SyncItem {
   private currentVersion = -1
   private tokenSource: CancellationTokenSource | undefined
   private _config: LinkConfig | undefined
-  public links: DocumentLink[] = []
+  private cachedLinks: DocumentLink[] = []
   public fetchLinks: (() => void) & { clear(): void }
-  // last highlight version
   constructor(public readonly doc: Document) {
     this.fetchLinks = debounce(() => {
       void this.getLinks()
@@ -168,6 +171,10 @@ class LinkBuffer implements SyncItem {
     return languages.hasProvider(ProviderName.DocumentLink, this.doc)
   }
 
+  public get links(): DocumentLink[] {
+    return this.currentVersion === this.doc.version && !this.doc.hasChanged ? this.cachedLinks : []
+  }
+
   public updateDocumentConfig(): void {
     let configuration = workspace.getConfiguration('links', this.doc)
     this._config = {
@@ -180,13 +187,18 @@ class LinkBuffer implements SyncItem {
     if (e.contentChanges.length == 0) {
       this.highlight()
     } else {
-      this.cancel()
-      this.fetchLinks()
+      this.refresh()
     }
   }
 
+  public refresh(): void {
+    this.cancel()
+    this.currentVersion = -1
+    this.fetchLinks()
+  }
+
   public highlight(): void {
-    if (!this.config.highlight || !this.links) return
+    if (!this.config.highlight) return
     let { links, doc } = this
     if (isFalsyOrEmpty(links)) {
       this.clearHighlight()
@@ -219,36 +231,32 @@ class LinkBuffer implements SyncItem {
     if (!this.hasProvider) {
       // Drop cached links once their provider is gone; resolving a link
       // against a disposed provider fails on the stale source id.
-      if (this.links.length > 0) {
-        this.links = []
+      this.cancel()
+      this.currentVersion = -1
+      if (this.cachedLinks.length > 0) {
+        this.cachedLinks = []
         this.clearHighlight()
       }
       return
     }
-    if (!this.config.enable || this.currentVersion === this.doc.version) return
-    this.currentVersion = this.doc.version
-
-    this.cancel()
-    let tokenSource = this.tokenSource = new CancellationTokenSource()
-    let token = tokenSource.token
-    let links = await languages.getDocumentLinks(this.doc.textDocument, token)
-    this.tokenSource = undefined
-    if (token.isCancellationRequested || sameLinks(toArray(this.links), toArray(links))) return
-    this.links = toArray(links)
-    this.highlight()
+    if (!this.config.enable || this.currentVersion === this.doc.version || this.tokenSource) return
+    this.fetchLinks.clear()
+    const document = this.doc.textDocument
+    const source = this.tokenSource = new CancellationTokenSource()
+    try {
+      const links = toArray(await languages.getDocumentLinks(document, source.token))
+      if (this.tokenSource !== source || document.version !== this.doc.version) return
+      this.cachedLinks = links
+      this.currentVersion = document.version
+      // Replacing a line can remove its highlights even when link ranges are unchanged.
+      this.highlight()
+    } finally {
+      if (this.tokenSource === source) this.tokenSource = undefined
+      source.dispose()
+    }
   }
 
   public dispose(): void {
     this.cancel()
   }
-}
-
-export function sameLinks(links: ReadonlyArray<DocumentLink>, other: ReadonlyArray<DocumentLink>): boolean {
-  if (links.length != other.length) return false
-  for (let i = 0; i < links.length; i++) {
-    if (!equals(links[i].range, other[i].range)) {
-      return false
-    }
-  }
-  return true
 }

@@ -7,7 +7,7 @@ import commands from '../../commands'
 import events from '../../events'
 import FoldHandler from '../../handler/fold'
 import Handler from '../../handler/index'
-import LinksHandler, { sameLinks } from '../../handler/links'
+import LinksHandler from '../../handler/links'
 import LinkedEditingHandler from '../../handler/linkedEditing'
 import Refactor from '../../handler/refactor'
 import Search, { getPathFromArgs } from '../../handler/refactor/search'
@@ -235,12 +235,6 @@ describe('Handler', () => {
 describe('Links', () => {
   afterEach(editorReset)
 
-  it('should check sameLinks', t => {
-    assert.strictEqual(sameLinks([], []), true)
-    assert.strictEqual(sameLinks([{ range: Range.create(0, 0, 0, 1) }], []), false)
-    assert.strictEqual(sameLinks([{ range: Range.create(0, 0, 0, 1) }], [{ range: Range.create(0, 0, 1, 0) }]), false)
-  })
-
   it('should get document links', async t => {
     disposables.push(languages.registerDocumentLinkProvider([{ language: '*' }], {
       provideDocumentLinks: (_doc, _token) => {
@@ -437,6 +431,65 @@ describe('Links', () => {
 
 describe('LinkBuffer', () => {
   afterEach(editorReset)
+
+  it('should discard a resolved target if its link changed during resolution', async () => {
+    const doc = await workspace.document
+    await nvim.setLine('old')
+    await doc.synchronize()
+    disposables.push(languages.registerDocumentLinkProvider(['*'], {
+      provideDocumentLinks: () => [DocumentLink.create(Range.create(0, 0, 0, 3))],
+      resolveDocumentLink: link => {
+        nvim.call('setline', [1, 'new'], true)
+        return { ...link, target: 'test:///old' }
+      }
+    }))
+    assert.strictEqual(await links.getCurrentLink(), undefined)
+    assert.deepStrictEqual(await doc.buffer.lines, ['new'])
+  })
+
+  it('should not open a cached link before the next document change event', async () => {
+    const doc = await workspace.document
+    await nvim.setLine('old')
+    await doc.synchronize()
+    disposables.push(languages.registerDocumentLinkProvider(['*'], {
+      provideDocumentLinks: document => [
+        DocumentLink.create(Range.create(0, 0, 0, 3), 'test:///' + document.getText().trim())
+      ]
+    }))
+    assert.strictEqual((await links.getCurrentLink())?.target, 'test:///old')
+    await nvim.setLine('new')
+    assert.strictEqual((await links.getCurrentLink())?.target, 'test:///new')
+  })
+
+  it('should replace a link target at the same range without returning the old target during refresh', async () => {
+    shared.updateConfiguration('links.highlight', true, disposables)
+    const doc = await shared.createDocument()
+    const buf = links.getBuffer(doc.bufnr)
+    let release: () => void
+    const pending = new Promise<void>(resolve => { release = resolve })
+    disposables.push(languages.registerDocumentLinkProvider(['*'], {
+      provideDocumentLinks: async document => {
+        const text = document.getText().trim()
+        if (text === 'new') await pending
+        return [DocumentLink.create(Range.create(0, 0, 0, 3), 'test:///' + text)]
+      }
+    }))
+    await nvim.setLine('old')
+    await doc.synchronize()
+    await buf.getLinks()
+    assert.strictEqual(buf.links[0].target, 'test:///old')
+    assert.strictEqual((await buf.buffer.getHighlights('links')).length, 1)
+    await nvim.setLine('new')
+    await doc.synchronize()
+    const refresh = buf.getLinks()
+    const during = buf.links[0]?.target
+    release()
+    await refresh
+    assert.strictEqual(buf.links[0].target, 'test:///new')
+    assert.strictEqual(during, undefined)
+    const highlights = await buf.buffer.getHighlights('links')
+    assert.deepStrictEqual(highlights.map(h => [h.hlGroup, h.lnum, h.colStart, h.colEnd]), [['CocLink', 0, 0, 3]])
+  })
 
   it('should getLinks', async t => {
     let doc = await workspace.document
