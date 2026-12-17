@@ -258,7 +258,7 @@ export default class CursorSession {
     let end = edit.range.end.character - textRange.position.character
     let newText = text.slice(0, start) + edit.newText + text.slice(end)
     let converted: string[] | undefined
-    if (newText !== text && (newText.toUpperCase() === text.toUpperCase()
+    if (newText.length > 0 && newText !== text && (newText.toUpperCase() === text.toUpperCase()
       || newText.toLowerCase() === text.toLowerCase()
       || (text !== text.toUpperCase() && newText === newText.toUpperCase())
       || (text !== text.toLowerCase() && newText === newText.toLowerCase()))) {

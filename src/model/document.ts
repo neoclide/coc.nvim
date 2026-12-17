@@ -60,6 +60,7 @@ export default class Document {
   private _bufname: string
   private _commandLine = false
   private _applying = false
+  private pendingEdits = 0
   private _uri: string
   private _changedtick: number
   private _linesTick = 0
@@ -389,8 +390,18 @@ export default class Document {
         lines.length
       ], true)
     }
-    this._applying = true
-    void this.nvim.resumeNotification(true, true)
+    if (this._applying && !isVim) {
+      // TextChanged can still belong to the first edit. Neovim sends the
+      // follow-up edit's line events before replying to its atomic request.
+      this.pendingEdits++
+      void this.nvim.resumeNotification(true).finally(() => {
+        this.pendingEdits--
+        if (this._attached) this.onTextChange()
+      }).catch(err => logger.error(err))
+    } else {
+      this._applying = true
+      this.nvim.resumeNotification(true, true)
+    }
     this.lines = newLines
     await waitNextTick()
     fireLinesChanged(bufnr)
@@ -403,11 +414,12 @@ export default class Document {
 
   public onTextChange(): void {
     let { bufnr } = this
-    if (this._applying) {
+    if (this._applying && this.pendingEdits === 0) {
       this._applying = false
-      if (this._applyLines != null && !equals(this._applyLines, this.textDocument.lines)) {
-        this.lines = this._applyLines
-        this._applyLines = undefined
+      const lines = this._applyLines
+      this._applyLines = undefined
+      if (lines != null && !equals(lines, this.textDocument.lines)) {
+        this.lines = lines
         fireLinesChanged(bufnr)
         this.fireContentChanges()
       }

@@ -399,8 +399,10 @@ describe('cursors', () => {
       let ranges = [Range.create(0, 0, 0, 3), Range.create(1, 0, 1, 6)]
       await cursors.addRanges(ranges)
       session = cursors.getSession(doc.bufnr)
+      let updated = false
+      t.after(session.onDidUpdate(() => { updated = true }).dispose)
       await doc.applyEdits([TextEdit.del(Range.create(0, 0, 0, 3))])
-      await doc.synchronize()
+      await shared.waitValue(() => updated, true)
       let lines = await doc.buffer.lines
       assert.deepStrictEqual(lines, ['', ''])
       session.cancel()

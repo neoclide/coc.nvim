@@ -411,6 +411,22 @@ describe('Document', () => {
       assert.strictEqual(res, undefined)
     })
 
+    it('should not replay the first edit when TextChanged arrives during a second edit', async t => {
+      const doc = await workspace.document
+      const disposables: Disposable[] = []
+      t.after(() => disposeAll(disposables))
+      const observed: string[] = []
+      doc.buffer.listen('lines', () => {
+        // Deliver TextChanged before the next buffer notification.
+        doc.onTextChange()
+        observed.push(doc.getline(0))
+      }, disposables)
+      await doc.applyEdits([TextEdit.insert(Position.create(0, 0), 'foo')])
+      await doc.applyEdits([TextEdit.insert(Position.create(0, 3), 'bar')])
+      assert.deepStrictEqual(await doc.buffer.lines, ['foobar'])
+      assert.deepStrictEqual(observed, ['foobar', 'foobar'])
+    })
+
     it('should simple applyEdits', async t => {
       let doc = await workspace.document
       let edits: TextEdit[] = []
