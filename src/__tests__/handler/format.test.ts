@@ -31,6 +31,32 @@ afterEach(async () => {
 afterEach(editorReset)
 
 describe('format handler', () => {
+  for (const kind of ['document', 'range', 'on type']) {
+    it(`should discard stale ${kind} formatting edits`, async t => {
+      const doc = await workspace.document
+      await nvim.call('setline', [1, ['header', 'let a=1']])
+      await doc.synchronize()
+      const range = Range.create(1, 0, 1, 7)
+      const provideEdits = () => {
+        // Return before the editor has sent the line change back to Node.
+        nvim.call('setline', [2, 'newText'], true)
+        return [TextEdit.replace(range, 'let a = 1')]
+      }
+      if (kind === 'document') {
+        disposables.push(languages.registerDocumentFormatProvider(['*'], { provideDocumentFormattingEdits: provideEdits }))
+        assert.strictEqual(await format.documentFormat(doc), false)
+      } else if (kind === 'range') {
+        disposables.push(languages.registerDocumentRangeFormatProvider(['*'], { provideDocumentRangeFormattingEdits: provideEdits }))
+        t.mock.method(window, 'getSelectedRange', async () => range)
+        assert.strictEqual(await format.documentRangeFormat(doc, 'v'), -1)
+      } else {
+        disposables.push(languages.registerOnTypeFormattingEditProvider(['*'], { provideOnTypeFormattingEdits: provideEdits }, [';']))
+        assert.strictEqual(await format.tryFormatOnType(';', doc), false)
+      }
+      assert.deepStrictEqual(await doc.buffer.lines, ['header', 'newText'])
+    })
+  }
+
   describe('documentFormat', () => {
     it('should return null when format provider not exists', async t => {
       let doc = await workspace.document

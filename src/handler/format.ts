@@ -82,14 +82,23 @@ export default class FormatHandler {
       return false
     }
     if (!languages.canFormatOnType(ch, doc.textDocument)) return false
-    let position: Position
+    let version: number
     let edits = await this.handler.withRequestToken('Format on type', async token => {
-      position = await window.getCursorPosition()
+      const position = await window.getCursorPosition()
       await doc.synchronize()
+      version = doc.version
       return await languages.provideDocumentOnTypeEdits(ch, doc.textDocument, position, token)
     })
     if (edits == null || events.completing) return false
     if (edits.length === 0) return true
+    return this.applyFormattingEdits(doc, version, edits, true)
+  }
+
+  private async applyFormattingEdits(doc: Document, version: number, edits: TextEdit[], onType = false): Promise<boolean> {
+    if (isFalsyOrEmpty(edits)) return false
+    // The editor may have changed before its line notifications reach Node.
+    await doc.synchronize()
+    if (!doc.attached || doc.version !== version || doc.hasChanged || (onType && events.completing)) return false
     await doc.applyEdits(edits, false, true)
     this.logProvider(doc.bufnr, edits)
     return true
@@ -110,16 +119,12 @@ export default class FormatHandler {
     if (!languages.hasFormatProvider(doc.textDocument)) {
       throw new Error(`Format provider not found for buffer: ${doc.bufnr}`)
     }
+    const version = doc.version
     let options = await workspace.getFormatOptions(doc.uri)
     let textEdits = await this.handler.withRequestToken('format', token => {
       return languages.provideDocumentFormattingEdits(doc.textDocument, options, token)
     })
-    if (textEdits && textEdits.length > 0) {
-      await doc.applyEdits(textEdits, false, true)
-      this.logProvider(doc.bufnr, textEdits)
-      return true
-    }
-    return false
+    return this.applyFormattingEdits(doc, version, textEdits)
   }
 
   public async handleEnter(bufnr: number): Promise<void> {
@@ -167,6 +172,7 @@ export default class FormatHandler {
   public async documentRangeFormat(doc: Document, mode?: string): Promise<number> {
     this.handler.checkProvider(ProviderName.FormatRange, doc.textDocument)
     await doc.synchronize()
+    const version = doc.version
     let range: Range
     if (mode) {
       range = await window.getSelectedRange(mode)
@@ -181,11 +187,6 @@ export default class FormatHandler {
     let textEdits = await this.handler.withRequestToken('Format range', token => {
       return languages.provideDocumentRangeFormattingEdits(doc.textDocument, range, options, token)
     })
-    if (!isFalsyOrEmpty(textEdits)) {
-      await doc.applyEdits(textEdits, false, true)
-      this.logProvider(doc.bufnr, textEdits)
-      return 0
-    }
-    return -1
+    return await this.applyFormattingEdits(doc, version, textEdits) ? 0 : -1
   }
 }
