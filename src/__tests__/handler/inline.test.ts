@@ -46,6 +46,28 @@ describe('InlineCompletion', () => {
   }
 
   describe('events', () => {
+    it('should cancel the current inline request after an earlier request finishes', async () => {
+      const doc = await workspace.document
+      await nvim.command('startinsert')
+      const pending: (() => void)[] = []
+      disposables.push(languages.registerInlineCompletionItemProvider(['*'], {
+        provideInlineCompletionItems: async () => {
+          await new Promise<void>(resolve => pending.push(resolve))
+          return [{ insertText: 'stale' }]
+        }
+      }))
+      const first = inlineCompletion.trigger(doc.bufnr)
+      await shared.waitValue(() => pending.length, 1)
+      const second = inlineCompletion.trigger(doc.bufnr)
+      await shared.waitValue(() => pending.length, 2)
+      pending[0]()
+      await first
+      inlineCompletion.cancel()
+      pending[1]()
+      assert.strictEqual(await second, false)
+      assert.strictEqual(await inlineCompletion.visible(), false)
+    })
+
     it('should trigger on document change', async t => {
       shared.updateConfiguration('inline.autoTrigger', true, disposables)
       await nvim.command('startinsert')
