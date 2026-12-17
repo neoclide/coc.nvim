@@ -2,6 +2,12 @@
 
 Notable changes of coc.nvim:
 
+## 2026-12-15
+
+- Honor custom shell paths in language server settings.
+  On Windows, launch .exe and .com servers directly
+  by default and preserve spaces in batch file paths and arguments.
+
 ## 2026-11-17
 
 - Change multiple semantic modifiers highlight to use concatenated name (#5794).

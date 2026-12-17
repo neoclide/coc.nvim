@@ -117,6 +117,8 @@ connection.onNotification('printMessage', () => {
   process.stdout.write('stdout\n')
 })
 
+connection.onRequest('argv', () => process.argv.slice(2))
+
 connection.onRequest('doExit', () => {
   setTimeout(() => {
     process.exit(1)

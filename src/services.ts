@@ -1,11 +1,10 @@
 'use strict'
-import { SpawnOptions } from 'child_process'
 import type { DocumentSelector } from 'vscode-languageserver-protocol'
 import type { TextDocument } from 'vscode-languageserver-textdocument'
 import type { WorkspaceFolder } from 'vscode-languageserver-types'
 import { URI } from 'vscode-uri'
 import events from './events'
-import { Executable, ForkOptions, LanguageClient, LanguageClientOptions, RevealOutputChannelOn, ServerOptions, State, Transport, TransportKind } from './language-client'
+import { ExecutableOptions, ForkOptions, LanguageClient, LanguageClientOptions, RevealOutputChannelOn, ServerOptions, State, Transport, TransportKind } from './language-client'
 import { createLogger } from './logger'
 import { disposeAll, wait } from './util'
 import { toArray } from './util/array'
@@ -51,7 +50,7 @@ export interface LanguageServerConfig {
   port?: number
   host?: string
   detached?: boolean
-  shell?: boolean
+  shell?: boolean | string
   execArgv?: string[]
   rootPatterns?: string[]
   requireRootPattern?: boolean
@@ -456,7 +455,7 @@ export function getLanguageServerOptions(id: string, name: string, config: Reado
       command,
       args,
       options: getSpawnOptions(config)
-    } as Executable
+    }
   } else {
     serverOptions = () => new Promise((resolve, reject) => {
       let client = new net.Socket()
@@ -577,11 +576,11 @@ export function getForkOptions(config: LanguageServerConfig): ForkOptions {
   }
 }
 
-export function getSpawnOptions(config: LanguageServerConfig): SpawnOptions {
+export function getSpawnOptions(config: LanguageServerConfig): ExecutableOptions {
   return {
     cwd: config.cwd && workspace.expand(config.cwd),
     detached: !!config.detached,
-    shell: process.platform === 'win32' || !!config.shell,
+    shell: typeof config.shell === 'string' ? workspace.expand(config.shell) || undefined : config.shell,
     env: config.env ?? undefined
   }
 }
