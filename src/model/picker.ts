@@ -23,6 +23,7 @@ export function toPickerItems(items: (QuickPickItem | string)[]): QuickPickItem[
 export default class Picker {
   public bufnr: number
   private win: Popup | undefined
+  private disposed = false
   private picked: Set<number> = new Set()
   private total: number
   private disposables: Disposable[] = []
@@ -36,9 +37,10 @@ export default class Picker {
     }
     this.total = config.items.length
     if (token) {
-      token.onCancellationRequested(() => {
-        this.win?.close()
-      })
+      this.disposables.push(token.onCancellationRequested(() => {
+        this._onDidClose.fire(undefined)
+        this.dispose()
+      }))
     }
     this.disposables.push(this._onDidClose)
   }
@@ -177,6 +179,10 @@ export default class Picker {
     }
     if (highlights.length) opts.highlights = highlights
     let res = await nvim.call('coc#dialog#create_dialog', [lines, opts]) as [number, number]
+    if (this.disposed) {
+      nvim.call('coc#float#close', [res[0]], true)
+      return
+    }
     this.win = new Popup(nvim, res[0], res[1], lines.length)
     this.bufnr = res[1]
     nvim.call('coc#prompt#start_prompt', ['picker'], true)
@@ -190,6 +196,8 @@ export default class Picker {
   }
 
   public dispose(): void {
+    if (this.disposed) return
+    this.disposed = true
     this.picked.clear()
     this.keyMappings.clear()
     disposeAll(this.disposables)
