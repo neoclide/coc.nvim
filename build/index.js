@@ -85768,8 +85768,7 @@ var init_schema = __esm({
                 "boolean",
                 "string"
               ],
-              default: false,
-              description: "If true, runs the command inside a shell; always true on Windows."
+              description: "Set true to use the default shell, false to run directly, or specify a shell executable path. If omitted, Windows uses a shell unless the command ends in .exe or .com. Other platforms run the command directly."
             },
             enable: {
               $ref: "#/definitions/languageserver.enable"
@@ -129786,6 +129785,28 @@ function getServerWorkingDir(options3) {
     });
   });
 }
+function quoteCmdArg(arg) {
+  if (arg.includes('"') || arg && !/\s/.test(arg)) return arg;
+  const trailing = arg.match(/\\+$/)?.[0] ?? "";
+  return `"${arg}${trailing}"`;
+}
+function quoteShArg(arg) {
+  if (/\$[({]|`/.test(arg)) return arg;
+  const bare = arg.replace(/\\[\\\s'"()]|'[^']*'|"(?:\\.|[^"\\])*"/g, "");
+  const windowsPath = bare.includes("\\") && (process.platform === "win32" || /\b[a-z]:|[a-z]:\\/i.test(bare));
+  if (arg && !windowsPath && !/[\s'"()]/.test(bare)) return arg;
+  return "'" + arg.replaceAll("'", "'\\''") + "'";
+}
+function spawnServer(command, args, options3) {
+  const windows = process.platform === "win32";
+  if (windows) options3.shell ??= !/\.(exe|com)$/i.test(command);
+  const { shell } = options3;
+  if (!shell || !windows && shell === true) return child_process.spawn(command, args, options3);
+  const cmd = windows && (shell === true || /(^|[\\/])cmd(\.exe)?$/i.test(shell));
+  if (cmd && typeof shell === "string") options3.shell = shell.replaceAll("/", "\\");
+  const line = [command, ...args].map(cmd ? quoteCmdArg : quoteShArg).join(" ");
+  return child_process.spawn(line, [], options3);
+}
 function forkServer(node, args, options3) {
   return new Promise((resolve, reject) => {
     let sp;
@@ -129902,11 +129923,11 @@ var init_language_client = __esm({
       }
       Transport3.isSocket = isSocket;
     })(Transport || (Transport = {}));
-    ((Executable3) => {
+    ((Executable2) => {
       function is(value) {
         return string(value.command);
       }
-      Executable3.is = is;
+      Executable2.is = is;
     })(Executable || (Executable = {}));
     ((NodeModule2) => {
       function is(value) {
@@ -130191,7 +130212,7 @@ var init_language_client = __esm({
             } else if (transport === 1 /* ipc */) {
               throw new Error(`Transport kind ipc is not supported for command executable`);
             }
-            let options3 = Object.assign({ shell: process.platform === "win32" }, command.options);
+            const options3 = { ...command.options };
             options3.env = getEnvironment(options3.env, false);
             options3.cwd = options3.cwd ?? serverWorkingDir;
             options3.windowsHide = true;
@@ -130204,7 +130225,7 @@ var init_language_client = __esm({
             };
             let cmd = workspace_default.expand(json.command);
             if (transport === void 0 || transport === 0 /* stdio */) {
-              const serverProcess = child_process.spawn(cmd, args, options3);
+              const serverProcess = spawnServer(cmd, args, options3);
               if (!serverProcess || !serverProcess.pid) {
                 return handleChildProcessStartError(serverProcess, `Launching server using command ${cmd} failed.`);
               }
@@ -130218,7 +130239,7 @@ var init_language_client = __esm({
                 promise = createClientSocketTransport(transport.port);
               }
               return promise.then((transport2) => {
-                const serverProcess = child_process.spawn(cmd, args, options3);
+                const serverProcess = spawnServer(cmd, args, options3);
                 if (!serverProcess || !serverProcess.pid) {
                   transport2.dispose();
                   return handleChildProcessStartError(serverProcess, `Launching server using command ${cmd} failed.`);
@@ -130445,7 +130466,7 @@ function getSpawnOptions(config) {
   return {
     cwd: config.cwd && workspace_default.expand(config.cwd),
     detached: !!config.detached,
-    shell: process.platform === "win32" || !!config.shell,
+    shell: typeof config.shell === "string" ? workspace_default.expand(config.shell) || void 0 : config.shell,
     env: config.env ?? void 0
   };
 }
@@ -147631,7 +147652,7 @@ var init_workspace3 = __esm({
       }
       async showInfo() {
         let lines = [];
-        let version2 = workspace_default.version + (true ? "-05c171f 2026-12-11 14:27:42 +0800" : "");
+        let version2 = workspace_default.version + (true ? "-ae5e433 2026-12-17 18:25:06 +0800" : "");
         lines.push("## versions");
         lines.push("");
         let out = await this.nvim.call("execute", ["version"]);
