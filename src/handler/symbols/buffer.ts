@@ -55,6 +55,7 @@ export default class SymbolsBuffer implements SyncItem {
     let tokenSource = this.tokenSource = new CancellationTokenSource()
     let { token } = tokenSource
     let symbols = await languages.getDocumentSymbol(textDocument, token)
+    if (this.tokenSource !== tokenSource) return
     this.tokenSource = undefined
     if (symbols == null || token.isCancellationRequested) return
     this.version = version
