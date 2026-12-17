@@ -1471,6 +1471,49 @@ describe('Popup', () => {
     input.dispose()
   })
 
+  it('scrolls the Vim prompt while editing and restores its borders', { skip: process.platform === 'win32' }, async () => {
+    await nvim.command("autocmd User CocOpenFloatPrompt ++once call popup_setoptions(g:coc_last_float_win, {'borderchars': ['-', ']', '-', '[', '+', '+', '+', '+']})")
+    let input = await window.createInputBox('title', '', { minWidth: 8, maxWidth: 8, placeHolder: 'placeholder' })
+    disposables.push(input)
+    let screen = async () => {
+      let [line, col, chars] = await nvim.eval(`[term_getline(${input.bufnr}, 1), term_getcursor(${input.bufnr})[1], popup_getoptions(${input.winid}).borderchars]`) as [string, number, string[]]
+      return [line.trimEnd(), col, chars[3] + chars[1]]
+    }
+    await shared.waitValue(screen, ['placeho', 1, '[]'])
+    await nvim.input('0123456789abcdef')
+    await shared.waitValue(screen, ['9abcdef', 8, '‹]'])
+    await nvim.input('<C-a>')
+    await shared.waitValue(screen, ['0123456', 1, '[›'])
+    await nvim.input('<Right>'.repeat(8))
+    await shared.waitValue(screen, ['2345678', 7, '‹›'])
+    await nvim.input('X')
+    await shared.waitValue(() => input.value, '01234567X89abcdef')
+    input.value = 'short'
+    await shared.waitValue(screen, ['short', 6, '[]'])
+    input.value = '0👨🏽12345'
+    await shared.waitValue(screen, ['12345', 6, '‹]'])
+  })
+
+  it('scrolls the Vim prompt without borders and confirms the full Unicode value', { skip: process.platform === 'win32' }, async () => {
+    let value = '0123456789中⭐e\u0301😀'
+    // Keep confirmation from writing to the next test's input history.
+    let input = await window.createInputBox('', value, { minWidth: 8, maxWidth: 8, border: [0, 0, 0, 0], list: true })
+    disposables.push(input)
+    let line = async () => (await nvim.call('term_getline', [input.bufnr, 1]) as string).trimEnd()
+    await shared.waitValue(line, '中⭐e\u0301😀')
+    await nvim.command(`call popup_move(${input.winid}, {'minwidth': 18, 'maxwidth': 18})`)
+    await nvim.command('redraw')
+    await shared.waitValue(line, value)
+    await nvim.command(`call popup_move(${input.winid}, {'minwidth': 8, 'maxwidth': 8})`)
+    await nvim.command('redraw')
+    await shared.waitValue(line, '中⭐e\u0301😀')
+    await nvim.input('<C-a>')
+    await shared.waitValue(line, '0123456')
+    let result = new Promise<string | null>(resolve => input.onDidFinish(resolve))
+    await nvim.input('<cr>')
+    assert.strictEqual(await result, value)
+  })
+
   it('recalls input history by <up>', { skip: process.platform === 'win32' }, async t => {
     let file = path.join(process.env.COC_DATA_HOME ?? os.tmpdir(), 'input_history')
     fs.writeFileSync(file, 'entry-one\nentry-two\n')

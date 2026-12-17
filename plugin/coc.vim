@@ -71,6 +71,23 @@ function! CocPopupCallback(bufnr, arglist) abort
       endif
     elseif a:arglist[0] ==# 'send'
       call coc#rpc#notify('PromptKeyPress', [a:bufnr, a:arglist[1]])
+    elseif a:arglist[0] ==# 'scroll'
+      let scroll = a:arglist[1]
+      let winid = getbufvar(a:bufnr, 'prompt_winid', 0)
+      if !winid
+        call setbufvar(a:bufnr, 'prompt_scroll', scroll)
+        return
+      endif
+      let chars = copy(getbufvar(a:bufnr, 'prompt_borderchars', []))
+      if len(chars) >= 4 && winbufnr(winid) == a:bufnr
+        if scroll =~# 'L'
+          let chars[3] = '‹'
+        endif
+        if scroll =~# 'R'
+          let chars[1] = '›'
+        endif
+        call popup_setoptions(winid, {'borderchars': chars})
+      endif
     endif
   endif
 endfunction
