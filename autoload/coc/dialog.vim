@@ -119,7 +119,7 @@ function! coc#dialog#_create_prompt_vim(title, default, opts) abort
         \ 'tty_type': 'conpty',
         \ 'term_highlight': 'CocPopupTerminal'
         \ }
-  let bufnr = term_start([node, s:root . '/bin/prompt.js', a:default, empty(placeHolder) ? '' : placeHolder], opt)
+  let bufnr = term_start([node, s:root . '/bin/prompt.js', a:default, empty(placeHolder) ? '' : placeHolder, &ambiwidth], opt)
   call term_setapi(bufnr, 'Coc')
   call setbufvar(bufnr, 'current', type(a:default) == v:t_string ? a:default : '')
   let res = s:create_prompt_win(bufnr, a:title, a:default, a:opts)
@@ -130,6 +130,17 @@ function! coc#dialog#_create_prompt_vim(title, default, opts) abort
   call setwinvar(winid, 'prompt', 1)
   " call win_gotoid(winid)
   call coc#util#do_autocmd('CocOpenFloatPrompt')
+  let opts = popup_getoptions(winid)
+  call setbufvar(bufnr, 'prompt_winid', winid)
+  " Vim omits border when disabled and returns [] for all four sides.
+  if has_key(opts, 'border') && (empty(opts.border) || (opts.border[1] && opts.border[3]))
+    call setbufvar(bufnr, 'prompt_borderchars', get(opts, 'borderchars', []))
+    " The initial frame may arrive while the popup is being created.
+    let scroll = getbufvar(bufnr, 'prompt_scroll', '')
+    if !empty(scroll)
+      call CocPopupCallback(bufnr, ['scroll', scroll])
+    endif
+  endif
   let pos = popup_getpos(winid)
   " width height row col
   let dimension = [pos['width'], pos['height'], pos['line'] - 1, pos['col'] - 1]
