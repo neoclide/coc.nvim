@@ -65,6 +65,31 @@ describe('Picker create', () => {
 })
 
 describe('Picker key mappings', () => {
+  it('should keep reading input when the picker prompt restarts during getchar', async t => {
+    picker = new Picker(nvim, { title: 'title', items })
+    const win = nvim.createWindow(await picker.show())
+    await shared.waitPrompt()
+    await nvim.command("call coc#prompt#stop_prompt('picker') | call coc#prompt#start_prompt('picker')")
+    await nvim.input('j')
+    await shared.waitValue(() => picker.currIndex, 1)
+    await nvim.input('<esc>')
+    await shared.waitValue(() => win.valid, false)
+  })
+
+  it('should discard an unfinished language mapping when the picker restarts', async t => {
+    picker = new Picker(nvim, { title: 'title', items })
+    const win = nvim.createWindow(await picker.show())
+    await shared.waitPrompt()
+    await nvim.command('setlocal iminsert=1 | lmap <buffer> a j| lmap <buffer> ab k')
+    t.after(async () => {
+      await nvim.command('setlocal iminsert=0 | lunmap <buffer> a| lunmap <buffer> ab')
+    })
+    await nvim.input('a')
+    await nvim.command("call coc#prompt#stop_prompt('picker') | call coc#prompt#start_prompt('picker')")
+    await nvim.input('<esc>')
+    await shared.waitValue(() => win.valid, false)
+  })
+
   it('should toggle selection mouse click bracket', async t => {
     picker = new Picker(nvim, { title: 'title', items })
     let winid = await picker.show()
@@ -86,11 +111,9 @@ describe('Picker key mappings', () => {
     let buf = picker.buffer
     await shared.waitValue(async () => {
       let res = await nvim.call('sign_getplaced', [buf.id, { group: 'PopUpCocDialog' }])
-      return res[0]?.signs?.length > 0
+      let sign = res[0]?.signs?.[0]
+      return sign?.lnum === 2 && sign.name === 'CocCurrentLine'
     }, true)
-    let res = await nvim.call('sign_getplaced', [buf.id, { group: 'PopUpCocDialog' }])
-    assert.notStrictEqual(res[0].signs, undefined)
-    assert.strictEqual(res[0].signs[0].name, 'CocCurrentLine')
     await events.fire('FloatBtnClick', [picker.bufnr, 1])
   })
 

@@ -1,6 +1,7 @@
 scriptencoding utf-8
 let s:is_vim = !has('nvim')
 let s:activated = 0
+let s:stopping = 0
 let s:session_names = []
 let s:saved_ve = &t_ve
 let s:saved_cursor = &guicursor
@@ -91,7 +92,7 @@ endfunction
 
 function! coc#prompt#getchar() abort
   let input = coc#prompt#getc()
-  if 1 != &iminsert
+  if 1 != &iminsert || (s:stopping && input ==# "\<Esc>")
     return input
   endif
   "a language keymap is activated, so input must be resolved to the mapped values.
@@ -108,6 +109,7 @@ function! coc#prompt#getchar() abort
       return full_keymap
     endif
     let c = coc#prompt#getc()
+    if s:stopping && c ==# "\<Esc>" | return c | endif
     if c ==# "\<Esc>" || c ==# "\<CR>"
       "if the short sequence has a valid mapping, return that.
       if !empty(full_keymap)
@@ -137,7 +139,7 @@ function! s:start_prompt_vim() abort
 endfunction
 
 function! s:start_prompt()
-  if s:activated | return | endif
+  if s:activated || empty(s:session_names) | return | endif
   if !get(g:, 'coc_disable_transparent_cursor', 0)
     if s:gui
       if !s:is_vim && !empty(s:saved_cursor)
@@ -149,8 +151,14 @@ function! s:start_prompt()
   endif
   let s:activated = 1
   try
-    while s:activated
+    while !empty(s:session_names)
       let ch = coc#prompt#getchar()
+      " A new session can start before getchar() consumes the wake-up Esc.
+      " Reuse this loop so the new session never receives that key.
+      if s:stopping && ch ==# "\<Esc>"
+        let s:stopping = 0
+        continue
+      endif
       if ch ==# "\<FocusLost>" || ch ==# "\<FocusGained>" || ch ==# "\<CursorHold>"
         continue
       else
@@ -161,19 +169,17 @@ function! s:start_prompt()
         endif
         if mapped == '<esc>'
           let s:session_names = []
-          call s:reset()
-          break
         endif
       endif
     endwhile
   catch /^Vim:Interrupt$/
-    let s:activated = 0
     call coc#rpc#notify('InputChar', [s:current_session(), '<esc>', 0])
     let s:session_names = []
+  finally
+    let s:activated = 0
+    let s:stopping = 0
     call s:reset()
-    return
   endtry
-  let s:activated = 0
 endfunction
 
 function! coc#prompt#stop_prompt(session)
@@ -181,15 +187,14 @@ function! coc#prompt#stop_prompt(session)
   if len(s:session_names)
     return
   endif
-  if s:activated
-    let s:activated = 0
-    call s:reset()
+  if s:activated && !s:stopping
+    let s:stopping = 1
     call feedkeys("\<esc>", 'int')
   endif
 endfunction
 
 function! coc#prompt#activated() abort
-  return s:activated
+  return s:activated && !empty(s:session_names)
 endfunction
 
 function! s:reset() abort
