@@ -2,7 +2,7 @@
 import { Buffer, Neovim, Window } from '@chemzqm/neovim'
 import events, { BufEvents } from '../events'
 import { parseDocuments } from '../markdown'
-import { Documentation, FloatConfig } from '../types'
+import { Documentation, FloatOptions } from '../types'
 import { disposeAll, getConditionValue } from '../util'
 import { isFalsyOrEmpty } from '../util/array'
 import { isVim } from '../util/constants'
@@ -26,11 +26,10 @@ export interface WindowConfig {
   close?: number
 }
 
-export interface FloatWinConfig extends FloatConfig {
+export interface FloatWinConfig extends FloatOptions {
   breaks?: boolean
   preferTop?: boolean
   autoHide?: boolean
-  offsetX?: number
   cursorline?: boolean
   modes?: string[]
   excludeImages?: boolean
@@ -39,6 +38,8 @@ export interface FloatWinConfig extends FloatConfig {
   bottom?: number
   left?: number
   right?: number
+  /** @internal Called when completion overlaps this float. */
+  onPumHide?: (bufnr: number, closed: Promise<boolean>) => Promise<void>
 }
 
 /**
@@ -59,7 +60,7 @@ export default class FloatFactoryImpl implements Disposable {
     this.onCursorMoved = debounce(this._onCursorMoved.bind(this), debounceTime)
   }
 
-  private bindEvents(autoHide: boolean, alignTop: boolean): void {
+  private bindEvents(autoHide: boolean, alignTop: boolean, onPumHide?: FloatWinConfig['onPumHide']): void {
     let eventNames: BufEvents[] = ['InsertLeave', 'InsertEnter', 'BufEnter']
     for (let ev of eventNames) {
       events.on(ev, bufnr => {
@@ -67,11 +68,14 @@ export default class FloatFactoryImpl implements Disposable {
         this.close()
       }, null, this.disposables)
     }
-    events.on('MenuPopupChanged', () => {
-      // avoid intersect with pum
-      if (events.pumAlignTop == alignTop) {
-        this.close()
-      }
+    events.on('MenuPopupChanged', async () => {
+      if (events.pumAlignTop !== alignTop) return
+      if (!onPumHide) return this.close()
+      let { winid, targetBufnr } = this
+      this.clearWindow()
+      let closed = this.nvim.call('coc#float#close_visible', [winid]).then(res => res === 1)
+      this.nvim.redrawVim()
+      await onPumHide(targetBufnr, closed)
     }, null, this.disposables)
     this.disposables.push(Disposable.create(() => {
       this.onCursorMoved.clear()
@@ -140,6 +144,7 @@ export default class FloatFactoryImpl implements Disposable {
   }
 
   private async createPopup(docs: Documentation[], opts: FloatWinConfig, token: number): Promise<void> {
+    if (opts.reuseWindow != null && (this.winid !== opts.reuseWindow || this.closeToken !== token)) return
     docs = docs.filter(o => o.content.trim().length > 0)
     let { lines, codes, highlights, links } = parseDocuments(docs, { excludeImages: opts.excludeImages, breaks: opts.breaks })
     let config: any = {
@@ -178,6 +183,7 @@ export default class FloatFactoryImpl implements Disposable {
     }
     let autoHide = opts.autoHide === false ? false : true
     if (autoHide) config.autohide = 1
+    if (opts.reuseWindow != null) config.reuseOnly = 1
     this.unbind()
     let arr = await this.nvim.call('coc#dialog#create_cursor_float', [this.winid, this.reusableBufnr, lines, config]) as [number, [number, number], number, number, number]
     if (!isFalsyOrEmpty(arr)) this.reusableBufnr = arr[3]
@@ -197,7 +203,7 @@ export default class FloatFactoryImpl implements Disposable {
     this._bufnr = bufnr
     this.targetBufnr = targetBufnr
     this.cursor = cursor
-    this.bindEvents(autoHide, alignTop == 1)
+    this.bindEvents(autoHide, alignTop == 1, opts.onPumHide)
   }
 
   /**
@@ -205,15 +211,19 @@ export default class FloatFactoryImpl implements Disposable {
    */
   public close(): void {
     let { winid, nvim } = this
-    this.closeToken++
-    this._bufnr = 0
-    this.targetBufnr = 0
-    this.unbind()
+    this.clearWindow()
     if (winid) {
-      this.winid = 0
       nvim.call('coc#float#close', [winid], true)
       nvim.redrawVim()
     }
+  }
+
+  private clearWindow(): void {
+    this.closeToken++
+    this.winid = 0
+    this._bufnr = 0
+    this.targetBufnr = 0
+    this.unbind()
   }
   /**
    * @internal

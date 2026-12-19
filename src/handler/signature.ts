@@ -53,61 +53,68 @@ export default class Signature {
       preferTop: this.config.preferAbove,
       autoHide: false,
       modes: ['i', 'ic', 's'],
-    }, this.config.floatConfig))
+    }, this.config.floatConfig, {
+      onPumHide: this.restoreAfterPum.bind(this),
+    }))
     this.disposables.push(this.signatureFactory)
     workspace.onDidChangeConfiguration(this.loadConfiguration, this, this.disposables)
     events.on('CursorMovedI', debounce(this.checkCursor.bind(this), debounceTime), null, this.disposables)
     events.on('BufEnter', () => {
+      this.lastPosition = undefined
       this.tokenSource?.cancel()
+    }, null, this.disposables)
+    events.on('InsertLeave', () => {
+      this.lastPosition = undefined
     }, null, this.disposables)
     events.on('TextChangedI', () => {
       if (this.config.hideOnChange) {
         this.signatureFactory.close()
       }
     }, null, this.disposables)
-    // When the completion popup shows, FloatFactory closes the signature float
-    // on MenuPopupChanged to avoid intersecting with the pum; re-trigger the
-    // signature help after the popup changes so it reappears. hideOnChange
-    // gates this because it also hides the float on every text change.
-    events.on('MenuPopupChanged', () => {
-      if (this.config.hideOnChange) return
-      process.nextTick(async () => {
-        try {
-          if (this.signatureFactory.window != null) return
-          let bufnr = this.lastPosition?.bufnr
-          if (!bufnr) return
-          let { doc, position } = await this.handler.getCurrentState()
-          if (!doc || !doc.attached || doc.bufnr !== bufnr) return
-          await this._triggerSignatureHelp(doc, position, false)
-        } catch (e) {
-          logger.error(`Error on trigger signature help:`, e)
-        }
-      })
-    }, null, this.disposables)
     events.on('TextInsert', async (bufnr, info, character) => {
-      if (!this.shouldAutoTrigger(bufnr, character)) return
-      let doc = workspace.getDocument(bufnr)
-      await this._triggerSignatureHelp(doc, { line: info.lnum - 1, character: info.pre.length }, false)
+      await this.triggerOnCharacter(bufnr, { line: info.lnum - 1, character: info.pre.length }, character)
     }, null, this.disposables)
     events.on('PlaceholderJump', async (bufnr, info) => {
       if (workspace.env.jumpAutocmd || info.charbefore === '') return
       // need wait for CursorMoved events on placeholder select
       await wait(50)
-      if (!this.shouldAutoTrigger(bufnr, info.charbefore)) return
-      let doc = workspace.getDocument(bufnr)
-      if (!doc || !doc.attached) return
-      await this._triggerSignatureHelp(doc, info.range.start, false)
+      await this.triggerOnCharacter(bufnr, info.range.start, info.charbefore)
     }, null, this.disposables)
     window.onDidChangeActiveTextEditor(() => {
       this.loadConfiguration()
     }, null, this.disposables)
   }
 
-  public shouldAutoTrigger(bufnr: number, character: string): boolean {
-    if (!this.config.enableTrigger) return false
+  private async triggerOnCharacter(bufnr: number, position: Position, character: string): Promise<void> {
+    let retriggerWindowId: number | undefined
+    if (!this.config.enableTrigger) {
+      retriggerWindowId = this.signatureFactory.window?.id
+      if (this.config.hideOnChange || retriggerWindowId == null) return
+    }
     let doc = workspace.getDocument(bufnr)
-    if (!doc || !doc.attached || !languages.shouldTriggerSignatureHelp(doc.textDocument, character)) return false
-    return true
+    if (!doc?.attached || !languages.shouldTriggerSignatureHelp(doc.textDocument, character)) return
+    if (retriggerWindowId != null && !await this.hasActiveSignature(bufnr, retriggerWindowId)) return
+    await this._triggerSignatureHelp(doc, position, false, { reuseWindow: retriggerWindowId })
+  }
+
+  private async hasActiveSignature(bufnr: number, winid: number): Promise<boolean> {
+    return this.signatureFactory.checkRetrigger(bufnr) &&
+      await this.signatureFactory.activated() && this.signatureFactory.window?.id === winid
+  }
+
+  private async restoreAfterPum(bufnr: number, closed: Promise<boolean>): Promise<void> {
+    let lastPosition = this.lastPosition
+    let previousRequest = this.tokenSource
+    let canRestore = () => lastPosition?.bufnr === bufnr && this.lastPosition === lastPosition &&
+      events.insertMode && !this.config.hideOnChange && this.signatureFactory.window == null
+    try {
+      if (!await closed || !canRestore()) return
+      let { doc, position } = await this.handler.getCurrentState()
+      if (!doc?.attached || doc.bufnr !== bufnr || this.tokenSource !== previousRequest || !canRestore()) return
+      await this._triggerSignatureHelp(doc, position, false, { canRestore })
+    } catch (e) {
+      logger.error(`Error on trigger signature help:`, e)
+    }
   }
 
   private checkCursor(bufnr: number, cursor: [number, number]): void {
@@ -142,10 +149,11 @@ export default class Signature {
   public async triggerSignatureHelp(): Promise<boolean> {
     let { doc, position } = await this.handler.getCurrentState()
     if (!languages.hasProvider(ProviderName.Signature, doc.textDocument)) return false
-    return await this._triggerSignatureHelp(doc, position, true, 0)
+    return await this._triggerSignatureHelp(doc, position, true)
   }
 
-  private async _triggerSignatureHelp(doc: Document, position: Position, invoke: boolean, offset = 0): Promise<boolean> {
+  private async _triggerSignatureHelp(doc: Document, position: Position, invoke: boolean,
+    { reuseWindow, canRestore }: { reuseWindow?: number; canRestore?: () => boolean } = {}): Promise<boolean> {
     this.tokenSource?.cancel()
     let tokenSource = this.tokenSource = new CancellationTokenSource()
     let token = tokenSource.token
@@ -163,7 +171,8 @@ export default class Signature {
       triggerKind: invoke ? SignatureHelpTriggerKind.Invoked : SignatureHelpTriggerKind.TriggerCharacter
     })
     clearTimeout(timer)
-    if (token.isCancellationRequested) return false
+    if (token.isCancellationRequested || (canRestore && !canRestore())) return false
+    if (reuseWindow != null && this.signatureFactory.window?.id !== reuseWindow) return false
     if (!signatureHelp || signatureHelp.signatures.length == 0) {
       this.signatureFactory.close()
       return false
@@ -177,15 +186,15 @@ export default class Signature {
     if (target == 'echo') {
       this.echoSignature(signatureHelp)
     } else {
-      await this.showSignatureHelp(doc, position, signatureHelp, offset)
+      await this.showSignatureHelp(doc, position, signatureHelp, reuseWindow)
     }
     return true
   }
 
-  private async showSignatureHelp(doc: Document, position: Position, signatureHelp: SignatureHelp, offset: number): Promise<void> {
+  private async showSignatureHelp(doc: Document, position: Position, signatureHelp: SignatureHelp, reuseWindow?: number): Promise<void> {
     let { signatures, activeParameter } = signatureHelp
     let paramDoc: string | MarkupContent = null
-    let startOffset = offset
+    let offset = 0
     let docs = signatures.reduce((p, c, idx) => {
       let activeIndexes: [number, number] = null
       let activeIndex = c.activeParameter === null ? null : (c.activeParameter ?? activeParameter)
@@ -216,7 +225,7 @@ export default class Signature {
       if (activeIndexes == null && activeIndex !== null) {
         activeIndexes = [nameIndex + 1, nameIndex + 1]
       }
-      if (offset == startOffset && activeIndexes != null) {
+      if (offset == 0 && activeIndexes != null) {
         offset = offset + activeIndexes[0] + 1
       }
       p.push({
@@ -234,7 +243,7 @@ export default class Signature {
     }, [])
     let content = doc.getline(position.line, false).slice(0, position.character)
     this.lastPosition = { bufnr: doc.bufnr, lnum: position.line + 1, col: byteLength(content) + 1 }
-    await this.signatureFactory.show(docs, { offsetX: offset })
+    await this.signatureFactory.show(docs, { offsetX: offset, reuseWindow })
   }
 
   public echoSignature(signatureHelp: SignatureHelp): void {
@@ -297,6 +306,7 @@ export default class Signature {
   }
 
   public dispose(): void {
+    this.lastPosition = undefined
     disposeAll(this.disposables)
     if (this.timer) {
       clearTimeout(this.timer)
