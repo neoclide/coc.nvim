@@ -635,9 +635,9 @@ describe('list session', () => {
       assert.strictEqual(lastItems.length, 3)
       lastItems = undefined
       await manager.session.doPreview(0)
+      await nvim.command('messages clear')
       await manager.doAction('not_exists')
-      let line = await shared.getCmdline()
-      assert.match(line, new RegExp('not found'))
+      await shared.waitFor('execute', ['messages'], /Action not_exists not found/)
     })
 
     it('should invoke parallel action', async t => {
