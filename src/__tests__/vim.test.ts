@@ -2221,6 +2221,24 @@ describe('document', () => {
 })
 
 describe('vim highlight generation', () => {
+  it('keeps inlay hints transparent when signs have backgrounds', async t => {
+    const saved = await nvim.eval("hlget('SignColumn') + hlget('CocHintSign') + hlget('CocInlayHint')")
+    t.after(async () => {
+      await nvim.command('hi clear SignColumn | hi clear CocHintSign | hi clear CocInlayHint')
+      await nvim.call('hlset', [saved])
+    })
+    await nvim.command('hi SignColumn guibg=#aaaaaa ctermbg=7')
+    await nvim.command('hi CocHintSign guifg=#112233 ctermfg=3 guibg=#bbbbbb ctermbg=8')
+    await nvim.command('hi clear CocInlayHint | doautocmd coc_nvim ColorScheme')
+    for (const group of ['CocInlayHintParameter', 'CocInlayHintType']) {
+      const [hl] = await nvim.call('hlget', [group, true]) as Record<string, unknown>[]
+      assert.strictEqual(hl.guifg, '#112233')
+      assert.strictEqual(hl.ctermfg, '3')
+      assert.strictEqual(hl.guibg, undefined)
+      assert.strictEqual(hl.ctermbg, undefined)
+    }
+  })
+
   async function createBufferedDoc(lines: number): Promise<[number, any]> {
     let doc = await shared.createDocument()
     let buf = doc.buffer

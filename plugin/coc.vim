@@ -603,7 +603,7 @@ function! s:Highlight() abort
     endif
   endfor
 
-  call s:CreateHighlight('CocInlayHint', 'CocHintSign', 'SignColumn')
+  exe 'hi default CocInlayHint guibg=NONE ctermbg=NONE'.coc#hlgroup#compose('CocHintSign', '')
   for name in ['Parameter', 'Type']
     exe 'hi default link CocInlayHint'.name.' CocInlayHint'
   endfor

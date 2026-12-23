@@ -3749,8 +3749,8 @@ Note: only foreground color is used for border highlight.
 Inlay hint related ~
 							*coc-highlights-inlayHint*
 
-*CocInlayHint* for inlay hint virtual text blocks; by default uses the
-foreground from |CocHintSign| and the background from |SignColumn|.
+*CocInlayHint* for inlay hint virtual text. By default it uses the foreground
+from |CocHintSign| with a transparent background.
 *CocInlayHintParameter* for parameter kind of inlay hint.
 *CocInlayHintType* for type kind of inlay hint.
 
