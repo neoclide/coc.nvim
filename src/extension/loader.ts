@@ -165,6 +165,8 @@ export function createExtensionContext(id: string, console: Console): Context {
   const sandbox: Record<string, unknown> = vm.createContext({
     console,
     Buffer,
+    AbortController: globalThis.AbortController,
+    AbortSignal: globalThis.AbortSignal,
     URL: globalThis.URL,
     WebAssembly: globalThis.WebAssembly,
   }, { name: id }) as unknown as Record<string, unknown>
