@@ -8,6 +8,7 @@ import {
   createExtensionAsync,
   createExtensionRequire,
   createExtensionRuntime,
+  disposeExtension,
   getLoader
 } from '../../extension/loader'
 import type { ExtensionCommonJSModule } from '../../extension/loader'
@@ -203,6 +204,23 @@ exports.activate = () => {
     assert.strictEqual(res.joined, path.join('a', 'b'))
     assert.strictEqual(res.sameProc, true)
     assert.strictEqual(res.facadeProc, true)
+  })
+
+  it('should support AbortController and AbortSignal in extensions', async t => {
+    let entry = path.join(createFolder(), 'index.js')
+    let ext = await createExtensionAsync('abort', entry, false, {
+      sourceCode: `exports.activate = () => {
+  const controller = new AbortController()
+  const signal = AbortSignal.any([controller.signal])
+  controller.abort('cancelled')
+  return signal
+}`
+    })
+    t.after(() => disposeExtension('abort'))
+    let signal = ext.activate({})
+    assert.ok(signal instanceof AbortSignal)
+    assert.strictEqual(signal.aborted, true)
+    assert.strictEqual(signal.reason, 'cancelled')
   })
 
   it('should restrict dangerous process calls in the facade', () => {
