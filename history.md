@@ -2,6 +2,11 @@
 
 Notable changes of coc.nvim:
 
+## 2026-12-23
+
+- Make the default `CocInlayHint` background transparent to avoid low contrast
+  with the `SignColumn` background in some color schemes (#5828).
+
 ## 2026-12-15
 
 - Honor custom shell paths in language server settings.

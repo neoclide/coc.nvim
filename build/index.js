@@ -136321,6 +136321,8 @@ function createExtensionContext(id2, console2) {
   const sandbox = vm.createContext({
     console: console2,
     Buffer,
+    AbortController: globalThis.AbortController,
+    AbortSignal: globalThis.AbortSignal,
     URL: globalThis.URL,
     WebAssembly: globalThis.WebAssembly
   }, { name: id2 });
@@ -147652,7 +147654,7 @@ var init_workspace3 = __esm({
       }
       async showInfo() {
         let lines = [];
-        let version2 = workspace_default.version + (true ? "-ae5e433 2026-12-17 18:25:06 +0800" : "");
+        let version2 = workspace_default.version + (true ? "-8ab5bd2 2026-12-23 20:07:42 +0800" : "");
         lines.push("## versions");
         lines.push("");
         let out = await this.nvim.call("execute", ["version"]);
