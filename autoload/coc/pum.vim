@@ -396,6 +396,10 @@ function! coc#pum#create(lines, opt, config) abort
   if empty(get(config, 'winblend', 0)) && exists('&pumblend')
     let config['winblend'] = &pumblend
   endif
+  let opacity = matchstr(&pumopt, 'opacity:\zs\d\+')
+  if empty(get(config, 'winblend', 0)) && opacity != ''
+    let config['winblend'] = 100 - str2nr(opacity)
+  endif
   let result =  coc#float#create_float_win(s:pum_winid, s:pum_bufnr, config)
   if empty(result)
     return

@@ -198,6 +198,9 @@ function! coc#float#create_float_win(winid, bufnr, config) abort
       endif
       " deletebufline() leaves a popup's cursor invalid if its line is removed (#5809).
       call win_execute(a:winid, ['call cursor(1, 1)', 'call coc#float#create_buf(bufnr(), lines)'])
+      if has('patch-9.2.0520') && get(a:config, 'winblend')
+        let opts['opacity'] = 100 - a:config['winblend']
+      endif
       call popup_setoptions(a:winid, opts)
       call win_execute(a:winid, 'exe '.lnum)
       call coc#float#vim_buttons(a:winid, a:config)
@@ -252,6 +255,9 @@ function! coc#float#create_float_win(winid, bufnr, config) abort
     if type(get(a:config, 'filter', v:null)) == v:t_func
       let opts['filter'] = get(a:config, 'filter', v:null)
     endif
+      if has('patch-9.2.0520') && get(a:config, 'winblend')
+        let opts['opacity'] = 100 - a:config['winblend']
+      endif
     noa let winid = popup_create(bufnr, opts)
     let initialized = 0
     try
