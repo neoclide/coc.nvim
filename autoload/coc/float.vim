@@ -177,6 +177,18 @@ function! coc#float#create_float_win(winid, bufnr, config) abort
   endif
   let lnum = max([1, get(a:config, 'index', 0) + 1])
   let zindex = get(a:config, 'zindex', 50)
+  " if no winblend from coc-settings or vimrc, deduce it from
+  " completepopup:opacity
+  if s:is_vim
+    if has('patch-9.2.0520')
+      if !(has_key(a:config, 'winblend'))
+        let opacity = matchstr(&completepopup, 'opacity:\zs\d\+')
+        if opacity !=# ''
+          let a:config['winblend'] = 100 - str2nr(opacity)
+        endif
+      endif
+    endif
+  endif
   " use exists
   if a:winid && coc#float#valid(a:winid)
     if s:is_vim
