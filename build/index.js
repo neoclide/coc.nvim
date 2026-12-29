@@ -118619,11 +118619,8 @@ function registryUrl(home = os.homedir()) {
       let content = fs.readFileSync(filepath, "utf8");
       let uri;
       for (let line of content.split(/\r?\n/)) {
-        if (line.startsWith("#")) continue;
-        let ms = line.match(/^(.*?)=(.*)$/);
-        if (ms && ms[1] === "coc.nvim:registry") {
-          uri = ms[2];
-        }
+        let ms = line.match(/^\s*coc\.nvim:registry\s*=(.*)$/);
+        if (ms) uri = npmrcValue(ms[1]);
       }
       if (uri) res = new URL(uri);
     } catch (e2) {
@@ -147654,7 +147651,7 @@ var init_workspace3 = __esm({
       }
       async showInfo() {
         let lines = [];
-        let version2 = workspace_default.version + (true ? "-8ab5bd2 2026-12-23 20:07:42 +0800" : "");
+        let version2 = workspace_default.version + (true ? "-f3b4ef3 2026-12-29 07:20:01 +0530" : "");
         lines.push("## versions");
         lines.push("");
         let out = await this.nvim.call("execute", ["version"]);
