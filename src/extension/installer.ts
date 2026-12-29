@@ -51,11 +51,8 @@ export function registryUrl(home = os.homedir()): URL {
       let content = fs.readFileSync(filepath, 'utf8')
       let uri: string
       for (let line of content.split(/\r?\n/)) {
-        if (line.startsWith('#')) continue
-        let ms = line.match(/^(.*?)=(.*)$/)
-        if (ms && ms[1] === 'coc.nvim:registry') {
-          uri = ms[2]
-        }
+        let ms = line.match(/^\s*coc\.nvim:registry\s*=(.*)$/)
+        if (ms) uri = npmrcValue(ms[1])
       }
       if (uri) res = new URL(uri)
     } catch (e) {
