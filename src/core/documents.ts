@@ -51,14 +51,13 @@ export default class Documents implements Disposable {
   private _bufnr: number
   private _root: string
   private _attached = false
-  private _currentResolve = false
+  private currentDocument: Promise<Document | undefined> | undefined
   private nvim: Neovim
   private config: DocumentsConfig
   private disposables: Disposable[] = []
   private _filetypeTimer: Map<number, NodeJS.Timeout> = new Map()
   private creating: Map<number, Promise<Document | undefined>> = new Map()
   public buffers: Map<number, Document> = new Map()
-  private resolves: ((doc: Document) => void)[] = []
   private readonly _onDidOpenTextDocument = new Emitter<LinesTextDocument>()
   private readonly _onDidCloseDocument = new Emitter<LinesTextDocument>()
   private readonly _onDidChangeDocument = new Emitter<DidChangeTextDocumentParams>()
@@ -251,36 +250,16 @@ export default class Documents implements Disposable {
    * Current document.
    */
   public get document(): Promise<Document | undefined> {
-    if (this._currentResolve) {
-      return new Promise<Document>(resolve => {
-        this.resolves.push(resolve)
-      })
-    }
-    this._currentResolve = true
-    return new Promise<Document>(resolve => {
-      this.nvim.eval(`coc#util#get_bufoptions(bufnr("%"),${this.config.maxFileSize})`).then((opts: any) => {
-        let doc: Document | undefined
-        if (opts != null) {
-          this.creating.delete(opts.bufnr)
-          doc = this._createDocument(opts)
-        }
-        this.resolveCurrent(doc)
-        resolve(doc)
-        this._currentResolve = false
-      }, () => {
-        resolve(undefined)
-        this._currentResolve = false
-      })
-    })
-  }
-
-  private resolveCurrent(document: Document | undefined): void {
-    if (this.resolves.length > 0) {
-      while (this.resolves.length) {
-        const fn = this.resolves.pop()
-        if (fn) fn(document)
-      }
-    }
+    if (this.currentDocument) return this.currentDocument
+    this.currentDocument = this.nvim.eval(`coc#util#get_bufoptions(bufnr("%"),${this.config.maxFileSize})`)
+      .then(result => {
+        if (result == null) return undefined
+        const opts = result as BufferOption
+        this.creating.delete(opts.bufnr)
+        return this._createDocument(opts)
+      }, () => undefined)
+      .finally(() => { this.currentDocument = undefined })
+    return this.currentDocument
   }
 
   public get uri(): string {
