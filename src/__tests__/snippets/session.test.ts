@@ -998,8 +998,7 @@ describe('SnippetSession', () => {
     it('should select empty placeholder', async t => {
       let session = await createSession()
       await session.start('a ${1} ${2}', defaultRange)
-      let mode = await nvim.mode
-      assert.strictEqual(mode.mode, 'i')
+      await shared.waitFor('mode', [], 'i')
       let col = await nvim.call('col', '.')
       assert.strictEqual(col, 3)
     })
