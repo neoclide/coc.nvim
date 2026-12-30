@@ -288,6 +288,7 @@ export default class InlineCompletion {
       selectedCompletionInfo,
       triggerKind: option.autoTrigger ? InlineCompletionTriggerKind.Automatic : InlineCompletionTriggerKind.Invoked
     }, token)
+    if (this.tokenSource !== tokenSource) return false
     this.tokenSource = undefined
     if (!Array.isArray(items) || token.isCancellationRequested) return false
     items = items.filter(item => !item.range || positionInRange(triggerPosition, item.range) === 0)

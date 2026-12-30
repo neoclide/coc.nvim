@@ -248,6 +248,27 @@ describe('symbols handler', () => {
   })
 
   describe('cancel', () => {
+    it('should cancel the current symbol request after an earlier request finishes', async () => {
+      const doc = await shared.createDocument('overlap.txt')
+      const pending: (() => void)[] = []
+      disposables.push(languages.registerDocumentSymbolProvider(['text'], {
+        provideDocumentSymbols: async document => {
+          await new Promise<void>(resolve => pending.push(resolve))
+          return [SymbolInformation.create('stale', SymbolKind.Function, Range.create(0, 0, 0, 1), document.uri)]
+        }
+      }))
+      const first = symbols.getDocumentSymbols(doc.bufnr)
+      await shared.waitValue(() => pending.length, 1)
+      const second = symbols.getDocumentSymbols(doc.bufnr)
+      await shared.waitValue(() => pending.length, 2)
+      pending[0]()
+      await first
+      await nvim.input('i')
+      await shared.waitValue(() => events.insertMode, true)
+      pending[1]()
+      assert.strictEqual(await second, undefined)
+    })
+
     it('should cancel symbols request on insert', async t => {
       let cancelled = false
       disposables.push(languages.registerDocumentSymbolProvider([{ language: 'text' }], {
