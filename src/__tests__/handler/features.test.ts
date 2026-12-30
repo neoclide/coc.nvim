@@ -775,6 +775,24 @@ describe('LinkedEditing', () => {
   beforeEach(async () => {
     shared.updateConfiguration('coc.preferences.enableLinkedEditing', true)
   })
+
+  it('should ignore linked ranges returned after the document changed', async t => {
+    const doc = await workspace.document
+    await nvim.setLine('foo foo')
+    await doc.synchronize()
+    disposables.push(languages.registerLinkedEditingRangeProvider(['*'], {
+      provideLinkedEditingRanges: () => {
+        nvim.call('setline', [1, 'foo bar'], true)
+        return { ranges: [Range.create(0, 0, 0, 3), Range.create(0, 4, 0, 7)] }
+      }
+    }))
+    await linkedEditingHandler.enable(doc, Position.create(0, 0))
+    await doc.synchronize()
+    await doc.applyEdits([TextEdit.replace(Range.create(0, 1, 0, 2), 'x')])
+    assert.deepStrictEqual(await doc.buffer.lines, ['fxo bar'])
+    assert.strictEqual(await matches(), 0)
+  })
+
   it('should active and cancel on cursor moved', async t => {
     await registerLinkedEditingProvider('foo foo a ', Position.create(0, 0))
     assert.strictEqual(await matches(), 2)

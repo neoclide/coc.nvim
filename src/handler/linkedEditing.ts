@@ -149,6 +149,8 @@ export default class LinkedEditingHandler {
     let win = await this.nvim.window
     let linkedRanges = await languages.provideLinkedEdits(textDocument, position, token)
     if (token.isCancellationRequested || !linkedRanges || linkedRanges.ranges.length == 0) return
+    await doc.synchronize()
+    if (token.isCancellationRequested || !doc.attached || doc.version !== textDocument.version || doc.hasChanged) return
     let ranges = linkedRanges.ranges.map(o => new TextRange(o.start.line, o.start.character, textDocument.getText(o)))
     this.wordPattern = linkedRanges.wordPattern
     this.bufnr = doc.bufnr
