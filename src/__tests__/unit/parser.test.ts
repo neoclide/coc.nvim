@@ -1070,6 +1070,25 @@ describe('SnippetParser', () => {
     assert.strictEqual(transform.clone().regexp.ignoreCase, true)
   })
 
+  test('Snippet transform should work the same after clone', () => {
+    const assertClone = (ultisnip: boolean, text: string, value: string, expected: string) => {
+      const snippet = new SnippetParser(ultisnip).parse(text)
+      for (const s of [snippet, snippet.clone()]) {
+        const placeholder = s.first
+        placeholder.setOnlyChild(new Text(value))
+        s.onPlaceholderUpdate(placeholder)
+        assert.strictEqual(s.toString(), expected)
+      }
+    }
+    // case conversion of UltiSnips
+    assertClone(true, '${1:foo} ${1/(\\w+)/\\u$1/}', 'bar', 'bar Bar')
+    // ascii option of UltiSnips
+    assertClone(true, '${1:foo} ${1/(.*)/$1/a}', 'b\u00e4r', 'b\u00e4r bar')
+    // regex options other than i and g
+    assertClone(false, '${1:foo} ${1/^\\p{L}/X/u}', '\u00e4b', '\u00e4b Xb')
+    assertClone(false, '${1:foo} ${1/a.b/X/s}', 'a\nb', 'a\nb X')
+  })
+
   test('problem with snippets regex #40570', function() {
 
     const snippet = new SnippetParser().parse('${TM_DIRECTORY/.*src[\\/](.*)/$1/}')

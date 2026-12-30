@@ -544,7 +544,9 @@ export class Transform extends Marker {
 
   public clone(): Transform {
     let ret = new Transform()
-    ret.regexp = new RegExp(this.regexp.source, '' + (this.regexp.ignoreCase ? 'i' : '') + (this.regexp.global ? 'g' : ''))
+    ret.regexp = new RegExp(this.regexp.source, this.regexp.flags)
+    ret.ascii = this.ascii
+    ret.ultisnip = this.ultisnip
     ret._children = this.children.map(child => {
       let m = child.clone()
       m.parent = ret
