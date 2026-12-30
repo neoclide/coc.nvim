@@ -55,10 +55,10 @@ export default class Menu {
   constructor(private nvim: Neovim, private config: MenuConfig, token?: CancellationToken) {
     this.total = config.items.length
     if (token) {
-      token.onCancellationRequested(() => {
+      this.disposables.push(token.onCancellationRequested(() => {
         this._onDidClose.fire(-1)
         this.dispose()
-      })
+      }))
     }
     this.disposables.push(this._onDidClose)
     this.addKeymappings()
@@ -220,8 +220,11 @@ export default class Menu {
     })
     if (highlights.length) opts.highlights = highlights
     let [winid, bufnr, contentHeight] = await nvim.call('coc#dialog#create_menu', [lines, opts]) as [number, number, number]
+    if (this._disposed) {
+      nvim.call('coc#float#close', [winid], true)
+      return
+    }
     nvim.command('redraw', true)
-    if (this._disposed) return
     this.win = new Popup(nvim, winid, bufnr, lines.length + contentHeight, contentHeight)
     this.bufnr = bufnr
     this.contentHeight = contentHeight

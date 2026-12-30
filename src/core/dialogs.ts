@@ -123,23 +123,32 @@ export class Dialogs {
     const items = await Promise.resolve(itemsOrItemsPromise)
     if (isFalsyOrEmpty(items)) return undefined
     let isText = items.some(s => typeof s === 'string')
-    return await this.mutex.use(() => {
-      return new Promise<Item | Item[] | undefined>((resolve, reject) => {
-        if (token.isCancellationRequested) return resolve(undefined)
-        let quickpick = new QuickPick<QuickPickItem>(this.nvim, this.dialogPreference)
-        quickpick.items = items.map(o => typeof o === 'string' ? { label: o } : o)
-        quickpick.title = toText(options.title)
-        quickpick.placeholder = options.placeHolder ?? options['placeholder']
-        quickpick.canSelectMany = !!options.canPickMany
-        quickpick.matchOnDescription = options.matchOnDescription
-        quickpick.onDidFinish(items => {
-          if (items == null) return resolve(undefined)
-          let arr = isText ? items.map(o => o.label) : items
-          if (options.canPickMany) return resolve(arr)
-          resolve(arr[0])
-        })
-        quickpick.show().catch(reject)
-      })
+    return await this.mutex.use(async () => {
+      if (token.isCancellationRequested) return undefined
+      const quickpick = new QuickPick<QuickPickItem>(this.nvim, this.dialogPreference)
+      quickpick.items = items.map(o => typeof o === 'string' ? { label: o } : o)
+      quickpick.title = toText(options.title)
+      quickpick.placeholder = options.placeHolder ?? options['placeholder']
+      quickpick.canSelectMany = !!options.canPickMany
+      quickpick.matchOnDescription = options.matchOnDescription
+      const finished = new Promise<QuickPickItem[] | null>(resolve => quickpick.onDidFinish(resolve))
+      try {
+        await quickpick.show()
+      } catch (err) {
+        quickpick.dispose()
+        throw err
+      }
+      // Closing the input follows the same finish path as pressing Escape.
+      const listener = token.onCancellationRequested(() => quickpick.inputBox.dispose())
+      try {
+        if (token.isCancellationRequested) quickpick.inputBox.dispose()
+        const selected = await finished
+        if (selected == null || token.isCancellationRequested) return undefined
+        const result = isText ? selected.map(o => o.label) : selected
+        return options.canPickMany ? result : result[0]
+      } finally {
+        listener.dispose()
+      }
     })
   }
 

@@ -30,6 +30,19 @@ describe('util', () => {
 })
 
 describe('Picker create', () => {
+  it('should close a picker cancelled during window creation', async t => {
+    const source = new CancellationTokenSource()
+    picker = new Picker(nvim, { title: 'title', items }, source.token)
+    const closed = t.mock.fn()
+    picker.onDidClose(closed)
+    const opening = picker.show()
+    source.cancel()
+    await opening
+    assert.strictEqual(closed.mock.callCount(), 1)
+    assert.strictEqual(await shared.getFloat(), undefined)
+    assert.strictEqual(await nvim.call('coc#prompt#activated'), 0)
+  })
+
   it('should show dialog with buttons', async t => {
     picker = new Picker(nvim, { title: 'title', items: items.concat([{ label: 'three', picked: true }]) })
     let winid = await picker.show({ pickerButtons: true })

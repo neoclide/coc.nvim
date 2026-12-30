@@ -72,6 +72,8 @@ describe('Menu', () => {
     await promise
     let res = await p
     assert.strictEqual(res, -1)
+    assert.strictEqual(await shared.getFloat(), undefined)
+    assert.strictEqual(await nvim.call('coc#prompt#activated'), 0)
   })
 
   it('should support menu shortcut', async t => {

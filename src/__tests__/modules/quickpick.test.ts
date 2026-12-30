@@ -320,6 +320,21 @@ describe('showQuickPick', () => {
     assert.strictEqual(res, undefined)
   })
 
+  it('should close an open quick pick on cancellation and release the dialog lock', async () => {
+    const source = new CancellationTokenSource()
+    const pending = window.showQuickPick(['foo', 'bar'], {}, source.token)
+    const win = nvim.createWindow(await shared.waitPromptWin())
+    await shared.waitValue(async () => (await nvim.call('coc#float#get_float_win_list') as number[]).length, 2)
+    source.cancel()
+    await shared.waitValue(() => win.valid, false)
+    assert.strictEqual(await pending, undefined)
+    assert.strictEqual(await shared.getFloat(), undefined)
+    const next = window.showQuickPick(['next'])
+    await shared.waitPromptWin()
+    await nvim.input('<cr>')
+    assert.strictEqual(await next, 'next')
+  })
+
   it('should resolve undefined when token cancelled', async t => {
     let tokenSource = new CancellationTokenSource()
     let token = tokenSource.token
