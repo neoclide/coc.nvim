@@ -80,23 +80,26 @@ export default class Picker {
       }
     }
     this.addKeys('<LeftRelease>', async () => {
-      // not work on vim
-      // if (isVim) return
+      const win = this.win
       let [winid, lnum, col] = await nvim.call('coc#ui#get_mouse') as [number, number, number]
+      if (this.win !== win) return
       nvim.pauseNotification()
-      if (winid == this.win.winid) {
-        if (col <= 3) {
-          toggleSelect(lnum - 1)
-          this.changeLine(lnum - 1)
-        } else {
-          this.win.setCursor(lnum - 1)
+      try {
+        if (winid == win.winid) {
+          if (col <= 3) {
+            toggleSelect(lnum - 1)
+            this.changeLine(lnum - 1)
+          } else {
+            win.setCursor(lnum - 1)
+          }
         }
+        nvim.call('win_gotoid', [winid], true)
+        nvim.call('cursor', [lnum, col], true)
+        nvim.call('coc#float#nvim_float_click', [], true)
+        nvim.command('redraw', true)
+      } finally {
+        await nvim.resumeNotification()
       }
-      nvim.call('win_gotoid', [winid], true)
-      nvim.call('cursor', [lnum, col], true)
-      nvim.call('coc#float#nvim_float_click', [], true)
-      nvim.command('redraw', true)
-      await nvim.resumeNotification()
     })
     this.addKeys(['<esc>', '<C-c>'], () => {
       this._onDidClose.fire(undefined)

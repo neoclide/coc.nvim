@@ -117,6 +117,26 @@ describe('Picker key mappings', () => {
     await events.fire('FloatBtnClick', [picker.bufnr, 1])
   })
 
+  it('should ignore a mouse release if the picker closes during the mouse query', async t => {
+    picker = new Picker(nvim, { title: 'title', items })
+    const winid = await picker.show()
+    await nvim.setVar('mouse_position', [winid, 2, 4])
+    const click = inputChar('<LeftRelease>')
+    await inputChar('<esc>')
+    await click
+    assert.strictEqual(await nvim.createWindow(winid).valid, false)
+  })
+
+  it('should resume notifications if updating the clicked row throws', async t => {
+    picker = new Picker(nvim, { title: 'title', items })
+    const winid = await picker.show()
+    await nvim.setVar('mouse_position', [winid, 1, 1])
+    t.mock.method(picker, 'changeLine', () => { throw new Error('update failed') })
+    await assert.rejects(inputChar('<LeftRelease>'), /update failed/)
+    nvim.setVar('mouse_position', [], true)
+    assert.deepStrictEqual(await nvim.getVar('mouse_position'), [])
+  })
+
   it('should cancel by <esc>', async t => {
     await shared.createDocument()
     picker = new Picker(nvim, { title: 'title', items })
