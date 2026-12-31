@@ -75,6 +75,7 @@ To contribute code:
 - Make sure all tests passed by command `npm test` in your terminal.
 - Write clear, concise commit message(s) using [conventional-changelog format](https://github.com/conventional-changelog/conventional-changelog-angular/blob/master/convention.md).
 - Dependency updates, additions, or removals must be in individual commits, and the message must use the format: `<prefix>(deps): PKG@VERSION`, where `<prefix>` is any of the usual `conventional-changelog` prefixes, at your discretion.
+- If you add an action to a workflow or change a `uses:` line, run `gh actions-lock` at the root of the repository and commit the updated `.github/workflows/actions.lock` in the same change, otherwise the job fails on an action the file does not list. It is a GitHub CLI extension, installed with `gh extension install github/gh-actions-lock`.
 - Go to https://github.com/neoclide/coc.nvim/pulls and open a new pull request with your changes.
 - If your PR is connected to an open issue, add a line in your PR's description that says `Fixes: #123`, where `#123` is the number of the issue you're fixing.
 
