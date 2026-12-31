@@ -291,8 +291,7 @@ describe('snippet provider', () => {
       }
       disposables.push(languages.registerCompletionItemProvider('edits', 'E', ['*'], provider))
       await snippetManager.insertSnippet('${1} ${2:bar} foot')
-      let mode = await nvim.mode
-      assert.strictEqual(mode.mode, 'i')
+      await shared.waitFor('mode', [], 'i')
       nvim.call('coc#start', { source: 'edits' }, true)
       await shared.waitPopup()
       await nvim.input('<C-j>')

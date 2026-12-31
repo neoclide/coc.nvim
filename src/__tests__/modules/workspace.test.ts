@@ -589,8 +589,7 @@ describe('workspace utility', () => {
       return '""'
     }
     await nvim.input('i')
-    let { mode } = await nvim.mode
-    assert.strictEqual(mode, 'i')
+    await shared.waitFor('mode', [], 'i')
     let disposable = workspace.registerExprKeymap('i', '"', fn)
     await shared.wait(30)
     await nvim.call('feedkeys', ['"', 't'])
