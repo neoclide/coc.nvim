@@ -7,6 +7,8 @@ on:
 jobs:
   publish-release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # release.sh pushes the release branch
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
