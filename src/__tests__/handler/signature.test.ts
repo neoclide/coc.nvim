@@ -433,19 +433,6 @@ describe('signatureHelp', () => {
       configurations.updateMemoryConfig({ 'signature.hideOnTextChange': false })
     })
 
-    it('should not retrigger signature on MenuPopupChanged when hideOnTextChange enabled', async t => {
-      configurations.updateMemoryConfig({ 'signature.hideOnTextChange': true })
-      let doc = await shared.createDocument()
-      Object.assign(signature as any, {
-        lastPosition: { bufnr: doc.bufnr, lnum: 1, col: 1 }
-      })
-      let spy = t.mock.method(signature as any, '_triggerSignatureHelp', async () => true)
-      await events.fire('MenuPopupChanged', [{}])
-      await shared.wait(30)
-      assert.strictEqual(spy.mock.callCount(), 0)
-      configurations.updateMemoryConfig({ 'signature.hideOnTextChange': false })
-    })
-
     it('should disable signature help trigger', async t => {
       configurations.updateMemoryConfig({ 'signature.enable': false })
       disposables.push(languages.registerSignatureHelpProvider([{ scheme: 'file' }], {
@@ -463,6 +450,168 @@ describe('signatureHelp', () => {
       await shared.wait(30)
       let win = await shared.getFloat()
       assert.strictEqual(win, undefined)
+    })
+
+    it('should refresh a manually opened signature while automatic show is disabled', async t => {
+      configurations.updateMemoryConfig({ 'signature.enable': false })
+      let requests = 0
+      let finishRequest: (() => void) | undefined
+      disposables.push(languages.registerSignatureHelpProvider([{ scheme: 'file' }], {
+        provideSignatureHelp: (document, position) => {
+          requests++
+          let prefix = document.getText(Range.create(position.line, 0, position.line, position.character))
+          let result = {
+            signatures: [SignatureInformation.create('foo(a, b)', undefined,
+              ParameterInformation.create('a', 'first parameter'),
+              ParameterInformation.create('b', 'second parameter'))],
+            activeParameter: prefix.includes(',') ? 1 : 0,
+            activeSignature: 0
+          }
+          if (prefix.endsWith('slow,')) {
+            return new Promise(resolve => {
+              finishRequest = () => resolve(result)
+            })
+          }
+          return result
+        }
+      }, ['(', ',']))
+      await shared.createDocument()
+      await nvim.input('<Esc>')
+      let buf = await nvim.buffer
+      await buf.setLines(['', '', '', ''], { start: 0, end: -1, strictIndexing: true })
+      await nvim.call('cursor', [4, 1])
+      await nvim.input('ifoo(')
+      await shared.waitValue(() => nvim.call('getline', ['.']), 'foo(')
+      await shared.wait(50)
+      assert.strictEqual(requests, 0)
+      assert.strictEqual(await shared.getFloat(), undefined)
+
+      await shared.doAction('showSignatureHelp')
+      let winid = await shared.waitFloat()
+      assert.match((await shared.getWinLines(winid)).join('\n'), /first parameter/)
+      assert.strictEqual(requests, 1)
+
+      await nvim.input('a,')
+      await shared.waitValue(async () => {
+        let win = await shared.getFloat()
+        return win ? (await shared.getWinLines(win.id)).join('\n').includes('second parameter') : false
+      }, true)
+      assert.strictEqual(requests, 2)
+
+      await nvim.call('coc#float#close_all')
+      await nvim.input('b,')
+      await shared.waitValue(() => nvim.call('getline', ['.']), 'foo(a,b,')
+      await shared.wait(50)
+      assert.strictEqual(requests, 2)
+      assert.strictEqual(await shared.getFloat(), undefined)
+
+      await shared.doAction('showSignatureHelp')
+      await shared.waitFloat()
+      await nvim.input('slow,')
+      await shared.waitValue(() => finishRequest != null, true)
+      await nvim.call('coc#float#close_all')
+      finishRequest!()
+      await shared.wait(50)
+      assert.strictEqual(await shared.getFloat(), undefined)
+    })
+
+    it('should not recreate a signature closed inside the refresh call', async t => {
+      configurations.updateMemoryConfig({ 'signature.enable': false })
+      disposables.push(languages.registerSignatureHelpProvider([{ scheme: 'file' }], {
+        provideSignatureHelp: () => ({
+          signatures: [SignatureInformation.create('foo(a, b)')]
+        })
+      }, ['(', ',']))
+      await shared.createDocument()
+      await nvim.input('<Esc>ifoo(')
+      await shared.waitValue(() => nvim.call('getline', ['.']), 'foo(')
+      await shared.doAction('showSignatureHelp')
+      let winid = await shared.waitFloat()
+      await nvim.exec(`
+        function! CocTestCloseBeforeSignatureUpdate(winid, bufnr, lines, config) abort
+          let g:coc_test_closed_signature = coc#float#valid(a:winid)
+          call coc#float#close(a:winid)
+          return coc#dialog#create_cursor_float(a:winid, a:bufnr, a:lines, a:config)
+        endfunction
+      `)
+      let call = nvim.call.bind(nvim)
+      let refresh: Promise<unknown> | undefined
+      t.mock.method(nvim, 'call', (name: string, args: unknown[], notify?: boolean) => {
+        if (name === 'coc#dialog#create_cursor_float' && args[0] === winid) {
+          refresh = call('CocTestCloseBeforeSignatureUpdate', args)
+          return refresh
+        }
+        return notify ? call(name, args, true) : call(name, args)
+      })
+      try {
+        await nvim.input('value,')
+        await shared.waitValue(() => refresh != null, true)
+        await refresh
+        assert.strictEqual(await nvim.getVar('coc_test_closed_signature'), 1)
+        assert.strictEqual(await shared.getFloat(), undefined)
+      } finally {
+        await nvim.command('delfunction CocTestCloseBeforeSignatureUpdate | unlet! g:coc_test_closed_signature')
+      }
+    })
+
+    it('should only restore a signature hidden by the current completion popup', async t => {
+      configurations.updateMemoryConfig({ 'signature.enable': false })
+      let requests = 0
+      disposables.push(languages.registerSignatureHelpProvider([{ scheme: 'file' }], {
+        provideSignatureHelp: () => {
+          requests++
+          return { signatures: [SignatureInformation.create('foo(a, b)')] }
+        }
+      }, ['(', ',']))
+      await shared.createDocument()
+      await nvim.input('<Esc>')
+      let buf = await nvim.buffer
+      await buf.setLines(Array<string>(12).fill(''), { start: 0, end: -1, strictIndexing: true })
+      await nvim.call('cursor', [8, 1])
+      await nvim.input('ifoo(')
+      await shared.waitValue(() => nvim.call('getline', ['.']), 'foo(')
+      let openSignature = async () => {
+        await shared.doAction('showSignatureHelp')
+        return await shared.waitFloat()
+      }
+      let overlapSignature = () => events.fire('MenuPopupChanged', [{ row: 2 }, 7])
+      let original = await openSignature()
+      assert.strictEqual(requests, 1)
+      await nvim.input('<Esc>')
+      await shared.waitValue(() => nvim.call('coc#float#valid', [original]), 0)
+      await nvim.input('a')
+      await shared.waitValue(() => nvim.call('mode'), 'i')
+      await overlapSignature()
+      await shared.wait(30)
+      assert.strictEqual(requests, 1)
+      assert.strictEqual(await shared.getFloat(), undefined)
+
+      await openSignature()
+      await nvim.call('coc#float#close_all')
+      await overlapSignature()
+      await shared.wait(30)
+      assert.strictEqual(requests, 2)
+      assert.strictEqual(await shared.getFloat(), undefined)
+
+      if (await nvim.call('has', ['nvim-0.10'])) {
+        let hidden = await openSignature()
+        let requestsBeforeMenu = requests
+        await nvim.call('nvim_win_set_config', [hidden, { hide: true }])
+        await overlapSignature()
+        assert.strictEqual(requests, requestsBeforeMenu)
+        assert.strictEqual(await nvim.call('coc#float#valid', [hidden]), 0)
+      }
+
+      original = await openSignature()
+      let requestsAfterRestore = requests + 1
+      await overlapSignature()
+      assert.strictEqual(requests, requestsAfterRestore)
+      assert.notStrictEqual(await shared.waitFloat(), original)
+
+      configurations.updateMemoryConfig({ 'signature.hideOnTextChange': true })
+      await overlapSignature()
+      assert.strictEqual(requests, requestsAfterRestore)
+      assert.strictEqual(await shared.getFloat(), undefined)
     })
 
     it('should echo simple signature help', async t => {

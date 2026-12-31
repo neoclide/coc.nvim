@@ -67,7 +67,7 @@ endfunction
 
 " Float window below/above cursor
 function! coc#dialog#create_cursor_float(winid, bufnr, lines, config) abort
-  if coc#prompt#activated()
+  if coc#prompt#activated() || (get(a:config, 'reuseOnly', 0) && !coc#float#valid(a:winid))
     return v:null
   endif
   let pumAlignTop = get(a:config, 'pumAlignTop', 0)
