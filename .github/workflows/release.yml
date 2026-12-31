@@ -7,28 +7,30 @@ on:
 jobs:
   publish-release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # release.sh pushes the release branch
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v6.1.0
         with:
           ref: master
           token: ${{ secrets.GITHUB_TOKEN }}
           persist-credentials: true
 
       - name: Install Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v6.5.0
         with:
           node-version: 24
           cache: 'npm'
 
       - name: Setup python3
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v6.3.0
         with:
           python-version: "3.x"
       - run: pip install pynvim
 
       - name: Setup vim
-        uses: rhysd/action-setup-vim@v1
+        uses: rhysd/action-setup-vim@v1.6.2
         id: vim
         env:
           CFLAGS: "-g -O2 -std=gnu17"
@@ -37,7 +39,7 @@ jobs:
 
       - name: Setup neovim
         id: nvim
-        uses: rhysd/action-setup-vim@v1
+        uses: rhysd/action-setup-vim@v1.6.2
         with:
           neovim: true
           version: stable

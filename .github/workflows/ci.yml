@@ -8,6 +8,9 @@ on:
     branches:
       - master
 
+permissions:
+  contents: read
+
 jobs:
   test:
     if: github.event.pull_request.draft == false
@@ -48,9 +51,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v6.1.0
         with:
           fetch-depth: 2
+          persist-credentials: false
 
       - name: Resolve vim cache identity
         if: runner.os == 'Linux' && matrix.versions.vim != 'nightly'
@@ -65,26 +69,26 @@ jobs:
       - name: Restore vim installation
         if: runner.os == 'Linux' && matrix.versions.vim != 'nightly'
         id: vim-cache
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: ~/vim-${{ matrix.versions.vim }}
           key: ${{ steps.vim-cache-id.outputs.key }}
 
       - name: Setup Node.js ${{ matrix.node }}
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v6.5.0
         with:
           node-version: ${{ matrix.node }}
           cache: "npm"
 
       - name: Setup python3
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v6.3.0
         with:
           python-version: "3.x"
 
       - name: Setup vim
         id: setup-vim
         if: steps.vim-cache.outputs.cache-hit != 'true'
-        uses: rhysd/action-setup-vim@v1
+        uses: rhysd/action-setup-vim@v1.6.2
         env:
           CFLAGS: ${{ runner.os == 'Linux' && matrix.versions.vim == 'v9.0.0438' && '-g -O2 -std=gnu17' || '-g -O2' }}
         with:
@@ -92,7 +96,7 @@ jobs:
 
       - name: Setup neovim
         id: nvim
-        uses: rhysd/action-setup-vim@v1
+        uses: rhysd/action-setup-vim@v1.6.2
         with:
           neovim: true
           version: ${{ matrix.versions.neovim }}
@@ -147,7 +151,7 @@ jobs:
           node --enable-source-maps scripts/test/cli.mjs -j 2 $COVERAGE_ARGS
 
       - name: Codecov
-        uses: codecov/codecov-action@v6
+        uses: codecov/codecov-action@v6.0.2
         if: runner.os == 'Linux' && matrix.versions.neovim == 'stable'
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
