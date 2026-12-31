@@ -988,11 +988,9 @@ describe('SnippetSession', () => {
     it('should select range placeholder', async t => {
       let session = await createSession()
       await session.start('${1:abc}', defaultRange)
-      let mode = await nvim.mode
-      assert.strictEqual(mode.mode, 's')
+      await shared.waitFor('mode', [], 's')
       await nvim.input('<backspace>')
-      let line = await nvim.line
-      assert.strictEqual(line, '')
+      await shared.waitFor('getline', ['.'], '')
     })
 
     it('should select empty placeholder', async t => {

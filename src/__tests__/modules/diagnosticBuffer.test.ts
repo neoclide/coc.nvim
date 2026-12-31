@@ -48,8 +48,7 @@ describe('diagnostic buffer', () => {
       let doc = await workspace.document
       let buf = new DiagnosticBuffer(nvim, doc)
       await nvim.input('i')
-      let mode = await nvim.mode
-      assert.strictEqual(mode.mode, 'i')
+      await shared.waitFor('mode', [], 'i')
       let diagnostics = [createDiagnostic('foo')]
       let res = await buf.showFloat(diagnostics)
       assert.strictEqual(res, false)

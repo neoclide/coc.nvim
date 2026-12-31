@@ -197,11 +197,13 @@ describe('FloatFactory', () => {
     it('should allow select mode', async t => {
       await shared.createDocument()
       await snippetManager.insertSnippet('${1:foo}')
+      await shared.waitFor('mode', [], 's')
       let docs: Documentation[] = [{
         filetype: 'markdown',
         content: 'foo'
       }]
       await floatFactory.show(docs)
+      assert.ok(floatFactory.window)
       let { mode } = await nvim.mode
       assert.strictEqual(mode, 's')
       await nvim.input('<esc>')
