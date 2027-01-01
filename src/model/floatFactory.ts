@@ -156,10 +156,10 @@ export default class FloatFactoryImpl implements Disposable {
       relative: opts.position === 'fixed' ? 'editor' : 'cursor'
     }
     if (!isVim) {
-      if (typeof opts.winblend === 'number') config.winblend = opts.winblend
       if (opts.focusable != null) config.focusable = opts.focusable ? 1 : 0
       if (opts.shadow) config.shadow = 1
     }
+    if (typeof opts.winblend === 'number') config.winblend = opts.winblend
     if (opts.maxHeight) config.maxHeight = opts.maxHeight
     if (opts.maxWidth) config.maxWidth = opts.maxWidth
     if (opts.border === true) {

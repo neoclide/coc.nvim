@@ -177,6 +177,14 @@ function! coc#float#create_float_win(winid, bufnr, config) abort
   endif
   let lnum = max([1, get(a:config, 'index', 0) + 1])
   let zindex = get(a:config, 'zindex', 50)
+  " if no winblend from coc-settings or vimrc, deduce it from
+  " completepopup:opacity
+  if s:is_vim && has('patch-9.2.0520') && !(has_key(a:config, 'winblend'))
+    let opacity = matchstr(&completepopup, 'opacity:\zs\d\+')
+    if opacity !=# ''
+      let a:config['winblend'] = 100 - str2nr(opacity)
+    endif
+  endif
   " use exists
   if a:winid && coc#float#valid(a:winid)
     if s:is_vim
@@ -198,6 +206,9 @@ function! coc#float#create_float_win(winid, bufnr, config) abort
       endif
       " deletebufline() leaves a popup's cursor invalid if its line is removed (#5809).
       call win_execute(a:winid, ['call cursor(1, 1)', 'call coc#float#create_buf(bufnr(), lines)'])
+      if has('patch-9.2.0520') && get(a:config, 'winblend')
+        let opts['opacity'] = 100 - a:config['winblend']
+      endif
       call popup_setoptions(a:winid, opts)
       call win_execute(a:winid, 'exe '.lnum)
       call coc#float#vim_buttons(a:winid, a:config)
@@ -252,6 +263,9 @@ function! coc#float#create_float_win(winid, bufnr, config) abort
     if type(get(a:config, 'filter', v:null)) == v:t_func
       let opts['filter'] = get(a:config, 'filter', v:null)
     endif
+      if has('patch-9.2.0520') && get(a:config, 'winblend')
+        let opts['opacity'] = 100 - a:config['winblend']
+      endif
     noa let winid = popup_create(bufnr, opts)
     let initialized = 0
     try
