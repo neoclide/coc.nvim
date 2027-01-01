@@ -415,8 +415,8 @@ The following properties are supported:
 	- "close": Set to `true` to draw close icon.
 	- "maxWidth": Maximum width of the float window, including the border.
 	- "maxHeight": Maximum height of the float window, including the border.
-	- "winblend": Set the 'winblend' option of the window (Neovim only),
-	  default:
+	- "winblend": Set the 'winblend' option of the window (Neovim or Vim with
+	  patch 9.2.0520), default:
 	  `0`.
 	- "focusable": Set to false to make the window not focusable (Neovim
 	  only).
@@ -1635,7 +1635,8 @@ NOTIFICATION
 
 "notification.winblend"					*coc-config-notification-winblend*
 
-	Winblend option of the notification window; Neovim only.
+	Winblend option of the notification window; Neovim or Vim with patch
+	9.2.0520.
 
 	Scope: `application`, default: `30`
 
@@ -1732,7 +1733,7 @@ OUTLINE
 "outline.previewWinblend"				*coc-config-outline-previewWinblend*
 
 	Enable pseudo-transparency by setting the 'winblend' option of the
-	window; Neovim only.
+	window; Neovim or Vim with patch 9.2.0520.
 
 	Scope: `application`, default: `0`
 
@@ -2268,8 +2269,8 @@ SUGGEST
 	"borderhighlight", "winblend", "title" and "shadow".
 
 	Note: the 'winblend' option is used for the custom popup menu when not
-	configured (Neovim only). Use 'pumwidth' for the minimal width of the
-	popup menu and 'pumheight' for its maximum height.
+	configured (Neovim or Vim with patch 9.2.0520). Use 'pumwidth' for the
+	minimal width of the popup menu and 'pumheight' for its maximum height.
 
 	Scope: `application`, default: `null`
 
